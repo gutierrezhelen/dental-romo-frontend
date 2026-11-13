@@ -1,0 +1,209 @@
+
+/* Fondo oscurecido */
+.romo-alert-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(20, 27, 45, 0.48);
+}
+
+/* Tarjeta blanca para todos los tipos de alerta */
+.romo-alert-card {
+    position: relative;
+
+    width: 100%;
+    max-width: 450px;
+    box-sizing: border-box;
+
+    padding: 30px 28px;
+
+    text-align: center;
+
+    background: #FFFFFF;
+    color: #323232;
+
+    border: 1px solid #ECECEC;
+    border-radius: 18px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.20);
+
+    animation: romo-alert-entrada 0.18s ease-out;
+}
+
+/* Icono */
+.romo-alert-icon {
+    display: flex;
+    justify-content: center;
+
+    margin-bottom: 18px;
+
+    color: #213F99;
+}
+
+.romo-alert-icon-error {
+    color: #C84949;
+}
+
+.romo-alert-icon-warning {
+    color: #C84949;
+}
+
+.romo-alert-icon-success {
+    color: #29479F;
+}
+
+.romo-alert-icon-confirm,
+.romo-alert-icon-logout {
+    color: #29479F;
+}
+
+/* Título */
+.romo-alert-card h2 {
+    margin: 0 0 12px;
+
+    color: #29343A;
+
+    font-size: 1.45rem;
+    font-weight: 700;
+}
+
+/* Mensaje */
+.romo-alert-card p {
+    margin: 0;
+
+    color: #687B99;
+
+    font-size: 1rem;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+/* Contenedor de botones */
+.romo-alert-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-top: 26px;
+}
+
+/* Estilo general de botones */
+.romo-alert-actions button {
+    min-height: 52px;
+    padding: 12px 22px;
+
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* Botón deshabilitado */
+.romo-alert-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Cancelar */
+.romo-alert-cancel {
+    color: #40516B;
+
+    background: #FFFFFF;
+
+    border: 1px solid #CBD5E1;
+}
+
+.romo-alert-cancel:hover:not(:disabled) {
+    background: #F4F6FA;
+}
+
+/* Confirmar y aceptar */
+.romo-alert-confirm {
+    color: #FFFFFF;
+
+    background: #213F99;
+
+    border: 1px solid #213F99;
+}
+
+.romo-alert-confirm:hover:not(:disabled) {
+    color: #213F99;
+
+    background: #E1B0AC;
+
+    border-color: #E1B0AC;
+}
+
+/* Botón de cerrar */
+.romo-alert-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+
+    color: #777777;
+
+    background: transparent;
+
+    border: 0;
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+.romo-alert-close:hover {
+    color: #323232;
+    background: #F4F4F4;
+}
+
+/* Animación */
+@keyframes romo-alert-entrada {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Diseño responsivo */
+@media (max-width: 480px) {
+    .romo-alert-card {
+        padding: 28px 20px;
+    }
+
+    .romo-alert-actions {
+        flex-direction: column-reverse;
+    }
+
+    .romo-alert-actions button {
+        width: 100%;
+    }
+}

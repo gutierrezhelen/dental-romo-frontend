@@ -1,0 +1,302 @@
+/* Fondo del modal */
+.treatment-modal-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    background-color: rgba(20, 27, 45, 0.45);
+
+    z-index: 1000;
+}
+
+/* Ventana modal */
+.treatment-modal {
+    width: 100%;
+    max-width: 760px;
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    background-color: #FFFFFF;
+
+    border-radius: 14px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+}
+
+/* Encabezado */
+.treatment-modal-header {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 100px;
+
+    padding: 20px 80px;
+
+    border-bottom: 1px solid #ECECEC;
+}
+
+.treatment-modal-title {
+    text-align: center;
+}
+
+.treatment-modal-title h2 {
+    margin: 0;
+
+    color: #323232;
+
+    font-size: 1.25rem;
+}
+
+.treatment-modal-title p {
+    margin: 5px 0 0;
+
+    color: #777777;
+
+    font-size: 0.85rem;
+}
+
+/* Icono */
+.treatment-modal-icon {
+    position: absolute;
+    left: 38px;
+
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #F2D4D6;
+    color: #213F99;
+
+    border-radius: 10px;
+}
+
+/* Boton X */
+.treatment-modal-close {
+    position: absolute;
+    top: 24px;
+    right: 26px;
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 8px;
+
+    color: #777777;
+
+    cursor: pointer;
+}
+
+.treatment-modal-close:hover {
+    background-color: #F4F4F4;
+
+    color: #323232;
+}
+
+/* Formulario */
+.treatment-form {
+    padding: 26px;
+}
+
+.treatment-form-row {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 16px;
+
+    margin-bottom: 18px;
+}
+
+.treatment-form-group {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.treatment-full-field {
+    margin-bottom: 18px;
+}
+
+.treatment-form-group label {
+    color: #323232;
+
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.treatment-form-group label span {
+    margin-left: 3px;
+
+    color: #C84949;
+}
+
+.treatment-form-group input,
+.treatment-form-group select,
+.treatment-form-group textarea {
+    width: 100%;
+
+    padding: 11px 12px;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #DCDCDC;
+    border-radius: 8px;
+
+    outline: none;
+
+    color: #323232;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+
+    box-sizing: border-box;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.treatment-form-group textarea {
+    resize: vertical;
+}
+
+.treatment-form-group input:focus,
+.treatment-form-group select:focus,
+.treatment-form-group textarea:focus {
+    border-color: #213F99;
+
+    box-shadow: 0 0 0 3px rgba(33, 63, 153, 0.1);
+}
+
+/* Errores */
+.treatment-error {
+    margin-top: -2px;
+
+    color: #C84949;
+
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+/* Botones */
+.treatment-form-actions {
+    display: flex;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #EEEEEE;
+}
+
+.treatment-cancel-button,
+.treatment-save-button {
+    min-width: 130px;
+
+    padding: 11px 16px;
+
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+/* Cancelar */
+.treatment-cancel-button {
+    background-color: #FFFFFF;
+
+    color: #555555;
+
+    border: 1px solid #D8D8D8;
+}
+
+.treatment-cancel-button:hover {
+    background-color: #F5F5F5;
+}
+
+/* Guardar */
+.treatment-save-button {
+    background-color: #213F99;
+
+    color: #FFFFFF;
+
+    border: 1px solid #213F99;
+}
+
+.treatment-save-button:hover {
+    background-color: #E1B0AC;
+
+    color: #213F99;
+
+    border-color: #E1B0AC;
+}
+
+/* Responsividad */
+@media (max-width: 650px) {
+
+    .treatment-modal-overlay {
+        padding: 12px;
+    }
+
+    .treatment-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .treatment-modal-header {
+        padding-left: 65px;
+        padding-right: 65px;
+    }
+
+    .treatment-modal-icon {
+        left: 16px;
+    }
+
+    .treatment-modal-close {
+        right: 16px;
+    }
+
+    .treatment-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .treatment-cancel-button,
+    .treatment-save-button {
+        width: 100%;
+    }
+}
+
+.treatment-patient-name {
+    margin: 5px 0;
+    color: #213F99;
+    font-size: 0.92rem;
+    font-weight: 700;
+}

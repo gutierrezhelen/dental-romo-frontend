@@ -1,0 +1,281 @@
+/* Fondo del modelo */
+.movement-modal-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    background-color: rgba(20, 27, 45, 0.45);
+
+    z-index: 1000;
+}
+
+/* Ventana modal */
+.movement-modal {
+    width: 100%;
+    max-width: 700px;
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    background-color: #FFFFFF;
+
+    border-radius: 14px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+}
+
+/* Encabezado */
+.movement-modal-header {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 100px;
+
+    padding: 20px 80px;
+
+    border-bottom: 1px solid #ECECEC;
+}
+
+.movement-modal-title {
+    text-align: center;
+}
+
+.movement-modal-title h2 {
+    margin: 0;
+
+    color: #323232;
+
+    font-size: 1.25rem;
+}
+
+.movement-modal-title p {
+    margin: 5px 0 0;
+
+    color: #777777;
+
+    font-size: 0.85rem;
+}
+
+.movement-modal-icon {
+    position: absolute;
+    left: 38px;
+
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #F2D4D6;
+
+    color: #213F99;
+
+    border-radius: 10px;
+}
+
+.movement-modal-close {
+    position: absolute;
+    top: 24px;
+    right: 26px;
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 8px;
+
+    color: #777777;
+
+    cursor: pointer;
+}
+
+.movement-modal-close:hover {
+    background-color: #F4F4F4;
+
+    color: #323232;
+}
+
+/* Formulario */
+.movement-form {
+    padding: 26px;
+}
+
+.movement-form-row {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 16px;
+
+    margin-bottom: 18px;
+}
+
+.movement-form-group {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.movement-full-field {
+    margin-bottom: 18px;
+}
+
+.movement-form-group label {
+    color: #323232;
+
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.movement-form-group label span {
+    margin-left: 3px;
+
+    color: #C84949;
+}
+
+.movement-form-group input,
+.movement-form-group select,
+.movement-form-group textarea {
+    width: 100%;
+
+    padding: 11px 12px;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #DCDCDC;
+    border-radius: 8px;
+
+    outline: none;
+
+    color: #323232;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+
+    box-sizing: border-box;
+}
+
+.movement-form-group textarea {
+    resize: vertical;
+}
+
+.movement-form-group input:focus,
+.movement-form-group select:focus,
+.movement-form-group textarea:focus {
+    border-color: #213F99;
+
+    box-shadow: 0 0 0 3px rgba(33, 63, 153, 0.1);
+}
+
+/* Errores */
+.movement-error {
+    color: #C84949;
+
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+/* Botones */
+.movement-form-actions {
+    display: flex;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #EEEEEE;
+}
+
+.movement-cancel-button,
+.movement-save-button {
+    min-width: 140px;
+
+    padding: 11px 16px;
+
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.movement-cancel-button {
+    background-color: #FFFFFF;
+
+    color: #555555;
+
+    border: 1px solid #D8D8D8;
+}
+
+.movement-cancel-button:hover {
+    background-color: #F5F5F5;
+}
+
+.movement-save-button {
+    background-color: #213F99;
+
+    color: #FFFFFF;
+
+    border: 1px solid #213F99;
+}
+
+.movement-save-button:hover {
+    background-color: #E1B0AC;
+
+    color: #213F99;
+
+    border-color: #E1B0AC;
+}
+
+/* Responsividad */
+@media (max-width: 650px) {
+
+    .movement-modal-overlay {
+        padding: 12px;
+    }
+
+    .movement-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .movement-modal-header {
+        padding-left: 65px;
+        padding-right: 65px;
+    }
+
+    .movement-modal-icon {
+        left: 16px;
+    }
+
+    .movement-modal-close {
+        right: 16px;
+    }
+
+    .movement-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .movement-cancel-button,
+    .movement-save-button {
+        width: 100%;
+    }
+}

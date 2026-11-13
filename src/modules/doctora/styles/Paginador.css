@@ -1,0 +1,58 @@
+/* Contenedor general del paginador. */
+.paginador {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    padding-top: 18px;
+}
+
+/* Botones para cambiar de página. */
+.paginador-boton {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #FFFFFF;
+    color: #213F99;
+
+    border: 1px solid #DCDCDC;
+    border-radius: 7px;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+/* Efecto al pasar el cursor sobre el botón. */
+.paginador-boton:hover:not(:disabled) {
+    background-color: #F2D4D6;
+    border-color: #F2D4D6;
+}
+
+/* Estado deshabilitado del botón. */
+.paginador-boton:disabled {
+    color: #BDBDBD;
+
+    background-color: #F7F7F7;
+
+    border-color: #E5E5E5;
+
+    cursor: not-allowed;
+}
+
+/* Texto que indica la página actual. */
+.paginador-info {
+    color: #555555;
+
+    font-size: 0.86rem;
+    font-weight: 500;
+}

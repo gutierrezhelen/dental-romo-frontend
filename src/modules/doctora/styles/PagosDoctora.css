@@ -1,0 +1,347 @@
+/* Contenedor general */
+.pagos-doctora {
+    min-height: 100vh;
+
+    background-color: #EAE7DD;
+
+    font-family:
+        'Segoe UI',
+        Tahoma,
+        Geneva,
+        Verdana,
+        sans-serif;
+}
+
+/* Contenido principal */
+.pagos-content {
+    padding: 36px 40px;
+}
+
+/* Encabezado */
+.pagos-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    margin-bottom: 22px;
+    text-align: left;
+}
+
+/* Contenedor del titulo y la descripción */
+.pagos-header-texto {
+    display: flex;
+    flex-direction: column;
+}
+
+.pagos-section-name {
+    margin: 0 0 5px;
+
+    color: #213F99;
+
+    font-size: 0.78rem;
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1.3px;
+}
+
+.pagos-header h1 {
+    margin: 0;
+
+    color: #323232;
+
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.pagos-description {
+    margin: 6px 0 0;
+
+    color: #6A6A6A;
+
+    font-size: 0.95rem;
+}
+
+/* Botón registrar pago */
+.new-payment-button {
+    position: absolute;
+    right: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 11px 17px;
+
+    background-color: #213F99;
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.new-payment-button:hover {
+    background-color: #E1B0AC;
+
+    color: #213F99;
+}
+
+/* Búsqueda y Filtros */
+.pagos-toolbar {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 22px;
+}
+
+.payment-search-box,
+.payment-filter-box {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    padding: 0 13px;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #E4E4E4;
+    border-radius: 8px;
+
+    color: #777777;
+}
+
+.payment-search-box {
+    flex: 1;
+
+    max-width: 420px;
+}
+
+.payment-search-box input,
+.payment-filter-box input,
+.payment-filter-box select {
+    min-height: 42px;
+
+    background-color: transparent;
+
+    border: none;
+
+    outline: none;
+
+    color: #323232;
+
+    font-family: inherit;
+    font-size: 0.88rem;
+}
+
+.payment-search-box input {
+    width: 100%;
+}
+
+.payment-filter-box select {
+    cursor: pointer;
+}
+
+/* Contenedor de la tabla */
+.payments-table-section {
+    padding: 25px;
+
+    background-color: #FFFFFF;
+
+    border-radius: 12px;
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
+}
+
+/* Titulo */
+.payments-table-title {
+    margin-bottom: 20px;
+
+    text-align: left;
+}
+
+.payments-table-title h2 {
+    margin: 0;
+
+    color: #323232;
+
+    font-size: 1.2rem;
+}
+
+.payments-table-title p {
+    margin: 6px 0 0;
+
+    color: #777777;
+
+    font-size: 0.88rem;
+}
+
+/* Tabla */
+.payments-table-container {
+    width: 100%;
+
+    overflow-x: auto;
+}
+
+.payments-table {
+    width: 100%;
+
+    border-collapse: collapse;
+}
+
+.payments-table th {
+    padding: 13px 15px;
+
+    background-color: #F7F5F2;
+
+    color: #323232;
+
+    border-bottom: 1px solid #E8E8E8;
+
+    font-size: 0.82rem;
+    font-weight: 700;
+
+    text-align: left;
+}
+
+.payments-table td {
+    padding: 15px;
+
+    border-bottom: 1px solid #EEEEEE;
+
+    color: #4A4A4A;
+
+    font-size: 0.88rem;
+}
+
+/* Tabla vacía */
+.empty-payments-table {
+    height: 230px;
+
+    text-align: center;
+}
+
+.empty-payments-content {
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    color: #A0A0A0;
+}
+
+.empty-payments-content svg {
+    margin-bottom: 10px;
+
+    color: #E1B0AC;
+}
+
+.empty-payments-content p {
+    margin: 0 0 5px;
+
+    color: #4A4A4A;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.empty-payments-content span {
+    color: #888888;
+
+    font-size: 0.83rem;
+}
+
+/* Responsividad */
+@media (max-width: 900px) {
+
+    .pagos-header {
+        flex-direction: column;
+
+        min-height: auto;
+
+        gap: 18px;
+    }
+
+    .new-payment-button {
+        position: static;
+    }
+
+    .pagos-toolbar {
+        align-items: stretch;
+
+        flex-direction: column;
+    }
+
+    .payment-search-box {
+        max-width: none;
+    }
+
+}
+
+/* =====================================================
+   ACCIONES DEL MÓDULO DE PAGOS
+===================================================== */
+
+.pagos-acciones {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.pagos-acciones .patient-action-icon-button {
+    width: 44px;
+    height: 42px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #D8D8D8;
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    transition:
+        background-color .2s ease,
+        color .2s ease,
+        border-color .2s ease;
+}
+
+.pagos-acciones .patient-edit-button {
+    color: #213F99;
+}
+
+.pagos-acciones .patient-edit-button:hover {
+    background-color: #F8F8FC;
+    border-color: #213F99;
+}
+
+.pagos-acciones .patient-action-icon-button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.payments-table th:last-child,
+.payments-table td:last-child {
+    text-align: center;
+    vertical-align: middle;
+}

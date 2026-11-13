@@ -1,0 +1,289 @@
+/* Se crea el fondo que cubre la pantalla mientras el formulario está abierto. */
+.medical-modal-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    background-color: rgba(20, 27, 45, 0.45);
+
+    z-index: 1000;
+}
+
+/* Se define el tamaño y la apariencia de la ventana principal. */
+.medical-modal {
+    width: 100%;
+    max-width: 700px;
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    background-color: #FFFFFF;
+
+    border-radius: 14px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+}
+
+/* Se organiza el encabezado manteniendo el título en el centro. */
+.medical-modal-header {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 100px;
+
+    padding: 20px 80px;
+
+    border-bottom: 1px solid #ECECEC;
+}
+
+/* Se centra el título y la descripción del formulario. */
+.medical-modal-title {
+    text-align: center;
+}
+
+/* Se define el estilo del título principal. */
+.medical-modal-title h2 {
+    margin: 0;
+
+    color: #323232;
+
+    font-size: 1.25rem;
+}
+
+/* Se define el estilo de la descripción del formulario. */
+.medical-modal-title p {
+    margin: 5px 0 0;
+
+    color: #777777;
+
+    font-size: 0.85rem;
+}
+
+/* Se coloca el icono a la izquierda sin afectar el título centrado. */
+.medical-modal-icon {
+    position: absolute;
+    left: 38px;
+
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #F2D4D6;
+    color: #213F99;
+
+    border-radius: 10px;
+}
+
+/* Se coloca el botón para cerrar en la esquina superior derecha. */
+.medical-modal-close {
+    position: absolute;
+    top: 24px;
+    right: 26px;
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    color: #777777;
+
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+/* Se muestra una respuesta visual cuando el cursor pasa sobre el botón de cerrar. */
+.medical-modal-close:hover {
+    background-color: #F4F4F4;
+    color: #323232;
+}
+
+/* Se agrega espacio interno alrededor de los campos del formulario. */
+.medical-form {
+    padding: 26px;
+}
+
+/* Se permiten dos campos en una misma fila cuando existe espacio suficiente. */
+.medical-form-row {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 16px;
+
+    margin-bottom: 18px;
+}
+
+/* Se organiza verticalmente cada etiqueta, campo y mensaje de error. */
+.medical-form-group {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+/* Se agrega separación a los campos que utilizan todo el ancho. */
+.medical-full-field {
+    margin-bottom: 18px;
+}
+
+/* Se define el aspecto de las etiquetas del formulario. */
+.medical-form-group label {
+    color: #323232;
+
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+/* Se utiliza un color diferente para identificar los campos obligatorios. */
+.medical-form-group label span {
+    margin-left: 3px;
+
+    color: #C84949;
+}
+
+/* Se aplica el mismo diseño a los campos de texto y selectores. */
+.medical-form-group input,
+.medical-form-group select {
+    width: 100%;
+
+    padding: 11px 12px;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #DCDCDC;
+    border-radius: 8px;
+
+    outline: none;
+
+    color: #323232;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+
+    box-sizing: border-box;
+}
+
+/* Se resalta el campo que está siendo utilizado. */
+.medical-form-group input:focus,
+.medical-form-group select:focus {
+    border-color: #213F99;
+
+    box-shadow: 0 0 0 3px rgba(33, 63, 153, 0.1);
+}
+
+/* Se define la apariencia de los mensajes de validación. */
+.medical-form-error {
+    color: #C84949;
+
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+/* Se colocan las acciones principales al final y hacia la derecha. */
+.medical-form-actions {
+    display: flex;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #EEEEEE;
+}
+
+/* Se define una base visual común para los dos botones. */
+.medical-cancel-button,
+.medical-save-button {
+    min-width: 140px;
+
+    padding: 11px 16px;
+
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.medical-cancel-button {
+    background-color: #FFFFFF;
+    color: #555555;
+
+    border: 1px solid #D8D8D8;
+}
+
+/* Se cambia ligeramente el botón Cancelar cuando pasa el cursor. */
+.medical-cancel-button:hover {
+    background-color: #F5F5F5;
+}
+
+/* Se utiliza el color principal para destacar la acción de guardar. */
+.medical-save-button {
+    background-color: #213F99;
+    color: #FFFFFF;
+
+    border: 1px solid #213F99;
+}
+
+/* Se aplica el color secundario cuando pasa el cursor sobre Guardar. */
+.medical-save-button:hover {
+    background-color: #E1B0AC;
+    color: #213F99;
+
+    border-color: #E1B0AC;
+}
+
+/* Se adapta la distribución del formulario para pantallas pequeñas. */
+@media (max-width: 650px) {
+
+    .medical-modal-overlay {
+        padding: 12px;
+    }
+
+    /* Se coloca un campo debajo del otro en pantallas pequeñas. */
+    .medical-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    /* Se reserva espacio para mantener visibles el icono y el botón de cerrar. */
+    .medical-modal-header {
+        padding-left: 65px;
+        padding-right: 65px;
+    }
+
+    .medical-modal-icon {
+        left: 16px;
+    }
+
+    .medical-modal-close {
+        right: 16px;
+    }
+
+    /* Se colocan los botones uno debajo del otro. */
+    .medical-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .medical-cancel-button,
+    .medical-save-button {
+        width: 100%;
+    }
+}

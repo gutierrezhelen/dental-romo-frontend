@@ -1,0 +1,160 @@
+.sidebar-doctora {
+  width: 260px;
+  height: 100vh;
+
+  background-color: #213F99;
+  color: #FFFFFF;
+
+  display: flex;
+  flex-direction: column;
+
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+  box-shadow: 4px 0 18px rgba(0, 0, 0, 0.08);
+}
+
+/* Logo */
+.sidebar-logo {
+  height: 90px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+
+  padding: 0 24px;
+
+  text-align: center;
+
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.sidebar-logo p {
+  margin: 0;
+
+  color: #F2D4D6;
+
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  text-transform: uppercase;
+
+  letter-spacing: 2px;
+}
+
+.sidebar-logo h2 {
+  margin: 3px 0 0;
+
+  color: #FFFFFF;
+
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+/* Menú */
+.sidebar-menu {
+  flex: 1;
+
+  padding: 18px 14px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+}
+
+/* Cada grupo del menú */
+.menu-section {
+  margin-bottom: 20px;
+}
+
+/* Título de cada grupo */
+.menu-section-title {
+    margin: 0 0 8px;
+
+    padding: 0 15px;
+
+    color: #F2D4D6;
+
+    font-size: 0.68rem;
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1.2px;
+
+    text-align: left;
+
+    box-sizing: border-box;
+}
+
+/* Botones del sidebar */
+.menu-item {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  padding: 11px 15px;
+
+  background-color: transparent;
+
+  border: none;
+  border-radius: 8px;
+
+  color: #FFFFFF;
+
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* Cuando el mouse pasa encima */
+.menu-item:hover {
+  background-color: rgba(242, 212, 214, 0.16);
+
+  transform: translateX(3px);
+}
+
+/* Opción seleccionada */
+.menu-item.active {
+  background-color: #F2D4D6;
+
+  color: #213F99;
+
+  font-weight: 700;
+}
+
+/* Parte Inferior */
+.sidebar-footer {
+  padding: 14px;
+
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Se elimina el subrayado del enlace del logo en todos sus estados. */
+.sidebar-logo,
+.sidebar-logo:hover,
+.sidebar-logo:visited,
+.sidebar-logo:active {
+  text-decoration: none;
+}

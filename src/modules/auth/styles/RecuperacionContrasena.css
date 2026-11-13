@@ -1,0 +1,209 @@
+
+/* =====================================================
+   PANTALLA GENERAL DE RECUPERACIÓN
+===================================================== */
+
+.recuperacion-pagina {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background: #eae7dd;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* =====================================================
+   CONTENEDOR PRINCIPAL
+===================================================== */
+
+.recuperacion-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 38px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.10);
+}
+
+/* =====================================================
+   ICONO
+===================================================== */
+
+.recuperacion-icono {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #702c3b;
+    background: #f5e9eb;
+    border-radius: 50%;
+}
+
+/* =====================================================
+   TITULO Y DESCRIPCIÓN
+===================================================== */
+
+.recuperacion-card h1 {
+    margin: 0 0 12px;
+    color: #702c3b;
+    text-align: center;
+    font-size: 25px;
+}
+
+.recuperacion-descripcion {
+    margin: 0 0 25px;
+    color: #666;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* =====================================================
+   FORMULARIO
+===================================================== */
+
+.recuperacion-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.recuperacion-card label {
+    color: #333;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* =====================================================
+   CAMPOS DE ENTRADA
+===================================================== */
+
+.recuperacion-input {
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 13px;
+    border: 1px solid #d8d2cd;
+    border-radius: 8px;
+    color: #702c3b;
+    background: #fff;
+}
+
+.recuperacion-input:focus-within {
+    border-color: #702c3b;
+    box-shadow: 0 0 0 2px rgba(112, 44, 59, 0.10);
+}
+
+.recuperacion-input input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #333;
+    font-size: 14px;
+}
+
+/* =====================================================
+   MOSTRAR / OCULTAR CONTRASEÑA
+===================================================== */
+
+.recuperacion-ver {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    border: none;
+    color: #702c3b;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* =====================================================
+   BOTÓN PRINCIPAL
+===================================================== */
+
+.recuperacion-boton {
+    min-height: 47px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    background: #702c3b;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.recuperacion-boton:hover {
+    background: #57212e;
+}
+
+.recuperacion-boton:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* =====================================================
+   MENSAJES
+===================================================== */
+
+.recuperacion-error,
+.recuperacion-exito {
+    margin: 5px 0;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.recuperacion-error {
+    color: #a32121;
+    background: #fceaea;
+}
+
+.recuperacion-exito {
+    color: #236b3b;
+    background: #e9f6ed;
+}
+
+/* =====================================================
+   REGRESAR AL INICIO
+===================================================== */
+
+.recuperacion-regresar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 23px;
+    color: #702c3b;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.recuperacion-regresar:hover {
+    text-decoration: underline;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 480px) {
+
+    .recuperacion-card {
+        padding: 27px 21px;
+    }
+
+    .recuperacion-card h1 {
+        font-size: 22px;
+    }
+
+}

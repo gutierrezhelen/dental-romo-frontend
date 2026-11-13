@@ -1,0 +1,171 @@
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.login-card {
+  background-color: #FFFFFF;
+  padding: 10px 15px;
+  border-radius: 12px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.login-title {
+  color: #99775C; /* Marrón Sorrell */
+  font-size: 0.95rem;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.login-brand {
+  color: #213F99; /* Azul marino */
+  font-size: 2.2rem;
+  margin: 2px 0 0 0;
+  font-weight: 800;
+  transition: font-size 0.3s ease;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-group label {
+  color: #213F99; /* Azul marino */
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+/* Aplicado a input y select para consistencia */
+.input-group input,
+.input-group select {
+  padding: 10px 12px;
+  border: 2px solid #F2D4D6; /* Rosa claro: Bordes por defecto */
+  border-radius: 8px;
+  outline: none;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #FFFFFF;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  border-color: #213F99; /* Azul marino al escribir */
+  box-shadow: 0 0 0 3px rgba(225, 176, 172, 0.3); /* Resplandor Rosa caverna */
+}
+
+/* Contenedor de contraseña y el icono */
+.password-input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.password-input-container input {
+  padding-right: 40px; 
+}
+
+.toggle-password-btn {
+  position: absolute;
+  right: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.7;
+  transition: opacity 0.3s ease;
+}
+
+.toggle-password-btn:hover {
+  opacity: 1;
+}
+
+/* Mensaje de error */
+.error-message {
+  color: #d32f2f;
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+.login-button {
+  background-color: #213F99; /* Azul marino */
+  color: #FFFFFF;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.1s ease;
+  margin-top: 5px;
+  width: 100%;
+}
+
+.login-button:hover {
+  background-color: #E1B0AC; /* Rosa caverna al pasar el ratón */
+  color: #213F99;
+}
+
+.login-button:active {
+  transform: scale(0.98);
+}
+
+/* --- ADAPTACIÓN RESPONSIVA --- */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 5px 0;
+  }
+
+  .login-brand {
+    font-size: 1.8rem;
+  }
+
+  .login-title {
+    font-size: 0.85rem;
+  }
+}
+
+
+.forgot-password-container {
+    display: flex;
+    justify-content: flex-end;
+    margin: 8px 0 14px;
+}
+
+.forgot-password-container a {
+    color: #702c3b;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.forgot-password-container a:hover {
+    color: #4e1d29;
+    text-decoration: underline;
+}

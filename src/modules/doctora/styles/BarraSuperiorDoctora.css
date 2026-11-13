@@ -1,0 +1,217 @@
+/* Barra superior general del módulo Doctora. */
+.barra-superior-doctora {
+    position: relative;
+
+    width: 100%;
+    height: 90px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 0 28px;
+
+    box-sizing: border-box;
+
+    background-color: #FFFFFF;
+
+    border-bottom: 1px solid rgba(33, 63, 153, 0.08);
+}
+
+/* Se define la apariencia de la categoría mostrada en la barra superior. */
+.barra-superior-seccion {
+    color: #213F99;
+    padding: 0;
+    background: none;
+
+    border: none;
+
+    cursor: pointer;
+
+    font-size: 0.9rem;
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1.2px;
+}
+
+/* Contenedor principal del módulo Doctora. */
+.contenido-doctora {
+    margin-left: 260px;
+    min-height: 100vh;
+    background-color: #EAE7DD;
+    box-sizing: border-box;
+}
+
+/* Se agrupan las acciones del usuario en el lado derecho. */
+.acciones-usuario {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-left: auto;
+}
+
+/* Botones de las acciones del usuario. */
+.boton-accion {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(33, 63, 153, 0.12);
+    border-radius: 10px;
+    background-color: #FFFFFF;
+    color: #213F99;
+    text-decoration: none;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Efecto visual al pasar el cursor. */
+.boton-accion:hover {
+    background-color: #F2D4D6;
+    border-color: #E1B0AC;
+    color: #213F99;
+    transform: translateY(-1px);
+}
+
+/* CAMPANITA */
+/* Se coloca el acceso a las notificaciones junto a las acciones de usuario. */
+.notificaciones-superiores {
+    display: flex;
+    align-items: center;
+}
+
+/* Botón que contiene el icono de notificaciones. */
+.boton-notificaciones {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid rgba(33, 63, 153, 0.12);
+    border-radius: 10px;
+
+    color: #213F99;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+/* Efecto visual al pasar el cursor sobre la campana. */
+.boton-notificaciones:hover {
+    background-color: #F2D4D6;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Panel desplegable de notificaciones. */
+.panel-notificaciones {
+    position: absolute;
+
+    top: calc(100% + 12px);
+    right: 0;
+
+    width: 350px;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #E5E5E5;
+    border-radius: 12px;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+
+    z-index: 100;
+}
+
+/* Encabezado del panel. */
+.panel-notificaciones-encabezado {
+    padding: 18px 20px;
+
+    border-bottom: 1px solid #EEEEEE;
+}
+
+/* Título del panel. */
+.panel-notificaciones-encabezado h3 {
+    margin: 0;
+
+    color: #323232;
+
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* Área donde aparecerán las notificaciones. */
+.panel-notificaciones-contenido {
+    min-height: 130px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 20px;
+}
+
+/* Icono que se muestra cuando no existen notificaciones pendientes. */
+.icono-notificaciones-vacio {
+    color: #C8C8C8;
+}
+
+/* Mensaje cuando no existen notificaciones disponibles. */
+.panel-notificaciones-contenido p {
+    margin: 0;
+
+    color: #777777;
+
+    font-size: 0.9rem;
+
+    text-align: center;
+}
+
+/* Botón para acceder al módulo completo de notificaciones. */
+.boton-ver-notificaciones {
+    width: 100%;
+
+    padding: 14px 20px;
+
+    background-color: #FFFFFF;
+
+    border: none;
+    border-top: 1px solid #EEEEEE;
+    border-radius: 0 0 12px 12px;
+
+    color: #213F99;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    text-align: center;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+/* Efecto visual del botón para ver todas las notificaciones. */
+.boton-ver-notificaciones:hover {
+    background-color: #F2D4D6;
+}

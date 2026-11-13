@@ -1,0 +1,323 @@
+/* Se define el fondo general y la altura mínima de la pantalla. */
+.perfil-doctora {
+    min-height: 100vh;
+
+    background-color: #EAE7DD;
+
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Se separa el contenido principal del espacio utilizado por la barra lateral. */
+.perfil-content {
+    padding: 36px 40px;
+}
+
+/* Se centra el encabezado principal de la pantalla. */
+.perfil-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    margin-bottom: 28px;
+}
+
+/* Contenedor del titulo y la descripción */
+.perfil-header-texto {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Se define la apariencia del nombre de la sección. */
+.perfil-section-name {
+    margin: 0 0 5px;
+
+    color: #213F99;
+
+    font-size: 0.78rem;
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: 1.3px;
+}
+
+/* Se define la apariencia del título principal. */
+.perfil-header h1 {
+    margin: 0;
+
+    color: #323232;
+
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* Se define la apariencia de la descripción principal. */
+.perfil-description {
+    margin: 6px 0 0;
+
+    color: #6A6A6A;
+
+    font-size: 0.95rem;
+}
+
+/* Se crea la tarjeta que contiene la información personal. */
+.perfil-card {
+    width: 100%;
+
+    margin: 0;
+
+    background-color: #FFFFFF;
+
+    border-radius: 14px;
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
+
+    overflow: hidden;
+}
+
+/* Se organiza la parte superior de la tarjeta. */
+.perfil-card-header {
+    display: flex;
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 25px 28px;
+
+    border-bottom: 1px solid #ECECEC;
+}
+
+/* Se crea el contenedor visual utilizado como avatar. */
+.perfil-avatar {
+    width: 56px;
+    height: 56px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    background-color: #F2D4D6;
+    color: #213F99;
+
+    border-radius: 50%;
+}
+
+/* Se mantiene la información interna alineada a la izquierda. */
+.perfil-card-title {
+    text-align: left;
+}
+
+/* Se define la apariencia del título de la tarjeta. */
+.perfil-card-title h2 {
+    margin: 0;
+
+    color: #323232;
+
+    font-size: 1.2rem;
+}
+
+/* Se define la apariencia de la descripción de la tarjeta. */
+.perfil-card-title p {
+    margin: 5px 0 0;
+
+    color: #777777;
+
+    font-size: 0.86rem;
+}
+
+/* Se agrega espacio alrededor de los campos del formulario. */
+.perfil-form {
+    padding: 28px;
+}
+
+/* Se colocan dos campos en una misma fila. */
+.perfil-form-row {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 20px;
+
+    margin-bottom: 20px;
+}
+
+/* Se organiza verticalmente cada etiqueta, campo y mensaje de error. */
+.perfil-form-group {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+/* Se define la apariencia de las etiquetas. */
+.perfil-form-group label {
+    color: #323232;
+
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+/* Se resalta el asterisco utilizado en los campos obligatorios. */
+.perfil-form-group label span {
+    margin-left: 3px;
+
+    color: #C84949;
+}
+
+/* Se define la apariencia general de los campos. */
+.perfil-form-group input {
+    width: 100%;
+
+    padding: 11px 12px;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #DCDCDC;
+    border-radius: 8px;
+
+    outline: none;
+
+    color: #323232;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+
+    box-sizing: border-box;
+}
+
+/* Se diferencia visualmente un campo que todavía no puede editarse. */
+.perfil-form-group input:disabled {
+    background-color: #F7F7F7;
+    color: #777777;
+
+    cursor: not-allowed;
+}
+
+/* Se resalta el campo que se encuentra activo durante la edición. */
+.perfil-form-group input:not(:disabled):focus {
+    border-color: #213F99;
+
+    box-shadow: 0 0 0 3px rgba(33, 63, 153, 0.1);
+}
+
+/* Se define la apariencia de los mensajes de validación. */
+.perfil-form-error {
+    color: #C84949;
+
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+/* Se colocan las acciones de la pantalla hacia el lado derecho. */
+.perfil-actions {
+    display: flex;
+    justify-content: flex-end;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #EEEEEE;
+}
+
+/* Se colocan juntos los botones disponibles durante la edición. */
+.perfil-edit-actions {
+    display: flex;
+
+    gap: 10px;
+}
+
+/* Se aplica una base visual común a los botones. */
+.perfil-edit-button,
+.perfil-cancel-button,
+.perfil-save-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    min-width: 145px;
+
+    padding: 11px 16px;
+
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+/* Se utiliza el color principal para el botón de edición. */
+.perfil-edit-button {
+    background-color: #213F99;
+    color: #FFFFFF;
+
+    border: 1px solid #213F99;
+}
+
+/* Se aplica una respuesta visual al botón de edición. */
+.perfil-edit-button:hover {
+    background-color: #E1B0AC;
+    color: #213F99;
+
+    border-color: #E1B0AC;
+}
+
+/* Se utiliza un estilo secundario para cancelar la edición. */
+.perfil-cancel-button {
+    background-color: #FFFFFF;
+    color: #555555;
+
+    border: 1px solid #D8D8D8;
+}
+
+/* Se cambia ligeramente el botón Cancelar al pasar el cursor. */
+.perfil-cancel-button:hover {
+    background-color: #F5F5F5;
+}
+
+/* Se destaca la acción utilizada para guardar los cambios. */
+.perfil-save-button {
+    background-color: #213F99;
+    color: #FFFFFF;
+
+    border: 1px solid #213F99;
+}
+
+/* Se aplica una respuesta visual al botón Guardar cambios. */
+.perfil-save-button:hover {
+    background-color: #E1B0AC;
+    color: #213F99;
+
+    border-color: #E1B0AC;
+}
+
+/* Se adapta la pantalla cuando disminuye el espacio disponible. */
+@media (max-width: 700px) {
+
+    /* Se coloca un campo debajo del otro en pantallas pequeñas. */
+    .perfil-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    /* Se permite que las acciones utilicen todo el espacio disponible. */
+    .perfil-actions,
+    .perfil-edit-actions {
+        width: 100%;
+    }
+
+    /* Se colocan los botones de edición uno debajo del otro. */
+    .perfil-edit-actions {
+        flex-direction: column-reverse;
+    }
+
+    /* Se permite que los botones utilicen todo el ancho disponible. */
+    .perfil-edit-button,
+    .perfil-cancel-button,
+    .perfil-save-button {
+        width: 100%;
+    }
+}
