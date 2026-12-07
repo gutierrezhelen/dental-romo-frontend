@@ -535,6 +535,91 @@ const PaginaWebDoctora = () => {
         return respuesta.data;
     };
 
+    // ============================================================
+    // FOTOGRAFÍA ÚNICA DE LA SECCIÓN NOSOTROS
+    // Se guarda independientemente de los textos y la visibilidad.
+    // ============================================================
+
+    const guardarImagenNosotros = async (archivo) => {
+        if (!archivo) return;
+
+        const formatosPermitidos = ['image/jpeg', 'image/png'];
+        const limiteImagen = 5 * 1024 * 1024;
+
+        if (!formatosPermitidos.includes(archivo.type)) {
+            setAlerta({
+                tipo: 'error',
+                titulo: 'Formato de imagen no válido',
+                mensaje: 'Selecciona una fotografía JPG o PNG.',
+            });
+            return;
+        }
+
+        if (archivo.size > limiteImagen) {
+            setAlerta({
+                tipo: 'error',
+                titulo: 'La imagen es demasiado grande',
+                mensaje: 'La fotografía no debe superar los 5 MB.',
+            });
+            return;
+        }
+
+        try {
+            setProcesandoImagenes(true);
+            setAlerta(null);
+
+            const datosImagen = new FormData();
+            datosImagen.append('imagen', archivo);
+
+            // Reutiliza el endpoint de imagen única que ya existe en Laravel.
+            await api.post('/web/contenido/nosotros/imagen', datosImagen);
+
+            await cargarContenidoWeb();
+
+            setAlerta({
+                tipo: 'success',
+                titulo: 'Fotografía actualizada',
+                mensaje: 'La fotografía de Nosotros se guardó correctamente.',
+            });
+        } catch (error) {
+            setAlerta({
+                tipo: 'error',
+                titulo: 'No se pudo guardar la fotografía',
+                mensaje: error.response?.data?.message ||
+                    'Ocurrió un error al subir la fotografía. Inténtalo nuevamente.',
+            });
+        } finally {
+            setProcesandoImagenes(false);
+        }
+    };
+
+    const eliminarImagenNosotros = async () => {
+        try {
+            setProcesandoImagenes(true);
+            setAlerta(null);
+
+            await api.delete('/web/contenido/nosotros/imagen');
+
+            await cargarContenidoWeb();
+
+            setAccionImagenPendiente(null);
+            setAlerta({
+                tipo: 'success',
+                titulo: 'Fotografía eliminada',
+                mensaje: 'La fotografía de Nosotros se eliminó correctamente.',
+            });
+        } catch (error) {
+            setAlerta({
+                tipo: 'error',
+                titulo: 'No se pudo eliminar la fotografía',
+                mensaje: error.response?.data?.message ||
+                    'Ocurrió un error al eliminar la fotografía. Inténtalo nuevamente.',
+            });
+        } finally {
+            setProcesandoImagenes(false);
+        }
+    };
+
     const validarArchivosCarrusel = (archivos) => {
         const formatosPermitidos = ['image/jpeg', 'image/png', 'image/webp'];
         const limiteImagen = 5 * 1024 * 1024;
@@ -1110,6 +1195,105 @@ const PaginaWebDoctora = () => {
 
 
                             {/* =====================================
+                                ADMINISTRACIÓN DE LA FOTOGRAFÍA ÚNICA DE NOSOTROS
+                                ===================================== */}
+                            {seccionSeleccionada.clave === 'nosotros' && (() => {
+                                const contenidoNosotros = obtenerContenido('nosotros');
+                                const rutaFotografia = contenidoNosotros?.imagen;
+
+                                return (
+                                    <div className="pagina-web-form-group pagina-web-carrusel-admin">
+                                        <div className="pagina-web-carrusel-titulo">
+                                            <div>
+                                                <label>Fotografía de Nosotros</label>
+                                                <p>
+                                                    Administra una sola fotografía fija que se mostrará
+                                                    en la sección Nosotros de la página pública.
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        {rutaFotografia ? (
+                                            <div className="pagina-web-carrusel-item">
+                                                <img
+                                                    src={obtenerUrlImagenCMS(rutaFotografia)}
+                                                    alt="Fotografía actual de la sección Nosotros"
+                                                />
+
+                                                <div className="pagina-web-carrusel-item-info">
+                                                    <strong>Fotografía actual</strong>
+
+                                                    <div className="pagina-web-carrusel-item-acciones">
+                                                        <label className="pagina-web-carrusel-btn-cambiar">
+                                                            Reemplazar fotografía
+                                                            <input
+                                                                type="file"
+                                                                accept="image/jpeg,image/png"
+                                                                hidden
+                                                                disabled={procesandoImagenes}
+                                                                onChange={(e) => {
+                                                                    const archivo = e.target.files?.[0];
+                                                                    e.target.value = '';
+                                                                    if (archivo) guardarImagenNosotros(archivo);
+                                                                }}
+                                                            />
+                                                        </label>
+
+                                                        <button
+                                                            type="button"
+                                                            className="pagina-web-carrusel-btn-eliminar"
+                                                            disabled={procesandoImagenes}
+                                                            onClick={() => {
+                                                                setAccionImagenPendiente({ tipo: 'eliminarNosotros' });
+                                                                setAlerta({
+                                                                    tipo: 'confirm',
+                                                                    titulo: '¿Eliminar fotografía?',
+                                                                    mensaje: 'La fotografía dejará de mostrarse en la sección Nosotros de la página pública.',
+                                                                });
+                                                            }}
+                                                        >
+                                                            Eliminar fotografía
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        ) : (
+                                            <div className="pagina-web-carrusel-panel">
+                                                <div>
+                                                    <strong>Aún no hay una fotografía</strong>
+                                                    <p>
+                                                        Selecciona una imagen JPG o PNG de máximo 5 MB.
+                                                    </p>
+                                                </div>
+
+                                                <label className="pagina-web-carrusel-btn-agregar">
+                                                    Agregar fotografía
+                                                    <input
+                                                        type="file"
+                                                        accept="image/jpeg,image/png"
+                                                        hidden
+                                                        disabled={procesandoImagenes}
+                                                        onChange={(e) => {
+                                                            const archivo = e.target.files?.[0];
+                                                            e.target.value = '';
+                                                            if (archivo) guardarImagenNosotros(archivo);
+                                                        }}
+                                                    />
+                                                </label>
+                                            </div>
+                                        )}
+
+                                        {procesandoImagenes && (
+                                            <p className="pagina-web-carrusel-archivos">
+                                                Procesando fotografía...
+                                            </p>
+                                        )}
+                                    </div>
+                                );
+                            })()}
+
+
+                            {/* =====================================
                                 ADMINISTRACIÓN DEL CONTACTO PÚBLICO
                                 Estos datos se muestran también en el footer.
                                 ===================================== */}
@@ -1570,7 +1754,9 @@ const PaginaWebDoctora = () => {
                     textoCancelar="Cancelar"
                     textoConfirmar={
                         alerta.tipo === 'confirm'
-                            ? (accionImagenPendiente ? 'Sí, continuar' : 'Sí, guardar')
+                            ? (accionImagenPendiente?.tipo === 'eliminarNosotros'
+                                ? 'Sí, eliminar'
+                                : (accionImagenPendiente ? 'Sí, continuar' : 'Sí, guardar'))
                             : 'Aceptar'
                     }
                     procesando={guardando || procesandoImagenes}
@@ -1580,7 +1766,9 @@ const PaginaWebDoctora = () => {
                         setAccionServicioPendiente(null);
                     }}
                     alConfirmar={() => {
-                        if (alerta.tipo === 'confirm' && accionImagenPendiente?.tipo === 'eliminar') {
+                        if (alerta.tipo === 'confirm' && accionImagenPendiente?.tipo === 'eliminarNosotros') {
+                            eliminarImagenNosotros();
+                        } else if (alerta.tipo === 'confirm' && accionImagenPendiente?.tipo === 'eliminar') {
                             eliminarImagenHero(accionImagenPendiente.id);
                         } else if (alerta.tipo === 'confirm' && accionImagenPendiente?.tipo === 'agregarDespuesEliminar') {
                             setAlerta(null);
