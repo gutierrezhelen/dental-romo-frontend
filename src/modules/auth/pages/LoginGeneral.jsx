@@ -157,6 +157,7 @@ const { login, logout, user, esDentista, autenticado } = useAuth();
   const [currentTip, setCurrentTip] = useState(0);
   const [seccionActiva, setSeccionActiva] = useState('inicio');
   const [contenidoWeb, setContenidoWeb] = useState([]);
+  const [contenidoWebCargado, setContenidoWebCargado] = useState(false);
   const [serviciosWeb, setServiciosWeb] = useState(null);
   const [modoEdicion, setModoEdicion] = useState(false);
 
@@ -205,6 +206,14 @@ const { login, logout, user, esDentista, autenticado } = useAuth();
   const obtenerContenido = (clave) => {
   return contenidoWeb.find((item) => item.clave === clave);
 };
+
+  // El endpoint público devuelve únicamente las secciones visibles.
+  // Mientras carga la respuesta se conservan visibles para evitar parpadeos.
+  const seccionVisible = (clave) => {
+    if (!contenidoWebCargado) return true;
+    const contenido = obtenerContenido(clave);
+    return Boolean(contenido && contenido.visible !== false);
+  };
 
   // Una sola fuente de datos para Contacto: se reutiliza arriba y en el footer.
   const contactoContenido = obtenerContenido('contacto');
@@ -343,10 +352,12 @@ const { login, logout, user, esDentista, autenticado } = useAuth();
     const cargarContenidoWeb = async () => {
       try {
         const respuesta = await api.get('/web/contenido');
-        setContenidoWeb(respuesta.data);
+        setContenidoWeb(Array.isArray(respuesta.data) ? respuesta.data : []);
         console.log('Contenido CMS cargado:', respuesta.data);
       } catch (error) {
         console.error('Error al cargar contenido del CMS:', error);
+      } finally {
+        setContenidoWebCargado(true);
       }
     };
 
@@ -535,14 +546,14 @@ const { login, logout, user, esDentista, autenticado } = useAuth();
 
         <nav className="navbar-links">
           {[
-            { id: 'inicio', label: 'Inicio' },
-            { id: 'nosotros', label: 'Conócenos' },
-            { id: 'servicios', label: 'Servicios' },
+            { id: 'inicio', label: 'Inicio', clave: 'hero' },
+            { id: 'nosotros', label: 'Conócenos', clave: 'nosotros' },
+            { id: 'servicios', label: 'Servicios', clave: 'servicios' },
             { id: 'valores', label: 'Valores' },
             { id: 'mision-vision', label: 'Mision-Vision' },
-            { id: 'instalaciones', label: 'Instalaciones' },
-            { id: 'contacto', label: 'Contacto' }
-          ].map((seccion) => (
+            { id: 'instalaciones', label: 'Instalaciones', clave: 'consejos' },
+            { id: 'contacto', label: 'Contacto', clave: 'contacto' }
+          ].filter((seccion) => !seccion.clave || seccionVisible(seccion.clave)).map((seccion) => (
             <a
               key={seccion.id}
               href={`#${seccion.id}`}
@@ -564,6 +575,7 @@ const { login, logout, user, esDentista, autenticado } = useAuth();
       <main>
 
         {/* HERO */}
+        {seccionVisible('hero') && (
         <section className="hero-modern" id="inicio">
           <div className="hero-left">
             <span className="location-pill">
@@ -666,7 +678,10 @@ const { login, logout, user, esDentista, autenticado } = useAuth();
 </div>
         </section>
 
+        )}
+
         {/* NOSOTROS */}
+        {seccionVisible('nosotros') && (
         <section className="about-section" id="nosotros">
           <div className="section-heading">
             <span className="section-label">CONÓCENOS</span>
@@ -737,7 +752,10 @@ const { login, logout, user, esDentista, autenticado } = useAuth();
           </div>
         </section>
 
+        )}
+
         {/* SERVICIOS */}
+        {seccionVisible('servicios') && (
         <section className="services-section" id="servicios">
           <div className="section-heading">
             <span className="section-label">NUESTROS TRATAMIENTOS</span>
@@ -795,6 +813,8 @@ const { login, logout, user, esDentista, autenticado } = useAuth();
           </div>
         </section>
 
+        )}
+
         {/* MISIÓN Y VISIÓN */}
         <section className="mission-section" id="mision-vision">
           <div className="mission-card">
@@ -849,7 +869,7 @@ const { login, logout, user, esDentista, autenticado } = useAuth();
         </section>
 
         {/* INSTALACIONES */}
-        {instalacionesContenido?.visible !== false && (
+        {seccionVisible('consejos') && (
           <section className="instalaciones-section" id="instalaciones">
             <div className="section-heading">
               <span className="section-label">
@@ -914,6 +934,7 @@ const { login, logout, user, esDentista, autenticado } = useAuth();
         )}
 
         {/* CONTACTO */}
+        {seccionVisible('contacto') && (
         <section className="contact-section" id="contacto">
           <div className="section-heading">
             <span className="section-label">ESTAMOS PARA ATENDERTE</span>
@@ -965,6 +986,7 @@ const { login, logout, user, esDentista, autenticado } = useAuth();
             />
           </div>
         </section>
+        )}
 
       </main>
 
@@ -987,12 +1009,12 @@ const { login, logout, user, esDentista, autenticado } = useAuth();
 
           <div className="footer-column">
             <h3>Enlaces rápidos</h3>
-            <a href="#inicio">Inicio</a>
-            <a href="#nosotros">Quiénes somos</a>
-            <a href="#servicios">Servicios</a>
+            {seccionVisible('hero') && <a href="#inicio">Inicio</a>}
+            {seccionVisible('nosotros') && <a href="#nosotros">Quiénes somos</a>}
+            {seccionVisible('servicios') && <a href="#servicios">Servicios</a>}
             <a href="#valores">Nuestros valores</a>
-            <a href="#instalaciones">Instalaciones</a>
-            <a href="#contacto">Contacto</a>
+            {seccionVisible('consejos') && <a href="#instalaciones">Instalaciones</a>}
+            {seccionVisible('contacto') && <a href="#contacto">Contacto</a>}
           </div>
 
           <div className="footer-column">
