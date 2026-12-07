@@ -1,0 +1,544 @@
+/* =========================================
+   DENTAL ROMO - LOGIN GENERAL
+========================================= */
+
+:root {
+  --azul: #213F99;
+  --azul-oscuro: #172D70;
+  --rosa: #D9A2A0;
+  --rosa-claro: #F7EEEE;
+  --blanco: #FFFFFF;
+  --fondo: #F8F9FC;
+  --texto: #333B4D;
+  --gris: #687386;
+  --rosa-hover: #C68E8B;
+}
+
+
+* {
+  box-sizing: border-box;
+}
+
+
+/* CONTENEDOR PRINCIPAL */
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100%;
+  padding: 30px 20px;
+  box-sizing: border-box;
+}
+
+
+/* TARJETA DE LOGIN */
+.login-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 38px 35px;
+  background-color: var(--blanco);
+  border: 1px solid #EDF0F5;
+  border-radius: 18px;
+  box-sizing: border-box;
+  box-shadow: 0 15px 45px rgba(25, 45, 90, 0.09);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.login-card:hover {
+  box-shadow: 0 20px 55px rgba(25, 45, 90, 0.13);
+}
+
+
+/* ENCABEZADO */
+.login-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.login-title {
+  color: #BC8585;
+  font-size: 0.82rem;
+  font-weight: 800;
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+}
+.login-brand {
+  color: var(--azul);
+  font-size: 2.35rem;
+  font-family: Georgia, serif;
+  margin: 10px 0 0;
+  font-weight: 700;
+  line-height: 1.2;
+  transition: font-size 0.3s ease;
+}
+
+
+/* FORMULARIO */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.input-group label {
+  color: var(--azul);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+
+/* INPUTS Y SELECT */
+.input-group input,
+.input-group select {
+  padding: 13px 15px;
+  border: 1.5px solid #E8D6D6;
+  border-radius: 10px;
+  outline: none;
+  font-size: 0.92rem;
+  color: var(--texto);
+  transition: all 0.3s ease;
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #FFFFFF;
+}
+.input-group input::placeholder {
+  color: #A3AAB6;
+}
+.input-group input:hover,
+.input-group select:hover {
+  border-color: #D9A2A0;
+}
+.input-group input:focus,
+.input-group select:focus {
+  border-color: var(--azul);
+  box-shadow: 0 0 0 4px rgba(217, 162, 160, 0.20);
+}
+
+
+/* CONTRASEÑA */
+.password-input-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.password-input-container input {
+  padding-right: 48px;
+}
+.toggle-password-btn {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--azul);
+  opacity: 0.7;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+.toggle-password-btn:hover {
+  opacity: 1;
+  color: var(--rosa-hover);
+}
+
+
+/* RECUPERAR CONTRASEÑA */
+.forgot-password-container {
+  display: flex;
+  justify-content: flex-end;
+  margin: -5px 0 3px;
+}
+.forgot-password-container a {
+  color: #B67E7D;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.forgot-password-container a:hover {
+  color: var(--azul);
+  text-decoration: underline;
+}
+
+
+/* MENSAJES DE ERROR */
+.error-message {
+  color: #D32F2F;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 10px 12px;
+  background: #FFF5F5;
+  border: 1px solid #F3D0D0;
+  border-radius: 8px;
+}
+
+
+/* BOTÓN INICIAR SESIÓN */
+.login-button {
+  background-color: var(--azul);
+  color: var(--blanco);
+  padding: 14px 18px;
+  border: 1px solid var(--azul);
+  border-radius: 30px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s ease,
+              transform 0.2s ease,
+              box-shadow 0.3s ease;
+  margin-top: 5px;
+  width: 100%;
+  box-shadow: 0 5px 15px rgba(33, 63, 153, 0.15);
+}
+.login-button:hover {
+  background-color: var(--rosa);
+  border-color: var(--rosa);
+  color: var(--azul);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(217, 162, 160, 0.25);
+}
+.login-button:active {
+  transform: scale(0.98);
+}
+.login-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+
+/* RESPONSIVE TABLET */
+@media (max-width: 768px) {
+  .login-container {
+    padding: 25px 18px;
+  }
+  .login-card {
+    max-width: 430px;
+    padding: 32px 28px;
+  }
+  .login-brand {
+    font-size: 2.1rem;
+  }
+}
+
+
+/* RESPONSIVE CELULAR */
+@media (max-width: 480px) {
+  .login-container {
+    padding: 18px 14px;
+  }
+  .login-card {
+    padding: 28px 21px;
+    border-radius: 15px;
+  }
+  .login-header {
+    margin-bottom: 25px;
+  }
+  .login-brand {
+    font-size: 1.85rem;
+  }
+  .login-title {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+  }
+  .login-form {
+    gap: 16px;
+  }
+  .input-group label {
+    font-size: 0.82rem;
+  }
+  .input-group input,
+  .input-group select {
+    padding: 12px 13px;
+    font-size: 0.88rem;
+  }
+  .password-input-container input {
+    padding-right: 45px;
+  }
+  .forgot-password-container a {
+    font-size: 0.78rem;
+  }
+  .login-button {
+    padding: 13px;
+    font-size: 0.9rem;
+  }
+}
+
+
+/* CELULARES PEQUEÑOS */
+@media (max-width: 360px) {
+  .login-card {
+    padding: 25px 17px;
+  }
+  .login-brand {
+    font-size: 1.65rem;
+  }
+  .login-title {
+    font-size: 0.7rem;
+  }
+}
+
+
+/* =========================================
+   MODAL PORTAL DE PACIENTES
+========================================= */
+.portal-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  background: rgba(15, 27, 55, 0.60);
+  backdrop-filter: blur(5px);
+  overflow-y: auto;
+  animation: portalOverlayAppear 0.25s ease;
+}
+.portal-modal {
+  position: relative;
+  width: 100%;
+  max-width: 510px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  background: #FFFFFF;
+  border-radius: 22px;
+  padding: 32px;
+  box-shadow: 0 25px 80px rgba(9, 25, 60, 0.25);
+  animation: portalModalAppear 0.3s ease;
+}
+.portal-modal-close {
+  position: absolute;
+  top: 17px;
+  right: 17px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  background: #F6F7FB;
+  color: #213F99;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.portal-modal-close:hover {
+  background: #F7EEEE;
+  color: #C68E8B;
+  transform: rotate(90deg);
+}
+.portal-modal-header {
+  text-align: center;
+  margin-bottom: 25px;
+}
+.portal-modal-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 14px;
+  border-radius: 18px;
+  background: #F7EEEE;
+  color: #213F99;
+}
+.portal-modal-subtitle {
+  display: block;
+  color: #BC8585;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+  margin-bottom: 9px;
+}
+.portal-modal-header h2 {
+  color: #213F99;
+  font-family: Georgia, serif;
+  font-size: 1.85rem;
+  margin: 0;
+  line-height: 1.2;
+}
+.portal-modal-header p {
+  color: #687386;
+  font-size: 0.88rem;
+  margin: 9px 0 0;
+}
+.portal-modal-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 5px;
+  margin-bottom: 24px;
+  background: #F5F6FA;
+  border-radius: 12px;
+  gap: 5px;
+}
+.portal-tab {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 8px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #687386;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.portal-tab:hover {
+  color: #213F99;
+}
+.portal-tab.active {
+  background: #FFFFFF;
+  color: #213F99;
+  box-shadow: 0 3px 12px rgba(25, 45, 90, 0.08);
+}
+.portal-modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+}
+.portal-modal-form .input-group {
+  gap: 7px;
+}
+.portal-modal-form .input-group label {
+  font-size: 0.84rem;
+}
+.portal-modal-form .input-group input,
+.portal-modal-form .input-group select {
+  min-height: 46px;
+  padding: 12px 14px;
+  font-size: 0.88rem;
+  border-radius: 10px;
+}
+.portal-modal-form .password-input-container input {
+  padding-right: 46px;
+}
+.portal-modal-form .toggle-password-btn {
+  right: 8px;
+}
+.portal-register-form {
+  gap: 15px;
+}
+.portal-register-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+.portal-register-grid .input-group {
+  min-width: 0;
+}
+.portal-register-form input,
+.portal-register-form select {
+  width: 100%;
+}
+.portal-submit-button {
+  margin-top: 4px;
+  min-height: 48px;
+}
+.portal-modal-bottom-text {
+  text-align: center;
+  color: #687386;
+  font-size: 0.83rem;
+  margin: 6px 0 0;
+}
+.portal-modal-bottom-text button {
+  border: none;
+  background: transparent;
+  color: #B67E7D;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s ease;
+}
+.portal-modal-bottom-text button:hover {
+  color: #213F99;
+  text-decoration: underline;
+}
+.portal-success-message {
+  padding: 12px 14px;
+  color: #27663B;
+  background: #F0FAF3;
+  border: 1px solid #C8E8D1;
+  border-radius: 9px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.5;
+}
+@keyframes portalOverlayAppear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes portalModalAppear {
+  from { opacity: 0; transform: translateY(18px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (max-width: 600px) {
+  .portal-modal-overlay {
+    align-items: flex-start;
+    padding: 12px;
+  }
+  .portal-modal {
+    max-width: 100%;
+    max-height: calc(100vh - 24px);
+    margin: auto 0;
+    padding: 26px 20px;
+    border-radius: 18px;
+  }
+  .portal-modal-header {
+    margin-bottom: 20px;
+  }
+  .portal-modal-header h2 {
+    font-size: 1.65rem;
+  }
+  .portal-modal-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+  }
+  .portal-modal-tabs {
+    margin-bottom: 20px;
+  }
+  .portal-tab {
+    font-size: 0.8rem;
+    padding: 11px 5px;
+  }
+  .portal-modal-form {
+    gap: 15px;
+  }
+  .portal-register-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .portal-modal-form .input-group input,
+  .portal-modal-form .input-group select {
+    min-height: 44px;
+  }
+}
+@media (max-width: 360px) {
+  .portal-modal {
+    padding: 24px 16px;
+  }
+  .portal-modal-header h2 {
+    font-size: 1.5rem;
+  }
+  .portal-modal-subtitle {
+    font-size: 0.61rem;
+    letter-spacing: 1.3px;
+  }
+}
+

@@ -1,0 +1,408 @@
+
+/* ======================================================
+   CONTENEDOR GENERAL
+====================================================== */
+
+.inicio-doctora {
+    min-height: 100vh;
+    width: 100%;
+    background: #EAE7DD;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+.inicio-doctora-content {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 32px 38px;
+    box-sizing: border-box;
+}
+
+
+/* ======================================================
+   ENCABEZADO
+====================================================== */
+
+.inicio-doctora-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.inicio-doctora-etiqueta {
+    display: inline-block;
+    color: #24449A;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 9px;
+}
+
+.inicio-doctora-header h1 {
+    color: #26354A;
+    font-size: 29px;
+    font-weight: 700;
+    margin: 0 0 8px;
+}
+
+.inicio-doctora-header p {
+    color: #687487;
+    font-size: 14px;
+    margin: 0;
+}
+
+.inicio-doctora-actualizar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 9px;
+    background: #24449A;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    white-space: nowrap;
+}
+
+.inicio-doctora-actualizar:hover:not(:disabled) {
+    background: #19377F;
+    transform: translateY(-2px);
+}
+
+.inicio-doctora-actualizar:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.inicio-doctora-girando {
+    animation: inicioDoctoraGirar 1s linear infinite;
+}
+
+@keyframes inicioDoctoraGirar {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ======================================================
+   SECCIONES
+====================================================== */
+
+.inicio-doctora-seccion {
+    background: #FFFFFF;
+    border-radius: 13px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 5px 18px rgba(37, 47, 65, 0.06);
+}
+
+.inicio-doctora-titulo-seccion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    color: #24449A;
+}
+
+.inicio-doctora-titulo-seccion h2 {
+    color: #26354A;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0 0 6px;
+}
+
+.inicio-doctora-titulo-seccion p {
+    color: #7A8492;
+    font-size: 13px;
+    margin: 0;
+}
+
+
+/* ======================================================
+   TARJETAS DEL RESUMEN
+====================================================== */
+
+.inicio-doctora-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.inicio-doctora-card {
+    min-width: 0;
+    min-height: 165px;
+    padding: 19px;
+    border: 1px solid #E9E5DF;
+    border-radius: 12px;
+    background: #FAF9F6;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.inicio-doctora-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 18px rgba(37, 47, 65, 0.10);
+    border-color: #D8B3B0;
+}
+
+.inicio-doctora-card-superior {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #8B95A4;
+    margin-bottom: 17px;
+}
+
+.inicio-doctora-card-icono {
+    width: 43px;
+    height: 43px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #F2D9D8;
+    color: #24449A;
+}
+
+.inicio-doctora-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.inicio-doctora-card-info span {
+    color: #596579;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.inicio-doctora-card-info strong {
+    color: #26354A;
+    font-size: 27px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.inicio-doctora-card-info small {
+    color: #87909C;
+    font-size: 11px;
+}
+
+
+/* ======================================================
+   COLORES DE LOS MÓDULOS
+====================================================== */
+
+.inicio-doctora-card.pacientes .inicio-doctora-card-icono {
+    background: #E6ECFA;
+    color: #24449A;
+}
+
+.inicio-doctora-card.citas .inicio-doctora-card-icono {
+    background: #F8E5E2;
+    color: #B65E67;
+}
+
+.inicio-doctora-card.tratamientos .inicio-doctora-card-icono {
+    background: #E4F0EA;
+    color: #54856A;
+}
+
+.inicio-doctora-card.pagos .inicio-doctora-card-icono {
+    background: #F6EBD8;
+    color: #A47B35;
+}
+
+.inicio-doctora-card.inventario .inicio-doctora-card-icono {
+    background: #E9E4F4;
+    color: #77639F;
+}
+
+.inicio-doctora-card.usuarios .inicio-doctora-card-icono {
+    background: #E3EDF2;
+    color: #49788F;
+}
+
+.inicio-doctora-card.notificaciones .inicio-doctora-card-icono {
+    background: #F8E4E9;
+    color: #B75B70;
+}
+
+
+/* ======================================================
+   ACCESOS RÁPIDOS
+====================================================== */
+
+.inicio-doctora-accesos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.inicio-doctora-acceso {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #EAE6E0;
+    border-radius: 10px;
+    background: #FFFFFF;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+
+.inicio-doctora-acceso:hover {
+    background: #FBF7F5;
+    border-color: #E5B9B6;
+    transform: translateY(-2px);
+}
+
+.inicio-doctora-acceso-icono {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #F2D9D8;
+    color: #24449A;
+}
+
+.inicio-doctora-acceso-texto {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    min-width: 0;
+}
+
+.inicio-doctora-acceso-texto strong {
+    color: #26354A;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.inicio-doctora-acceso-texto span {
+    color: #7A8492;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.inicio-doctora-acceso-flecha {
+    flex-shrink: 0;
+    color: #A1A8B1;
+}
+
+
+/* ======================================================
+   AVISO
+====================================================== */
+
+.inicio-doctora-aviso {
+    margin-top: 18px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    background: #FFF4E5;
+    border: 1px solid #F0D8AF;
+    color: #8B6125;
+    font-size: 13px;
+}
+
+
+/* ======================================================
+   PIE DEL PANEL
+====================================================== */
+
+.inicio-doctora-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 5px 3px 20px;
+    color: #7A8492;
+    font-size: 12px;
+}
+
+.inicio-doctora-footer div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.inicio-doctora-footer svg {
+    color: #24449A;
+}
+
+
+/* ======================================================
+   RESPONSIVE
+====================================================== */
+
+@media (max-width: 1100px) {
+
+    .inicio-doctora-tarjetas {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 800px) {
+
+    .inicio-doctora-content {
+        padding: 25px 20px;
+    }
+
+    .inicio-doctora-tarjetas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .inicio-doctora-content {
+        padding: 20px 14px;
+    }
+
+    .inicio-doctora-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .inicio-doctora-header h1 {
+        font-size: 24px;
+    }
+
+    .inicio-doctora-actualizar {
+        width: 100%;
+    }
+
+    .inicio-doctora-seccion {
+        padding: 17px;
+    }
+
+    .inicio-doctora-tarjetas {
+        grid-template-columns: 1fr;
+    }
+
+    .inicio-doctora-accesos {
+        grid-template-columns: 1fr;
+    }
+
+    .inicio-doctora-footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+}

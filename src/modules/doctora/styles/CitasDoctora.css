@@ -1,0 +1,376 @@
+.citas-doctora {
+    min-height: 100vh;
+    background-color: #EAE7DD;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+
+/* Contenido principal */
+.citas-content {
+    padding: 36px 40px;
+}
+
+/* Encabezado de la página */
+.citas-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    margin-bottom: 28px;
+}
+
+/* Contenedor del titulo y la descripción */
+.citas-header-texto {
+    display: flex;
+    flex-direction: column;
+}
+
+.citas-header h1 {
+    margin: 0;
+
+    color: #323232;
+
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+/* Descripción breve de la página */
+.citas-description {
+    margin: 6px 0 0;
+
+    color: #6A6A6A;
+
+    font-size: 0.95rem;
+}
+
+/* Botón nueva cita */
+.new-appointment-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 11px 17px;
+
+    background-color: #213F99;
+    color: #FFFFFF;
+
+    border: none;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.new-appointment-button:hover {
+    background-color: #E1B0AC;
+    color: #213F99;
+}
+
+
+/* Búsqueda y Filtros */
+.citas-toolbar {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    margin-bottom: 22px;
+}
+
+.search-box,
+.filter-box {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #E4E4E4;
+    border-radius: 8px;
+
+    padding: 0 13px;
+
+    color: #777777;
+}
+
+.search-box {
+    flex: 1;
+    max-width: 420px;
+}
+
+.search-box input,
+.filter-box input,
+.filter-box select {
+    min-height: 42px;
+
+    background-color: transparent;
+
+    border: none;
+    outline: none;
+
+    color: #323232;
+
+    font-family: inherit;
+    font-size: 0.88rem;
+}
+
+.search-box input {
+    width: 100%;
+}
+
+.filter-box select {
+    cursor: pointer;
+}
+
+
+/* Sección de la tabla */
+.citas-table-section {
+    background-color: #FFFFFF;
+
+    border-radius: 12px;
+
+    padding: 25px;
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.06);
+}
+
+.table-title {
+    margin-bottom: 20px;
+}
+
+.table-title h2 {
+    margin: 0;
+
+    color: #323232;
+
+    font-size: 1.2rem;
+}
+
+.table-title p {
+    margin: 6px 0 0;
+
+    color: #777777;
+
+    font-size: 0.88rem;
+}
+
+
+/* Tabla */
+.citas-table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.citas-table {
+    width: 100%;
+
+    border-collapse: collapse;
+}
+
+.citas-table th {
+    padding: 13px 15px;
+
+    background-color: #F7F5F2;
+
+    color: #323232;
+
+    border-bottom: 1px solid #E8E8E8;
+
+    font-size: 0.82rem;
+    font-weight: 700;
+
+    text-align: left;
+}
+
+.citas-table td {
+    padding: 15px;
+
+    border-bottom: 1px solid #EEEEEE;
+
+    color: #4A4A4A;
+
+    font-size: 0.88rem;
+}
+
+
+/* Tabla vacía */
+.empty-table {
+    height: 230px;
+
+    text-align: center;
+}
+
+.empty-table-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    color: #A0A0A0;
+}
+
+.empty-table-content svg {
+    margin-bottom: 10px;
+
+    color: #E1B0AC;
+}
+
+.empty-table-content p {
+    margin: 0 0 5px;
+
+    color: #4A4A4A;
+
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.empty-table-content span {
+    color: #888888;
+
+    font-size: 0.83rem;
+}
+
+
+/* Responsividad */
+@media (max-width: 900px) {
+
+    .citas-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .citas-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .search-box {
+        max-width: none;
+    }
+
+}
+
+
+/* Acciones de citas: botones compactos solo con iconos */
+.citas-acciones {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.btn-icono-accion {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #ffffff;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-icono-accion:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-icono-accion:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-icono-accion.aceptar {
+  color: #15803d;
+  border-color: #bbf7d0;
+}
+
+.btn-icono-accion.aceptar:hover:not(:disabled) {
+  background: #dcfce7;
+}
+
+.btn-icono-accion.rechazar {
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+.btn-icono-accion.rechazar:hover:not(:disabled) {
+  background: #fee2e2;
+}
+
+.btn-icono-accion.finalizar {
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+}
+
+.btn-icono-accion.finalizar:hover:not(:disabled) {
+  background: #dbeafe;
+}
+
+.estado-icono {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.estado-icono.atendida {
+  color: #15803d;
+}
+
+.estado-icono.cancelada {
+  color: #dc2626;
+}
+
+/* Escobita para limpiar filtros */
+.btn-limpiar-filtros {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #dbe2ea;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #475569;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.btn-limpiar-filtros:hover {
+  background: #f1f5f9;
+  color: #24449a;
+  border-color: #b8c7e8;
+}
+
+.btn-limpiar-filtros:focus-visible,
+.btn-icono-accion:focus-visible {
+  outline: 2px solid #24449a;
+  outline-offset: 2px;
+}
+
+.icono-cargando {
+  animation: girar-icono 1s linear infinite;
+}
+
+@keyframes girar-icono {
+  to {
+    transform: rotate(360deg);
+  }
+}

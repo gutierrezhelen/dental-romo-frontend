@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta Oficial Clínica Dental Romo */
+  --color-beige: #DDD0C8;
+  --color-gris-oscuro: #323232;
+  --color-rosa-caverna: #E1B0AC;
+  --color-rosa-claro: #F2D4D6;
+  --color-azul-marino: #213F99;
+}
+
+/* Configuración general de la aplicación */
+:root {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #213F99;
+  background-color: #f5f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Fondo global sugerido para la aplicación y configuración general del cuerpo de la página */
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #F8F5F2; /* Tono beige neutro suave */
+  color: #323232;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+/* Contenedor principal de React */
+#root {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}

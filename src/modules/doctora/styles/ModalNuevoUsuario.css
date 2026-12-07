@@ -1,0 +1,332 @@
+/* Se crea el fondo que cubre la pantalla cuando el formulario está abierto. */
+.user-modal-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    background-color: rgba(20, 27, 45, 0.45);
+
+    z-index: 1000;
+}
+
+/* Se define el tamaño y apariencia de la ventana del formulario. */
+.user-modal {
+    width: 100%;
+    max-width: 760px;
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    background-color: #FFFFFF;
+
+    border-radius: 14px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+}
+
+/* Se organiza el encabezado manteniendo el título centrado. */
+.user-modal-header {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 100px;
+
+    padding: 20px 80px;
+
+    border-bottom: 1px solid #ECECEC;
+}
+
+/* Se centra el título y la descripción del formulario. */
+.user-modal-title {
+    text-align: center;
+}
+
+/* Se define la apariencia del título principal del modal. */
+.user-modal-title h2 {
+    margin: 0;
+
+    color: #323232;
+
+    font-size: 1.25rem;
+}
+
+/* Se define la apariencia de la descripción que aparece debajo del título. */
+.user-modal-title p {
+    margin: 5px 0 0;
+
+    color: #777777;
+
+    font-size: 0.85rem;
+}
+
+/* Se coloca el icono a la izquierda sin mover el título del centro. */
+.user-modal-icon {
+    position: absolute;
+    left: 38px;
+
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #F2D4D6;
+    color: #213F99;
+
+    border-radius: 10px;
+}
+
+/* Se coloca el botón de cerrar en la esquina superior derecha. */
+.user-modal-close {
+    position: absolute;
+    top: 24px;
+    right: 26px;
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    color: #777777;
+
+    border: none;
+    border-radius: 8px;
+
+    cursor: pointer;
+}
+
+/* Se cambia el fondo del botón de cerrar cuando pasa el cursor. */
+.user-modal-close:hover {
+    background-color: #F4F4F4;
+    color: #323232;
+}
+
+/* Se agrega espacio interno alrededor de todos los campos del formulario. */
+.user-form {
+    padding: 26px;
+}
+
+/* Se colocan dos campos en una misma fila cuando existe espacio suficiente. */
+.user-form-row {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 16px;
+
+    margin-bottom: 18px;
+}
+
+/* Se organiza cada etiqueta, campo y error de forma vertical. */
+.user-form-group {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+/* Se agrega separación a los campos que utilizan una fila completa. */
+.user-full-field {
+    margin-bottom: 18px;
+}
+
+/* Se define el estilo de las etiquetas de los campos. */
+.user-form-group label {
+    color: #323232;
+
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+/* Se resalta el asterisco utilizado para indicar campos obligatorios. */
+.user-form-group label span {
+    margin-left: 3px;
+
+    color: #C84949;
+}
+
+/* Se aplica el mismo diseño a los campos de texto y selectores. */
+.user-form-group input,
+.user-form-group select {
+    width: 100%;
+
+    padding: 11px 12px;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #DCDCDC;
+    border-radius: 8px;
+
+    outline: none;
+
+    color: #323232;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+
+    box-sizing: border-box;
+}
+
+/* Se resalta el campo que tiene el foco para indicar dónde está escribiendo el usuario. */
+.user-form-group input:focus,
+.user-form-group select:focus {
+    border-color: #213F99;
+
+    box-shadow: 0 0 0 3px rgba(33, 63, 153, 0.1);
+}
+
+/* Se crea un contenedor para colocar el icono dentro del campo de contraseña. */
+.user-password-field {
+    position: relative;
+}
+
+/* Se deja espacio a la derecha para que el texto no quede debajo del icono. */
+.user-password-field input {
+    padding-right: 44px;
+}
+
+/* Se coloca el botón para mostrar la contraseña dentro del campo. */
+.user-password-field button {
+    position: absolute;
+
+    top: 50%;
+    right: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 4px;
+
+    background: transparent;
+    color: #777777;
+
+    border: none;
+
+    transform: translateY(-50%);
+
+    cursor: pointer;
+}
+
+/* Se cambia el color del icono cuando pasa el cursor. */
+.user-password-field button:hover {
+    color: #213F99;
+}
+
+/* Se define el estilo de los mensajes de validación. */
+.user-form-error {
+    color: #C84949;
+
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+/* Se colocan los botones del formulario hacia el lado derecho. */
+.user-form-actions {
+    display: flex;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #EEEEEE;
+}
+
+/* Se aplica una base visual común a los botones del formulario. */
+.user-cancel-button,
+.user-save-button {
+    min-width: 130px;
+
+    padding: 11px 16px;
+
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+/* Se utiliza un estilo secundario para el botón Cancelar. */
+.user-cancel-button {
+    background-color: #FFFFFF;
+    color: #555555;
+
+    border: 1px solid #D8D8D8;
+}
+
+/* Se muestra una respuesta visual cuando el cursor pasa sobre Cancelar. */
+.user-cancel-button:hover {
+    background-color: #F5F5F5;
+}
+
+/* Se utiliza el color principal para destacar la acción Guardar usuario. */
+.user-save-button {
+    background-color: #213F99;
+    color: #FFFFFF;
+
+    border: 1px solid #213F99;
+}
+
+/* Se cambia el estilo del botón principal cuando pasa el cursor. */
+.user-save-button:hover {
+    background-color: #E1B0AC;
+    color: #213F99;
+
+    border-color: #E1B0AC;
+}
+
+/* Se adapta el formulario cuando se visualiza en una pantalla pequeña. */
+@media (max-width: 650px) {
+
+    /* Se reduce el espacio alrededor del modal para aprovechar mejor la pantalla. */
+    .user-modal-overlay {
+        padding: 12px;
+    }
+
+    /* Se coloca un campo debajo del otro en lugar de mantener dos columnas. */
+    .user-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    /* Se reserva espacio para el icono y el botón de cerrar. */
+    .user-modal-header {
+        padding-left: 65px;
+        padding-right: 65px;
+    }
+
+    /* Se acerca el icono al borde en pantallas pequeñas. */
+    .user-modal-icon {
+        left: 16px;
+    }
+
+    /* Se acerca el botón de cerrar al borde derecho. */
+    .user-modal-close {
+        right: 16px;
+    }
+
+    /* Se colocan los botones uno debajo del otro. */
+    .user-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    /* Se permite que ambos botones utilicen todo el ancho disponible. */
+    .user-cancel-button,
+    .user-save-button {
+        width: 100%;
+    }
+}

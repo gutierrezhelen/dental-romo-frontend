@@ -1,0 +1,146 @@
+
+/* Contenedor principal del buscador */
+.buscador-relacion {
+    position: relative;
+    width: 100%;
+}
+
+/* Campo que contiene el icono y el input. */
+.buscador-relacion-campo {
+    position: relative;
+    width: 100%;
+}
+
+/* Icono de búsqueda */
+.buscador-relacion-icono {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #213F99;
+    pointer-events: none;
+}
+
+/* Campo de búsqueda */
+.buscador-relacion-campo .buscador-relacion-input {
+    width: 100%;
+    min-height: 42px;
+    box-sizing: border-box;
+
+    /* Se deja espacio suficiente para el icono de búsqueda. */
+    padding: 0 15px 0 42px !important;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #D9D9D9;
+    border-radius: 10px;
+
+    color: #323232;
+
+    font-family: inherit;
+    font-size: 0.95rem;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* Cuando el usuario escribe en el buscador. */
+.buscador-relacion-campo .buscador-relacion-input:focus {
+    border-color: #213F99;
+
+    box-shadow: 0 0 0 3px rgba(33, 63, 153, 0.08);
+}
+
+/* Texto de ejemplo del buscador */
+.buscador-relacion-input::placeholder {
+    color: #777777;
+}
+
+/* Lista donde aparecen los resultados. */
+.buscador-relacion-resultados {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    width: 100%;
+    max-height: 190px;
+
+    z-index: 20;
+
+    overflow-y: auto;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #D9D9D9;
+    border-radius: 8px;
+
+    box-shadow: 0 5px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Cada resultado disponible. */
+.buscador-relacion-opcion {
+    width: 100%;
+
+    padding: 12px 15px;
+
+    background-color: #FFFFFF;
+
+    border: none;
+
+    color: #323232;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+
+    text-align: left;
+
+    cursor: pointer;
+}
+
+/* Efecto cuando el usuario pasa el cursor sobre un resultado. */
+.buscador-relacion-opcion:hover {
+    background-color: #F2D4D6;
+}
+
+/* Resultado seleccionado. */
+.buscador-relacion-opcion.seleccionada {
+    background-color: #F2D4D6;
+    color: #213F99;
+    font-weight: 600;
+}
+
+/* Mensaje cuando no existen resultados. */
+.buscador-relacion-vacio {
+    margin: 0;
+    padding: 14px 15px;
+
+    color: #777777;
+
+    font-size: 0.88rem;
+}
+
+/* Resalta con un fondo amarillo claro el nombre de los pacientes inactivos. */
+.buscador-relacion-opcion.paciente-inactivo {
+    background-color: #fff3cd;
+    color: #213F99;
+    border-radius: 8px;
+}
+
+/* Evita que los registros inactivos parezcan seleccionables. */
+.buscador-relacion-opcion:disabled {
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+/* Evita aplicar el efecto hover a los registros inactivos. */
+.buscador-relacion-opcion:disabled:hover {
+    background-color: #fff3cd;
+}
+
+/* Mantiene el ancho completo de cada resultado. */
+.buscador-relacion-opcion {
+    width: 100%;
+    text-align: left;
+}

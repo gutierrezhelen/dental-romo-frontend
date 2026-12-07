@@ -1,0 +1,903 @@
+
+/* =========================================================
+   CONTENEDOR PRINCIPAL
+========================================================= */
+
+.consentimientos-contenedor {
+    width: 100%;
+    max-width: 100%;
+    padding: 8px 0;
+    color: #333;
+    box-sizing: border-box;
+}
+
+.consentimientos-encabezado {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.consentimientos-encabezado-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    color: #244394;
+    background: #f4e5e3;
+    border-radius: 12px;
+}
+
+.consentimientos-encabezado h2 {
+    margin: 0 0 5px;
+    color: #244394;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.consentimientos-encabezado p {
+    margin: 0;
+    color: #6b6b6b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* =========================================================
+   TARJETAS DE OPCIONES
+========================================================= */
+
+.consentimientos-opciones {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.consentimiento-opcion {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    width: 100%;
+    min-width: 0;
+    padding: 20px;
+    text-align: left;
+    background: #fff;
+    border: 1px solid #e6e1d8;
+    border-radius: 13px;
+    cursor: pointer;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.consentimiento-opcion:hover {
+    transform: translateY(-2px);
+    border-color: #e1b0ac;
+    box-shadow: 0 5px 15px rgba(36, 67, 148, 0.09);
+}
+
+.consentimiento-opcion-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    color: #244394;
+    background: #f4e5e3;
+    border-radius: 11px;
+}
+
+.consentimiento-opcion-texto {
+    min-width: 0;
+}
+
+.consentimiento-opcion-texto h3 {
+    margin: 1px 0 8px;
+    color: #244394;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.consentimiento-opcion-texto p {
+    margin: 0;
+    color: #666;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.consentimiento-opcion-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 13px;
+    color: #244394;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.consentimiento-opcion-link svg {
+    transform: rotate(180deg);
+}
+
+/* =========================================================
+   FORMULARIO
+========================================================= */
+
+.consentimiento-formulario {
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+    padding: 0;
+    color: #333;
+    box-sizing: border-box;
+}
+
+.consentimiento-formulario-header {
+    margin-bottom: 16px;
+}
+
+.consentimiento-btn-regresar {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 13px;
+    padding: 7px 11px;
+    color: #244394;
+    background: #fff;
+    border: 1px solid #ddd6cc;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.consentimiento-btn-regresar:hover {
+    background: #f6efee;
+}
+
+/* Títulos principales de los formularios de consentimiento */
+
+.consentimiento-titulo,
+.consentimiento-titulo h2,
+.consentimiento-titulo h2 *,
+.consentimiento-titulo svg {
+    color: #244394 !important;
+}
+
+.consentimiento-titulo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.consentimiento-titulo > svg {
+    flex-shrink: 0;
+}
+
+.consentimiento-titulo h2 {
+    margin: 0 0 4px;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.consentimiento-titulo p {
+    margin: 0;
+    color: #666;
+    font-size: 12px;
+}
+
+/* =========================================================
+   SECCIONES
+========================================================= */
+
+.consentimiento-seccion {
+    width: 100%;
+    margin-bottom: 13px;
+    padding: 15px;
+    background: #fff;
+    border: 1px solid #e5e0d8;
+    border-radius: 12px;
+    box-sizing: border-box;
+}
+
+.consentimiento-seccion h3 {
+    margin: 0 0 11px;
+    padding-bottom: 7px;
+    color: #244394;
+    border-bottom: 1px solid #eee8e1;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* =========================================================
+   CAMPOS
+========================================================= */
+
+.consentimiento-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+}
+
+.consentimiento-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 10px;
+    min-width: 0;
+}
+
+.consentimiento-campo:last-child {
+    margin-bottom: 0;
+}
+
+.consentimiento-campo-completo {
+    grid-column: 1 / -1;
+}
+
+.consentimiento-seccion label {
+    color: #444;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.consentimiento-seccion input,
+.consentimiento-seccion select,
+.consentimiento-seccion textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 7px 9px;
+    color: #333;
+    background: #fff;
+    border: 1px solid #d8d3ca;
+    border-radius: 7px;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.consentimiento-seccion input:focus,
+.consentimiento-seccion select:focus,
+.consentimiento-seccion textarea:focus {
+    border-color: #244394;
+    box-shadow: 0 0 0 3px rgba(36, 67, 148, 0.08);
+}
+
+.consentimiento-seccion textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+.consentimiento-seccion select {
+    cursor: pointer;
+}
+
+/* Selector de tratamiento */
+
+.consentimiento-selector-tratamiento {
+    position: relative;
+}
+
+.consentimiento-selector-tratamiento select {
+    min-height: 36px;
+    padding-right: 35px;
+}
+
+.consentimiento-tratamientos-mensaje {
+    margin: 8px 0 0;
+    color: #777;
+    font-size: 12px;
+}
+
+.consentimiento-tratamientos-error {
+    color: #a12e2e;
+}
+
+/* =========================================================
+   FIRMA
+========================================================= */
+
+.consentimiento-firma-canvas {
+    display: block;
+    width: 100%;
+    max-width: 550px;
+    height: 140px;
+    background-color: #fff;
+    background-image:
+        linear-gradient(
+            rgba(244, 229, 227, 0.15),
+            rgba(244, 229, 227, 0.15)
+        );
+    border: 1px dashed #c8bdb5;
+    border-radius: 9px;
+    cursor: crosshair;
+    touch-action: none;
+}
+
+.consentimiento-ayuda {
+    margin: -3px 0 10px;
+    color: #666;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.consentimiento-btn-secundario {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 8px;
+    padding: 7px 11px;
+    color: #244394;
+    background: #f7f5f1;
+    border: 1px solid #d9d5cc;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.consentimiento-btn-secundario:hover {
+    background: #f1e7e5;
+}
+
+/* =========================================================
+   BOTÓN GUARDAR
+========================================================= */
+
+.consentimiento-acciones {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 15px;
+    margin-bottom: 12px;
+}
+
+.consentimiento-btn-guardar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 15px;
+    color: #fff;
+    background: #244394;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.consentimiento-btn-guardar:hover {
+    background: #1c3475;
+}
+
+.consentimiento-btn-guardar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =========================================================
+   ALERTAS
+========================================================= */
+
+.consentimiento-alerta {
+    margin-bottom: 16px;
+    padding: 11px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.consentimiento-alerta-exito {
+    color: #23633d;
+    background: #e8f5ec;
+    border: 1px solid #b8dfc3;
+}
+
+.consentimiento-alerta-error {
+    color: #9b2c2c;
+    background: #fbeaea;
+    border: 1px solid #efc0c0;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+    .consentimientos-opciones {
+        grid-template-columns: 1fr;
+    }
+
+    .consentimiento-formulario {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .consentimientos-encabezado h2 {
+        font-size: 19px;
+    }
+
+    .consentimiento-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .consentimiento-campo-completo {
+        grid-column: auto;
+    }
+
+    .consentimiento-seccion {
+        padding: 13px;
+    }
+
+    .consentimiento-titulo h2 {
+        font-size: 17px;
+    }
+
+    .consentimiento-firma-canvas {
+        height: 130px;
+    }
+
+    .consentimiento-acciones {
+        justify-content: stretch;
+    }
+
+    .consentimiento-btn-guardar {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   CONSENTIMIENTOS REGISTRADOS
+========================================== */
+
+.consentimientos-registrados {
+    margin-top: 35px;
+    width: 100%;
+}
+
+.consentimientos-registrados-encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.consentimientos-registrados-encabezado h2 {
+    margin: 0 0 8px;
+    color: #244394;
+    font-size: 22px;
+}
+
+.consentimientos-registrados-encabezado p {
+    margin: 0;
+    color: #77716a;
+    font-size: 14px;
+}
+
+.consentimientos-registrados-recargar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid #d8a0ad;
+    border-radius: 9px;
+    background: #fff;
+    color: #9b5265;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.consentimientos-registrados-recargar:hover {
+    background: #f9edf0;
+}
+
+.consentimientos-registrados-cargando {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 30px;
+    color: #8c6470;
+}
+
+.consentimientos-registrados-error {
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid #e6b5b5;
+    border-radius: 8px;
+    background: #fff1f1;
+    color: #9c3535;
+}
+
+.consentimientos-registrados-vacio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 35px 20px;
+    border: 1px dashed #d8c9c0;
+    border-radius: 12px;
+    background: #fffdfb;
+    color: #8a8178;
+    text-align: center;
+}
+
+.consentimientos-registrados-vacio h3 {
+    margin: 14px 0 8px;
+    color: #4d463f;
+}
+
+.consentimientos-registrados-vacio p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.consentimientos-registrados-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.consentimiento-registrado-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px;
+    border: 1px solid #e6ddd5;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 3px 10px rgba(50, 40, 30, 0.04);
+}
+
+.consentimiento-registrado-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: #f7e8ec;
+    color: #a75f74;
+}
+
+.consentimiento-registrado-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.consentimiento-registrado-info h3 {
+    margin: 0 0 9px;
+    color: #244394;
+    font-size: 16px;
+}
+
+.consentimiento-registrado-info p {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 5px 0;
+    color: #77716a;
+    font-size: 13px;
+}
+
+.consentimiento-registrado-estado {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.consentimiento-registrado-estado.aceptado {
+    background: #e4f4e8;
+    color: #28733e;
+}
+
+.consentimiento-registrado-estado.pendiente {
+    background: #fff0d7;
+    color: #94651d;
+}
+
+.consentimiento-registrado-ver {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: none;
+    border-radius: 8px;
+    background: #a85f75;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.consentimiento-registrado-ver:hover {
+    background: #914b61;
+}
+
+/* Modal para consultar el documento */
+
+.consentimiento-registrado-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(30, 25, 25, 0.55);
+}
+
+.consentimiento-registrado-modal {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 750px;
+    max-height: 90vh;
+    overflow: hidden;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+.consentimiento-registrado-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px 25px;
+    border-bottom: 1px solid #eee5df;
+}
+
+.consentimiento-registrado-modal-header h2 {
+    margin: 0 0 7px;
+    color: #244394;
+    font-size: 20px;
+}
+
+.consentimiento-registrado-modal-header p {
+    margin: 0;
+    color: #80776f;
+    font-size: 13px;
+}
+
+.consentimiento-registrado-modal-header button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: #777;
+    cursor: pointer;
+}
+
+.consentimiento-registrado-modal-body {
+    padding: 25px;
+    overflow-y: auto;
+}
+
+.consentimiento-registrado-campo {
+    padding: 13px 0;
+    border-bottom: 1px solid #f0e9e4;
+}
+
+.consentimiento-registrado-campo strong {
+    display: block;
+    margin-bottom: 7px;
+    color: #8d5366;
+    font-size: 13px;
+    text-transform: capitalize;
+}
+
+.consentimiento-registrado-campo p {
+    margin: 0;
+    color: #4b4640;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.consentimiento-registrado-firma {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.consentimiento-registrado-firma strong {
+    color: #8d5366;
+}
+
+.consentimiento-registrado-firma img {
+    display: block;
+    max-width: 100%;
+    width: 300px;
+    height: auto;
+    padding: 10px;
+    border: 1px solid #e5ddd6;
+    border-radius: 8px;
+    background: white;
+}
+
+/* ==========================================
+   BOTONES DE LOS DOS CONSENTIMIENTOS
+========================================== */
+
+.consentimiento-registrado-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 14px;
+    padding: 18px 25px;
+    border-top: 1px solid #eee5df;
+}
+
+.consentimiento-registrado-modal-footer button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #79c9e8;
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 600;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.consentimiento-registrado-modal-footer button:hover {
+    background: #55b5dc;
+    transform: translateY(-1px);
+}
+
+.girando {
+    animation: consentimiento-girar 1s linear infinite;
+}
+
+@keyframes consentimiento-girar {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 700px) {
+    .consentimientos-registrados-encabezado {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .consentimiento-registrado-card {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .consentimiento-registrado-ver {
+        width: 100%;
+    }
+
+    .consentimiento-registrado-modal-header,
+    .consentimiento-registrado-modal-body {
+        padding: 18px;
+    }
+}
+
+/* Títulos azules de los consentimientos */
+
+.consentimiento-interrogatorio h2,
+.consentimiento-diagnostico h2,
+.consentimiento-interrogatorio h3,
+.consentimiento-diagnostico h3 {
+    color: #244394 !important;
+}
+
+/* =========================================================
+   AJUSTE DEL FONDO BLANCO DEL EXPEDIENTE
+   PARA LOS FORMULARIOS DE CONSENTIMIENTO
+========================================================= */
+
+/* El panel blanco se ajusta al contenido del consentimiento */
+.expediente-panel:has(.consentimiento-formulario) {
+    width: 100%;
+    max-width: 1000px;
+    margin: 20px auto;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+/* El formulario conserva su tamaño actual */
+.expediente-panel .consentimiento-formulario {
+    width: 100%;
+    max-width: 950px;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+/* Evita que el contenido interno se desborde */
+.expediente-panel .consentimiento-formulario > * {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* Ajuste para pantallas pequeñas */
+@media (max-width: 900px) {
+    .expediente-panel:has(.consentimiento-formulario) {
+        max-width: 100%;
+        padding: 18px;
+    }
+
+    .expediente-panel .consentimiento-formulario {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
+    .expediente-panel:has(.consentimiento-formulario) {
+        padding: 12px;
+        margin: 12px auto;
+    }
+}
+
+
+/* =========================================================
+   CHECKLIST DE TRATAMIENTO
+========================================================= */
+
+.consentimiento-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0 14px;
+    padding: 12px 14px;
+    color: #244394;
+    background: #f8f4f1;
+    border: 1px solid #e6ddd5;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.consentimiento-checkbox input[type="checkbox"] {
+    appearance: auto;
+    -webkit-appearance: checkbox;
+    width: 17px;
+    min-width: 17px;
+    height: 17px;
+    margin: 0;
+    padding: 0;
+    accent-color: #244394;
+    cursor: pointer;
+    box-shadow: none;
+}
+
+.consentimiento-checkbox input[type="checkbox"]:focus {
+    box-shadow: none;
+}
+
+.consentimiento-seccion .consentimiento-checkbox {
+    width: fit-content;
+    max-width: 100%;
+}

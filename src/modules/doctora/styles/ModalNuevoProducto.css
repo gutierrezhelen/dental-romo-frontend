@@ -1,0 +1,280 @@
+/* Fondo del modal */
+.product-modal-overlay {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 24px;
+
+    background-color: rgba(20, 27, 45, 0.45);
+
+    z-index: 1000;
+}
+
+/* Ventana modal */
+.product-modal {
+    width: 100%;
+    max-width: 720px;
+    max-height: 90vh;
+
+    overflow-y: auto;
+
+    background-color: #FFFFFF;
+
+    border-radius: 14px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+}
+
+/* Encabezado */
+.product-modal-header {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 100px;
+
+    padding: 20px 80px;
+
+    border-bottom: 1px solid #ECECEC;
+}
+
+.product-modal-title {
+    text-align: center;
+}
+
+.product-modal-title h2 {
+    margin: 0;
+
+    color: #323232;
+
+    font-size: 1.25rem;
+}
+
+.product-modal-title p {
+    margin: 5px 0 0;
+
+    color: #777777;
+
+    font-size: 0.85rem;
+}
+
+.product-modal-icon {
+    position: absolute;
+    left: 38px;
+
+    width: 44px;
+    height: 44px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: #F2D4D6;
+    color: #213F99;
+
+    border-radius: 10px;
+}
+
+.product-modal-close {
+    position: absolute;
+    top: 24px;
+    right: 26px;
+
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 8px;
+
+    color: #777777;
+
+    cursor: pointer;
+}
+
+.product-modal-close:hover {
+    background-color: #F4F4F4;
+
+    color: #323232;
+}
+
+/* Formulario */
+.product-form {
+    padding: 26px;
+}
+
+.product-form-row {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 16px;
+
+    margin-bottom: 18px;
+}
+
+.product-form-group {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+}
+
+.product-full-field {
+    margin-bottom: 18px;
+}
+
+.product-form-group label {
+    color: #323232;
+
+    font-size: 0.88rem;
+    font-weight: 600;
+}
+
+.product-form-group label span {
+    margin-left: 3px;
+
+    color: #C84949;
+}
+
+.product-form-group input,
+.product-form-group select,
+.product-form-group textarea {
+    width: 100%;
+
+    padding: 11px 12px;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #DCDCDC;
+    border-radius: 8px;
+
+    outline: none;
+
+    color: #323232;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+
+    box-sizing: border-box;
+}
+
+.product-form-group textarea {
+    resize: vertical;
+}
+
+.product-form-group input:focus,
+.product-form-group select:focus,
+.product-form-group textarea:focus {
+    border-color: #213F99;
+
+    box-shadow: 0 0 0 3px rgba(33, 63, 153, 0.1);
+}
+
+/* Errores */
+.product-error {
+    color: #C84949;
+
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+/* Botones */
+.product-form-actions {
+    display: flex;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #EEEEEE;
+}
+
+.product-cancel-button,
+.product-save-button {
+    min-width: 130px;
+
+    padding: 11px 16px;
+
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.product-cancel-button {
+    background-color: #FFFFFF;
+
+    color: #555555;
+
+    border: 1px solid #D8D8D8;
+}
+
+.product-cancel-button:hover {
+    background-color: #F5F5F5;
+}
+
+.product-save-button {
+    background-color: #213F99;
+
+    color: #FFFFFF;
+
+    border: 1px solid #213F99;
+}
+
+.product-save-button:hover {
+    background-color: #E1B0AC;
+
+    color: #213F99;
+
+    border-color: #E1B0AC;
+}
+
+/* Responsividad */
+@media (max-width: 650px) {
+
+    .product-modal-overlay {
+        padding: 12px;
+    }
+
+    .product-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .product-modal-header {
+        padding-left: 65px;
+        padding-right: 65px;
+    }
+
+    .product-modal-icon {
+        left: 16px;
+    }
+
+    .product-modal-close {
+        right: 16px;
+    }
+
+    .product-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .product-cancel-button,
+    .product-save-button {
+        width: 100%;
+    }
+}

@@ -1,0 +1,1341 @@
+
+/* CONTENEDOR PRINCIPAL */
+.pagina-web-admin {
+    width: 100%;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+/* ENCABEZADO */
+.pagina-web-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.pagina-web-header h1 {
+    margin: 0;
+    color: #243b80;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.pagina-web-header p {
+    margin-top: 8px;
+    color: #6b7280;
+    font-size: 14px;
+}
+
+/* GRID DE SECCIONES */
+.pagina-web-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* TARJETAS */
+.pagina-web-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e8edf5;
+    border-radius: 15px;
+    box-shadow: 0 3px 12px rgba(36, 59, 128, 0.04);
+    box-sizing: border-box;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pagina-web-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(36, 59, 128, 0.08);
+}
+
+/* ICONO */
+.pagina-web-card-icon {
+    width: 52px;
+    height: 52px;
+    min-width: 52px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #f0f4ff;
+    border-radius: 13px;
+    font-size: 25px;
+}
+
+/* INFORMACIÓN */
+.pagina-web-card-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.pagina-web-card-info h3 {
+    margin: 0 0 7px;
+    color: #243b80;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.pagina-web-card-info p {
+    margin: 0;
+    color: #737b8c;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* BOTÓN EDITAR */
+.pagina-web-btn-editar {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 9px;
+    background: #294a9b;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    white-space: nowrap;
+}
+
+.pagina-web-btn-editar:hover {
+    background: #1e3675;
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    .pagina-web-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* CELULAR */
+@media (max-width: 600px) {
+    .pagina-web-admin {
+        padding: 15px;
+    }
+
+    .pagina-web-header h1 {
+        font-size: 22px;
+    }
+
+    .pagina-web-card {
+        padding: 16px;
+        gap: 12px;
+    }
+
+    .pagina-web-card-icon {
+        width: 43px;
+        height: 43px;
+        min-width: 43px;
+        font-size: 21px;
+    }
+
+    .pagina-web-card-info h3 {
+        font-size: 15px;
+    }
+
+    .pagina-web-card-info p {
+        font-size: 12px;
+    }
+
+    .pagina-web-btn-editar {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+}
+
+/* ================================
+   MODAL DE EDICIÓN DE PÁGINA WEB
+================================ */
+
+.pagina-web-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 27, 55, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 9999;
+    box-sizing: border-box;
+}
+
+.pagina-web-modal {
+    width: 100%;
+    max-width: 650px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+    animation: paginaWebModalEntrada 0.2s ease;
+}
+
+.pagina-web-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 24px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.pagina-web-modal-header h2 {
+    margin: 0;
+    color: #243b80;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.pagina-web-modal-header p {
+    margin: 8px 0 0;
+    color: #778197;
+    font-size: 13px;
+}
+
+.pagina-web-modal-cerrar {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border: none;
+    border-radius: 9px;
+    background: #f2f4f9;
+    color: #40527d;
+    font-size: 25px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pagina-web-modal-cerrar:hover {
+    background: #e6eaf3;
+}
+
+.pagina-web-modal-body {
+    padding: 24px;
+    color: #48546b;
+    font-size: 14px;
+}
+
+@keyframes paginaWebModalEntrada {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .pagina-web-modal-overlay {
+        padding: 12px;
+    }
+
+    .pagina-web-modal {
+        max-height: 92vh;
+        border-radius: 14px;
+    }
+
+    .pagina-web-modal-header {
+        padding: 18px;
+    }
+
+    .pagina-web-modal-header h2 {
+        font-size: 18px;
+    }
+
+    .pagina-web-modal-body {
+        padding: 18px;
+    }
+}
+
+/* ================================
+   FORMULARIO DE EDICIÓN WEB
+================================ */
+
+.pagina-web-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.pagina-web-form-group label {
+    color: #243b80;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.pagina-web-form-group input,
+.pagina-web-form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #dce3ef;
+    border-radius: 10px;
+    background-color: #ffffff;
+    color: #35415b;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pagina-web-form-group input:focus,
+.pagina-web-form-group textarea:focus {
+    border-color: #294a9b;
+    box-shadow: 0 0 0 3px rgba(41, 74, 155, 0.10);
+}
+
+.pagina-web-form-group input::placeholder,
+.pagina-web-form-group textarea::placeholder {
+    color: #a0a9ba;
+}
+
+.pagina-web-form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.6;
+}
+
+/* AJUSTES PARA CELULAR */
+@media (max-width: 600px) {
+    .pagina-web-form-group {
+        margin-bottom: 16px;
+    }
+
+    .pagina-web-form-group input,
+    .pagina-web-form-group textarea {
+        padding: 11px 12px;
+        font-size: 13px;
+    }
+}
+/* ============================================================
+   DENTAL ROMO
+   Módulo: Administración de página web
+   ============================================================ */
+
+
+/* ============================================================
+   1. PIE DEL MODAL
+   Contenedor de los botones Cancelar y Guardar cambios
+   ============================================================ */
+
+.pagina-web-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+
+    padding: 18px 24px;
+
+    border-top: 1px solid #E8ECF5;
+
+    background-color: #FFFFFF;
+}
+
+
+/* ============================================================
+   2. BOTÓN CANCELAR
+   ============================================================ */
+
+.pagina-web-btn-cancelar {
+    padding: 11px 20px;
+
+    border: 1px solid #D5DCEB;
+    border-radius: 8px;
+
+    background-color: #FFFFFF;
+    color: #34415D;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.pagina-web-btn-cancelar:hover {
+    background-color: #F3F5F9;
+}
+
+.pagina-web-btn-cancelar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   3. BOTÓN GUARDAR CAMBIOS
+   ============================================================ */
+
+.pagina-web-btn-guardar {
+    padding: 11px 22px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: #243F96;
+    color: #FFFFFF;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.pagina-web-btn-guardar:hover {
+    background-color: #1A317B;
+    transform: translateY(-1px);
+}
+
+.pagina-web-btn-guardar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* ============================================================
+   4. CONTENEDOR DE VISTA PREVIA DE IMAGEN
+   ============================================================ */
+
+.pagina-web-preview-imagen {
+    margin-top: 16px;
+    padding: 14px;
+
+    border: 1px solid #E1E7F2;
+    border-radius: 10px;
+
+    background-color: #F8FAFD;
+}
+
+
+/* Texto que identifica la vista previa */
+
+.pagina-web-preview-imagen p {
+    margin: 0 0 10px;
+
+    color: #34415D;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* Imagen seleccionada o imagen actual */
+
+.pagina-web-preview-imagen img {
+    display: block;
+
+    width: 100%;
+    max-height: 280px;
+
+    object-fit: cover;
+
+    border-radius: 8px;
+    border: 1px solid #E1E7F2;
+}
+
+
+/* ============================================================
+   5. CHECKBOX DE VISIBILIDAD
+   ============================================================ */
+
+.pagina-web-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 8px;
+
+    color: #34415D;
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+.pagina-web-checkbox input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+
+    accent-color: #243F96;
+
+    cursor: pointer;
+}
+
+
+/* ============================================================
+   6. MENSAJES DEL SISTEMA
+   ============================================================ */
+
+.pagina-web-mensaje {
+    margin-top: 16px;
+    padding: 12px 15px;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 500;
+}
+
+
+/* Mensaje de éxito */
+
+.pagina-web-mensaje.success {
+    color: #236B45;
+    background-color: #EAF7EF;
+    border: 1px solid #B9E2C8;
+}
+
+
+/* Mensaje de error */
+
+.pagina-web-mensaje.error {
+    color: #A12E36;
+    background-color: #FCECEE;
+    border: 1px solid #F1C2C7;
+}
+
+
+/* ============================================================
+   7. MENSAJE DE CARGA
+   ============================================================ */
+
+.pagina-web-cargando {
+    padding: 12px 0;
+
+    color: #243F96;
+
+    font-size: 14px;
+    font-weight: 500;
+}
+
+
+/* ============================================================
+   8. ADAPTACIÓN PARA CELULARES
+   ============================================================ */
+
+@media (max-width: 600px) {
+
+    /* Botones del modal */
+    .pagina-web-modal-footer {
+        padding: 15px;
+        gap: 8px;
+    }
+
+    .pagina-web-btn-cancelar,
+    .pagina-web-btn-guardar {
+        flex: 1;
+
+        padding: 11px 12px;
+
+        font-size: 13px;
+    }
+
+    /* Vista previa de imagen */
+    .pagina-web-preview-imagen {
+        padding: 10px;
+    }
+
+    .pagina-web-preview-imagen img {
+        max-height: 200px;
+    }
+
+}
+
+/* ============================================================
+   DENTAL ROMO
+   Módulo: Administración de página web
+   Paso 20.2: Alerta personalizada para confirmar guardado
+   ============================================================ */
+
+
+/* ============================================================
+   1. FONDO OSCURO DE LA ALERTA
+   ============================================================ */
+
+.pagina-web-confirmacion-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+    box-sizing: border-box;
+
+    background-color: rgba(20, 29, 48, 0.55);
+    backdrop-filter: blur(3px);
+
+    animation: paginaWebAlertaEntrada 0.2s ease;
+}
+
+
+/* ============================================================
+   2. CONTENEDOR PRINCIPAL DE LA ALERTA
+   ============================================================ */
+
+.pagina-web-confirmacion-modal {
+    width: 100%;
+    max-width: 420px;
+
+    padding: 30px;
+
+    box-sizing: border-box;
+
+    background-color: #FFFFFF;
+
+    border: 1px solid #E6EAF2;
+    border-radius: 20px;
+
+    box-shadow: 0 20px 60px rgba(20, 35, 70, 0.20);
+
+    text-align: center;
+
+    animation: paginaWebAlertaEscala 0.25s ease;
+}
+
+
+/* ============================================================
+   3. ICONO DE CONFIRMACIÓN
+   ============================================================ */
+
+.pagina-web-confirmacion-icono {
+    width: 64px;
+    height: 64px;
+
+    margin: 0 auto 18px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 50%;
+
+    background-color: #EEF2FF;
+    color: #29469B;
+}
+
+.pagina-web-confirmacion-icono span {
+    font-size: 30px;
+    font-weight: 600;
+}
+
+
+/* ============================================================
+   4. TÍTULO
+   ============================================================ */
+
+.pagina-web-confirmacion-modal h2 {
+    margin: 0 0 12px;
+
+    color: #263F88;
+
+    font-size: 22px;
+    font-weight: 700;
+}
+
+
+/* ============================================================
+   5. DESCRIPCIÓN
+   ============================================================ */
+
+.pagina-web-confirmacion-modal > p {
+    margin: 0;
+
+    color: #71809B;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* ============================================================
+   6. INFORMACIÓN ADICIONAL
+   ============================================================ */
+
+.pagina-web-confirmacion-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    margin-top: 22px;
+    padding: 14px;
+
+    border-radius: 12px;
+
+    background-color: #F6F8FC;
+
+    text-align: left;
+}
+
+.pagina-web-confirmacion-info span {
+    flex-shrink: 0;
+    font-size: 17px;
+}
+
+.pagina-web-confirmacion-info p {
+    margin: 0;
+
+    color: #52627F;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* ============================================================
+   7. CONTENEDOR DE BOTONES
+   ============================================================ */
+
+.pagina-web-confirmacion-botones {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+
+    margin-top: 26px;
+}
+
+
+/* ============================================================
+   8. BOTÓN CANCELAR
+   ============================================================ */
+
+.pagina-web-confirmacion-cancelar {
+    flex: 1;
+
+    padding: 12px 16px;
+
+    border: 1px solid #D9E0ED;
+    border-radius: 10px;
+
+    background-color: #FFFFFF;
+    color: #34415D;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.pagina-web-confirmacion-cancelar:hover {
+    background-color: #F3F5F9;
+    border-color: #C3CDDF;
+}
+
+
+/* ============================================================
+   9. BOTÓN SÍ, GUARDAR
+   ============================================================ */
+
+.pagina-web-confirmacion-aceptar {
+    flex: 1;
+
+    padding: 12px 16px;
+
+    border: none;
+    border-radius: 10px;
+
+    background-color: #29469B;
+    color: #FFFFFF;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.pagina-web-confirmacion-aceptar:hover {
+    background-color: #1E357E;
+    transform: translateY(-1px);
+}
+
+.pagina-web-confirmacion-aceptar:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* ============================================================
+   10. ANIMACIÓN DE APARICIÓN
+   ============================================================ */
+
+@keyframes paginaWebAlertaEntrada {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* ============================================================
+   11. ANIMACIÓN DEL MODAL
+   ============================================================ */
+
+@keyframes paginaWebAlertaEscala {
+    from {
+        opacity: 0;
+        transform: scale(0.94) translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+
+/* ============================================================
+   12. ADAPTACIÓN PARA CELULARES
+   ============================================================ */
+
+@media (max-width: 480px) {
+
+    .pagina-web-confirmacion-modal {
+        max-width: 360px;
+        padding: 24px 20px;
+        border-radius: 16px;
+    }
+
+    .pagina-web-confirmacion-modal h2 {
+        font-size: 20px;
+    }
+
+    .pagina-web-confirmacion-botones {
+        gap: 8px;
+    }
+
+    .pagina-web-confirmacion-cancelar,
+    .pagina-web-confirmacion-aceptar {
+        padding: 12px 10px;
+        font-size: 13px;
+    }
+
+}
+
+
+/* ============================================================
+   ADMINISTRACIÓN DEL CARRUSEL HERO (hasta cuatro imágenes)
+   ============================================================ */
+.pagina-web-carrusel-admin {
+    gap: 14px;
+}
+
+.pagina-web-carrusel-titulo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.pagina-web-carrusel-titulo p,
+.pagina-web-carrusel-panel p {
+    margin: 6px 0 0;
+    color: #737b8c;
+    font-size: 12px;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+.pagina-web-carrusel-contador {
+    flex-shrink: 0;
+    padding: 6px 11px;
+    border-radius: 20px;
+    background: #eef2ff;
+    color: #243f96;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.pagina-web-carrusel-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.pagina-web-carrusel-item {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #e1e7f2;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.pagina-web-carrusel-item > img {
+    display: block;
+    width: 100%;
+    height: 145px;
+    object-fit: cover;
+    background: #f4f6fa;
+}
+
+.pagina-web-carrusel-item-info {
+    padding: 11px;
+}
+
+.pagina-web-carrusel-item-info strong {
+    display: block;
+    margin-bottom: 9px;
+    color: #243b80;
+    font-size: 13px;
+}
+
+.pagina-web-carrusel-item-acciones {
+    display: flex;
+    gap: 8px;
+}
+
+.pagina-web-carrusel-btn-cambiar,
+.pagina-web-carrusel-btn-eliminar,
+.pagina-web-carrusel-btn-agregar,
+.pagina-web-carrusel-btn-reemplazar-todas,
+.pagina-web-carrusel-btn-vaciar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 34px;
+    padding: 8px 11px;
+    border: 0;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+}
+
+.pagina-web-carrusel-btn-cambiar {
+    flex: 1;
+    background: #eef2ff;
+    color: #243f96;
+}
+
+.pagina-web-carrusel-btn-cambiar input {
+    display: none;
+}
+
+.pagina-web-carrusel-btn-eliminar,
+.pagina-web-carrusel-btn-vaciar {
+    background: #fff0f0;
+    color: #a12e36;
+}
+
+.pagina-web-carrusel-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 14px;
+    border: 1px dashed #cbd5e8;
+    border-radius: 12px;
+    background: #f8faff;
+}
+
+.pagina-web-carrusel-panel strong {
+    color: #243b80;
+    font-size: 13px;
+}
+
+.pagina-web-carrusel-panel input[type="file"] {
+    max-width: 100%;
+    font-size: 12px;
+}
+
+.pagina-web-carrusel-archivos {
+    overflow-wrap: anywhere;
+}
+
+.pagina-web-carrusel-btn-agregar {
+    background: #243f96;
+    color: #fff;
+}
+
+.pagina-web-carrusel-btn-reemplazar-todas {
+    background: #d9a2a0;
+    color: #fff;
+}
+
+.pagina-web-carrusel-vacio {
+    margin: 0;
+    padding: 18px;
+    border: 1px dashed #cbd5e8;
+    border-radius: 10px;
+    color: #737b8c;
+    background: #f8faff;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.pagina-web-carrusel-btn-vaciar {
+    align-self: flex-start;
+}
+
+.pagina-web-carrusel-btn-cambiar:disabled,
+.pagina-web-carrusel-btn-eliminar:disabled,
+.pagina-web-carrusel-btn-agregar:disabled,
+.pagina-web-carrusel-btn-reemplazar-todas:disabled,
+.pagina-web-carrusel-btn-vaciar:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+    .pagina-web-carrusel-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pagina-web-carrusel-item > img {
+        height: 190px;
+    }
+
+    .pagina-web-carrusel-item-acciones {
+        flex-wrap: wrap;
+    }
+}
+
+
+/* =========================================================
+   ADMINISTRACIÓN DE TRATAMIENTOS DEL SITIO WEB
+   Estilos aislados: no modifican otros módulos del CMS.
+========================================================= */
+.pagina-web-servicios-modal {
+    width: min(920px, calc(100vw - 32px));
+    max-width: 920px;
+}
+.pagina-web-servicios-modal .pagina-web-modal-body {
+    display: grid;
+    grid-template-columns: minmax(260px, .9fr) minmax(300px, 1.1fr);
+    gap: 24px;
+}
+.pagina-web-servicio-form,
+.pagina-web-servicios-lista {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid #e8edf5;
+    border-radius: 13px;
+    background: #fff;
+}
+.pagina-web-servicio-form h3,
+.pagina-web-servicios-lista h3 {
+    margin: 0 0 16px;
+    color: #243b80;
+    font-size: 16px;
+}
+.pagina-web-servicio-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 13px;
+    color: #35415c;
+    font-size: 13px;
+    font-weight: 700;
+}
+.pagina-web-servicio-form input[type="text"],
+.pagina-web-servicio-form textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #dce2ed;
+    border-radius: 8px;
+    color: #333b4d;
+    font: inherit;
+    font-weight: 400;
+    resize: vertical;
+}
+.pagina-web-servicio-form input:focus,
+.pagina-web-servicio-form textarea:focus {
+    outline: none;
+    border-color: #294a9b;
+    box-shadow: 0 0 0 3px rgba(41,74,155,.10);
+}
+.pagina-web-servicio-form .pagina-web-servicio-visible {
+    flex-direction: row;
+    align-items: center;
+    gap: 9px;
+    font-weight: 600;
+}
+.pagina-web-servicio-visible input {
+    width: 16px;
+    height: 16px;
+}
+.pagina-web-servicio-form-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-top: 15px;
+}
+.pagina-web-servicios-lista {
+    max-height: 590px;
+    overflow-y: auto;
+}
+.pagina-web-servicio-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+.pagina-web-servicio-item:last-child {
+    border-bottom: 0;
+}
+.pagina-web-servicio-item > div:first-child {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+.pagina-web-servicio-item span {
+    color: #b67e7d;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+}
+.pagina-web-servicio-item strong {
+    color: #243b80;
+    font-size: 14px;
+}
+.pagina-web-servicio-item p {
+    margin: 2px 0 0;
+    color: #737b8c;
+    font-size: 12px;
+    line-height: 1.5;
+}
+.pagina-web-servicio-item small {
+    color: #a15b25;
+    font-size: 11px;
+}
+.pagina-web-servicio-item-acciones {
+    display: flex;
+    flex-shrink: 0;
+    gap: 6px;
+}
+.pagina-web-servicio-item-acciones button {
+    padding: 7px 9px;
+    border: 0;
+    border-radius: 7px;
+    background: #eef2ff;
+    color: #294a9b;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.pagina-web-servicio-item-acciones button:last-child {
+    background: #fff0f0;
+    color: #b42332;
+}
+.pagina-web-servicio-item-acciones button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+.pagina-web-servicios-vacio {
+    padding: 18px;
+    color: #737b8c;
+    background: #f8faff;
+    border: 1px dashed #cbd5e8;
+    border-radius: 9px;
+    font-size: 13px;
+}
+@media (max-width: 760px) {
+    .pagina-web-servicios-modal .pagina-web-modal-body {
+        grid-template-columns: 1fr;
+    }
+    .pagina-web-servicios-lista {
+        max-height: 360px;
+    }
+}
+@media (max-width: 520px) {
+    .pagina-web-servicio-item {
+        flex-direction: column;
+    }
+    .pagina-web-servicio-item-acciones {
+        width: 100%;
+    }
+    .pagina-web-servicio-item-acciones button {
+        flex: 1;
+    }
+}
+
+
+/* ============================================================
+   INSTALACIONES: DESCRIPCIÓN INDIVIDUAL Y BORRADOR DE IMÁGENES
+   ============================================================ */
+.pagina-web-instalaciones-admin .pagina-web-instalaciones-grid {
+    align-items: start;
+}
+
+.pagina-web-instalacion-item .pagina-web-carrusel-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.pagina-web-instalacion-label {
+    display: block;
+    margin: 2px 0 0;
+    color: #243b80;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.pagina-web-instalacion-descripcion {
+    width: 100%;
+    min-height: 86px;
+    padding: 10px 11px;
+    border: 1px solid #dce3ef;
+    border-radius: 9px;
+    color: #35415b;
+    background: #fff;
+    font: inherit;
+    font-size: 12px;
+    line-height: 1.5;
+    resize: vertical;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.pagina-web-instalacion-descripcion:focus {
+    border-color: #294a9b;
+    box-shadow: 0 0 0 3px rgba(41, 74, 155, .10);
+}
+
+.pagina-web-instalaciones-btn-elegir {
+    min-height: 40px;
+    padding: 10px 16px;
+    font-size: 12px;
+}
+
+.pagina-web-instalaciones-guardar-ayuda {
+    margin: 0 !important;
+    color: #687386 !important;
+    font-size: 11px !important;
+    line-height: 1.5 !important;
+}
+
+.pagina-web-instalacion-nueva {
+    border-color: #9eb1e6;
+}
+
+@media (max-width: 600px) {
+    .pagina-web-instalaciones-grid {
+        grid-template-columns: 1fr;
+    }
+    .pagina-web-instalacion-item > img {
+        height: 190px;
+    }
+}
+
+
+/* ============================================================
+   ADMINISTRACIÓN DE CONTACTO - DATOS COMPARTIDOS CON EL FOOTER
+   ============================================================ */
+.pagina-web-contacto-admin {
+    margin: 10px 0 24px;
+    padding: 16px;
+    border: 1px solid #e1e7f2;
+    border-radius: 12px;
+    background: #fbfcff;
+}
+
+.pagina-web-contacto-nota {
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    border-left: 4px solid #d9a2a0;
+    border-radius: 7px;
+    background: #f7eeee;
+    color: #48546b;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.pagina-web-contacto-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.pagina-web-contacto-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+.pagina-web-contacto-campo-completo {
+    grid-column: 1 / -1;
+}
+
+.pagina-web-contacto-campo label {
+    color: #243b80;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.pagina-web-contacto-campo input,
+.pagina-web-contacto-campo textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 13px;
+    border: 1px solid #dce3ef;
+    border-radius: 9px;
+    background: #fff;
+    color: #35415b;
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.pagina-web-contacto-campo input:focus,
+.pagina-web-contacto-campo textarea:focus {
+    border-color: #294a9b;
+    box-shadow: 0 0 0 3px rgba(41, 74, 155, .10);
+}
+
+.pagina-web-contacto-campo textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+.pagina-web-contacto-campo small {
+    color: #737b8c;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+    .pagina-web-contacto-admin {
+        padding: 12px;
+    }
+
+    .pagina-web-contacto-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .pagina-web-contacto-campo-completo {
+        grid-column: auto;
+    }
+}
