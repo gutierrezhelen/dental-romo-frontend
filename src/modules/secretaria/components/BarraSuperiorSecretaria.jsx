@@ -1,4 +1,3 @@
-
 import {
     Bell,
     UserRound,
@@ -250,10 +249,10 @@ const BarraSuperiorSecretaria = () => {
         // Primera consulta.
         cargarNotificaciones();
 
-        // Actualización automática cada 15 segundos.
+        // Actualización automática cada segundo.
         const intervalo = setInterval(
             cargarNotificaciones,
-            15000
+            1000
         );
 
         return () => {
