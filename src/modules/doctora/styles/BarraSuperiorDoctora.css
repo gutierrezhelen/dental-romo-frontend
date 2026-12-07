@@ -1,4 +1,3 @@
-
 /* ==========================================
    BARRA SUPERIOR DEL MÓDULO DOCTORA
 ========================================== */
@@ -6,7 +5,6 @@
 /* Barra superior general del módulo Doctora. */
 .barra-superior-doctora {
     position: relative;
-
     width: 100%;
     height: 90px;
 
@@ -14,11 +12,9 @@
     align-items: center;
 
     padding: 0 28px;
-
     box-sizing: border-box;
 
     background-color: #FFFFFF;
-
     border-bottom: 1px solid rgba(33, 63, 153, 0.08);
 }
 
@@ -27,16 +23,13 @@
     color: #213F99;
     padding: 0;
     background: none;
-
     border: none;
 
     cursor: pointer;
 
     font-size: 0.9rem;
     font-weight: 700;
-
     text-transform: uppercase;
-
     letter-spacing: 1.2px;
 }
 
@@ -53,7 +46,6 @@
     display: flex;
     align-items: center;
     gap: 12px;
-
     margin-left: auto;
 }
 
@@ -97,10 +89,8 @@
    CAMPANITA DE NOTIFICACIONES
 ========================================== */
 
-/* Contenedor de la campanita. */
 .notificaciones-superiores {
     position: relative;
-
     display: flex;
     align-items: center;
 }
@@ -111,7 +101,6 @@
     height: 42px;
 
     padding: 0;
-
     box-sizing: border-box;
 
     display: flex;
@@ -124,7 +113,6 @@
     border-radius: 10px;
 
     color: #213F99;
-
     cursor: pointer;
 
     transition:
@@ -147,7 +135,6 @@
 
 .panel-notificaciones {
     position: absolute;
-
     top: calc(100% + 12px);
     right: 0;
 
@@ -166,16 +153,13 @@
 /* Encabezado del panel. */
 .panel-notificaciones-encabezado {
     padding: 18px 20px;
-
     border-bottom: 1px solid #EEEEEE;
 }
 
 /* Título del panel. */
 .panel-notificaciones-encabezado h3 {
     margin: 0;
-
     color: #323232;
-
     font-size: 1rem;
     font-weight: 700;
 }
@@ -190,7 +174,6 @@
     justify-content: center;
 
     gap: 10px;
-
     padding: 20px;
 }
 
@@ -202,18 +185,14 @@
 /* Mensaje cuando no existen notificaciones. */
 .panel-notificaciones-contenido p {
     margin: 0;
-
     color: #777777;
-
     font-size: 0.9rem;
-
     text-align: center;
 }
 
 /* Botón para acceder al módulo completo. */
 .boton-ver-notificaciones {
     width: 100%;
-
     padding: 14px 20px;
 
     background-color: #FFFFFF;
@@ -229,7 +208,6 @@
     font-weight: 600;
 
     text-align: center;
-
     cursor: pointer;
 
     transition: background-color 0.2s ease;
@@ -245,10 +223,8 @@
    CONTADOR DE NOTIFICACIONES
 ========================================== */
 
-/* Contador de notificaciones sin leer. */
 .notificacion-contador {
     position: absolute;
-
     top: -7px;
     right: -7px;
 
@@ -260,7 +236,6 @@
     justify-content: center;
 
     padding: 0 4px;
-
     box-sizing: border-box;
 
     background-color: #C94354;
@@ -280,11 +255,9 @@
 
 .notificaciones-subtitulo {
     display: block;
-
     margin-top: 5px;
 
     color: #888888;
-
     font-size: 0.78rem;
 }
 
@@ -295,7 +268,6 @@
 
 .panel-notificaciones-lista {
     max-height: 390px;
-
     overflow-y: auto;
     overflow-x: hidden;
 }
@@ -308,7 +280,6 @@
     align-items: flex-start;
 
     gap: 12px;
-
     padding: 15px;
 
     background-color: #FFFFFF;
@@ -320,7 +291,6 @@
     font-family: inherit;
 
     cursor: pointer;
-
     transition: background-color 0.2s ease;
 }
 
@@ -355,7 +325,6 @@
     justify-content: center;
 
     background-color: #F2D4D6;
-
     border-radius: 10px;
 
     color: #213F99;
@@ -372,7 +341,6 @@
 
     display: flex;
     flex-direction: column;
-
     gap: 5px;
 }
 
@@ -381,14 +349,12 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     gap: 8px;
 }
 
 /* Texto del título. */
 .notificacion-titulo strong {
     color: #213F99;
-
     font-size: 0.85rem;
     font-weight: 700;
 }
@@ -398,7 +364,6 @@
     margin: 0;
 
     color: #333333;
-
     font-size: 0.85rem;
     font-weight: 600;
 
@@ -408,7 +373,6 @@
 /* Fecha y hora. */
 .notificacion-detalle > span {
     color: #777777;
-
     font-size: 0.75rem;
 }
 
@@ -420,7 +384,6 @@
     flex-shrink: 0;
 
     background-color: #C94354;
-
     border-radius: 50%;
 }
 
@@ -433,10 +396,8 @@
 
     .barra-superior-doctora {
         width: 100%;
-
         padding-left: 70px;
         padding-right: 18px;
-
         height: 76px;
     }
 
@@ -451,15 +412,12 @@
 
     .panel-notificaciones {
         width: min(350px, calc(100vw - 36px));
-
         max-width: calc(100vw - 36px);
-
         box-sizing: border-box;
     }
 
     .panel-notificaciones-lista {
         max-height: 55vh;
-
         overflow-y: auto;
         -webkit-overflow-scrolling: touch;
     }
@@ -476,7 +434,6 @@
     /* Barra superior. */
     .barra-superior-doctora {
         height: 68px;
-
         padding-left: 65px;
         padding-right: 12px;
     }
@@ -484,16 +441,13 @@
     /* Categoría. */
     .barra-superior-seccion {
         font-size: 0.72rem;
-
         letter-spacing: 0.7px;
-
         min-width: 0;
     }
 
     /* Acciones del usuario. */
     .acciones-usuario {
         gap: 7px;
-
         flex-shrink: 0;
     }
 
@@ -502,9 +456,7 @@
     .boton-notificaciones {
         width: 37px;
         height: 37px;
-
         min-width: 37px;
-
         border-radius: 9px;
     }
 
@@ -524,24 +476,26 @@
     .notificacion-contador {
         top: -6px;
         right: -6px;
-
         min-width: 17px;
         height: 17px;
-
         font-size: 9px;
     }
 
-    /* Panel desplegable de notificaciones. */
+    /* Contenedor de la campanita. */
+    .notificaciones-superiores {
+        position: static;
+    }
+
+    /* Panel desplegable adaptado al celular. */
     .panel-notificaciones {
         position: fixed;
 
         top: 76px;
+        left: 12px;
         right: 12px;
-        left: auto;
 
-        width: calc(100vw - 24px);
-
-        max-width: 350px;
+        width: auto;
+        max-width: none;
 
         max-height: calc(100dvh - 95px);
 
@@ -549,7 +503,6 @@
         flex-direction: column;
 
         overflow: hidden;
-
         box-sizing: border-box;
 
         border-radius: 12px;
@@ -560,7 +513,6 @@
     /* Encabezado del panel. */
     .panel-notificaciones-encabezado {
         padding: 15px 16px;
-
         flex-shrink: 0;
     }
 
@@ -575,7 +527,6 @@
     /* Lista desplazable. */
     .panel-notificaciones-lista {
         flex: 1;
-
         min-height: 0;
         max-height: none;
 
@@ -583,34 +534,38 @@
         overflow-x: hidden;
 
         -webkit-overflow-scrolling: touch;
-
         overscroll-behavior: contain;
     }
 
     /* Cada notificación. */
     .notificacion-item {
         padding: 12px;
-
         gap: 10px;
+        box-sizing: border-box;
+        min-width: 0;
     }
 
     /* Icono de cada notificación. */
     .notificacion-icono {
         width: 34px;
         height: 34px;
-
         border-radius: 8px;
     }
 
     /* Título. */
     .notificacion-titulo strong {
         font-size: 0.8rem;
+        overflow-wrap: anywhere;
     }
 
     /* Nombre del paciente. */
+    .notificacion-detalle {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+
     .notificacion-detalle p {
         font-size: 0.8rem;
-
         overflow-wrap: anywhere;
     }
 
@@ -622,7 +577,6 @@
     /* Panel sin notificaciones. */
     .panel-notificaciones-contenido {
         min-height: 110px;
-
         padding: 16px;
     }
 
@@ -647,7 +601,6 @@
 
     .barra-superior-seccion {
         font-size: 0.65rem;
-
         letter-spacing: 0.4px;
     }
 
@@ -659,7 +612,6 @@
     .boton-notificaciones {
         width: 34px;
         height: 34px;
-
         min-width: 34px;
     }
 
@@ -668,13 +620,16 @@
         height: 19px;
     }
 
+    /* El panel conserva el ancho disponible. */
     .panel-notificaciones {
+        top: 76px;
+        left: 8px;
         right: 8px;
 
-        width: calc(100vw - 16px);
+        width: auto;
+        max-width: none;
 
         max-height: calc(100dvh - 90px);
     }
 
 }
-
