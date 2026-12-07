@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, useRef } from 'react';
 import api from '../../../api/axios';
 import '../styles/PaginaWebDoctora.css';
@@ -135,6 +134,8 @@ const PaginaWebDoctora = () => {
 
     // Administración independiente de tratamientos publicados en Servicios.
     const [modalServicios, setModalServicios] = useState(false);
+    const [serviciosSeccionVisible, setServiciosSeccionVisible] = useState(true);
+    const [guardandoVisibilidadServicios, setGuardandoVisibilidadServicios] = useState(false);
     const [serviciosWeb, setServiciosWeb] = useState([]);
     const [cargandoServicios, setCargandoServicios] = useState(false);
     const [guardandoServicio, setGuardandoServicio] = useState(false);
@@ -151,7 +152,7 @@ const PaginaWebDoctora = () => {
         try {
 
             // Consultamos el contenido almacenado en Laravel.
-            const respuesta = await api.get('/web/contenido');
+            const respuesta = await api.get('/web/contenido/admin');
 
             // Guardamos los datos recuperados.
             setContenidoWeb(respuesta.data);
@@ -206,6 +207,8 @@ const PaginaWebDoctora = () => {
     };
 
     const abrirAdministracionServicios = async () => {
+        const contenidoServicios = contenidoWeb.find((item) => item.clave === 'servicios');
+        setServiciosSeccionVisible(contenidoServicios?.visible ?? true);
         setModalServicios(true);
         setServicioEditando(null);
         setFormularioServicio({
@@ -215,6 +218,31 @@ const PaginaWebDoctora = () => {
             visible: true,
         });
         await cargarServiciosWeb();
+    };
+
+    const guardarVisibilidadServicios = async () => {
+        try {
+            setGuardandoVisibilidadServicios(true);
+            await api.put('/web/contenido/servicios', {
+                visible: serviciosSeccionVisible,
+            });
+            await cargarContenidoWeb();
+            setAlerta({
+                tipo: 'success',
+                titulo: 'Visibilidad actualizada',
+                mensaje: serviciosSeccionVisible
+                    ? 'La sección Servicios volverá a mostrarse en la página pública.'
+                    : 'La sección Servicios se ocultó de la página pública.',
+            });
+        } catch (error) {
+            setAlerta({
+                tipo: 'error',
+                titulo: 'No se pudo actualizar la visibilidad',
+                mensaje: error.response?.data?.message || 'Ocurrió un error al guardar la visibilidad de Servicios.',
+            });
+        } finally {
+            setGuardandoVisibilidadServicios(false);
+        }
     };
 
     const nuevoServicio = () => {
@@ -879,6 +907,26 @@ const PaginaWebDoctora = () => {
                         </div>
 
                         <div className="pagina-web-modal-body">
+                            <div className="pagina-web-form-group">
+                                <label>Visibilidad de la sección</label>
+                                <label className="pagina-web-checkbox">
+                                    <input
+                                        type="checkbox"
+                                        checked={serviciosSeccionVisible}
+                                        onChange={(e) => setServiciosSeccionVisible(e.target.checked)}
+                                        disabled={guardandoVisibilidadServicios}
+                                    />
+                                    Mostrar sección Servicios en la página pública
+                                </label>
+                                <button
+                                    type="button"
+                                    className="pagina-web-btn-guardar"
+                                    onClick={guardarVisibilidadServicios}
+                                    disabled={guardandoVisibilidadServicios}
+                                >
+                                    {guardandoVisibilidadServicios ? 'Guardando...' : 'Guardar visibilidad'}
+                                </button>
+                            </div>
                             <form className="pagina-web-servicio-form" onSubmit={guardarServicio}>
                                 <h3>{servicioEditando ? 'Modificar tratamiento' : 'Agregar nuevo tratamiento'}</h3>
                                 <label>
