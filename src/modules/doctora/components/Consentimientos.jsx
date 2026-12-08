@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import {
     ClipboardList,
@@ -95,3 +94,4 @@ const Consentimientos = ({ idPaciente, nombrePaciente }) => {
 };
 
 export default Consentimientos;
+
