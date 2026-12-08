@@ -1369,3 +1369,123 @@
     cursor: not-allowed;
 }
 
+
+/* ============================================================
+   CORRECCIÓN DE DISTRIBUCIÓN DEL MODAL DE SERVICIOS
+   Mantiene las funciones existentes y fija la posición de:
+   - Visibilidad: arriba a la izquierda.
+   - Formulario: columna derecha.
+   - Tratamientos registrados: debajo de visibilidad.
+   ============================================================ */
+
+.pagina-web-servicios-modal {
+    width: min(960px, calc(100vw - 32px));
+    max-width: 960px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.pagina-web-servicios-modal .pagina-web-modal-header {
+    flex: 0 0 auto;
+}
+
+.pagina-web-servicios-modal .pagina-web-modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    grid-template-areas:
+        "visibilidad formulario"
+        "lista formulario";
+    align-items: start;
+    gap: 20px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.pagina-web-servicios-modal .pagina-web-modal-body > .pagina-web-form-group {
+    grid-area: visibilidad;
+    min-width: 0;
+    margin: 0;
+    padding: 18px;
+    border: 1px solid #e8edf5;
+    border-radius: 13px;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+.pagina-web-servicios-modal .pagina-web-modal-body > .pagina-web-servicio-form {
+    grid-area: formulario;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.pagina-web-servicios-modal .pagina-web-modal-body > .pagina-web-servicios-lista {
+    grid-area: lista;
+    min-width: 0;
+    max-height: 430px;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.pagina-web-servicios-modal .pagina-web-form-group > label:first-child {
+    display: block;
+    margin: 0 0 10px;
+    color: #243b80;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.pagina-web-servicios-modal .pagina-web-form-group .pagina-web-checkbox {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 16px;
+    color: #34415d;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.pagina-web-servicios-modal .pagina-web-form-group .pagina-web-btn-guardar {
+    width: 100%;
+}
+
+.pagina-web-servicios-modal .pagina-web-servicio-form input,
+.pagina-web-servicios-modal .pagina-web-servicio-form textarea {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+@media (max-width: 760px) {
+    .pagina-web-servicios-modal {
+        max-height: 92vh;
+    }
+
+    .pagina-web-servicios-modal .pagina-web-modal-body {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "visibilidad"
+            "formulario"
+            "lista";
+        gap: 16px;
+    }
+
+    .pagina-web-servicios-modal .pagina-web-modal-body > .pagina-web-servicios-lista {
+        max-height: 340px;
+    }
+}
+
+@media (max-width: 520px) {
+    .pagina-web-servicios-modal {
+        width: calc(100vw - 20px);
+    }
+
+    .pagina-web-servicios-modal .pagina-web-modal-body {
+        padding: 14px;
+    }
+}
