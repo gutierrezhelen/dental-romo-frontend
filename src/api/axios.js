@@ -21,7 +21,12 @@ import axios from 'axios';
 const api = axios.create({
 
     // Dirección base de la API.
-    baseURL: 'http://127.0.0.1:8000/api',
+    // Producción utiliza VITE_API_BASE_URL (/api).
+    // Desarrollo conserva la conexión local con Laravel.
+    baseURL: import.meta.env.VITE_API_BASE_URL ||
+        (import.meta.env.DEV
+            ? 'http://127.0.0.1:8000/api'
+            : '/api'),
 
     // Encabezados generales.
     headers: {
@@ -44,34 +49,40 @@ const api = axios.create({
 // Este interceptor se ejecuta antes de cada solicitud.
 // Permite agregar automáticamente el token de autenticación.
 
-api.interceptors.request.use((config) => {
+api.interceptors.request.use(
 
-    // --------------------------------------------------------
-    // 3.1 OBTENER TOKEN DE LOCALSTORAGE
-    // --------------------------------------------------------
+    (config) => {
 
-    const token = localStorage.getItem('token');
+        // --------------------------------------------------------
+        // 3.1 OBTENER TOKEN DE LOCALSTORAGE
+        // --------------------------------------------------------
 
-
-    // --------------------------------------------------------
-    // 3.2 AGREGAR TOKEN DE AUTENTICACIÓN
-    // --------------------------------------------------------
-
-    // Si existe un token, lo enviamos a Laravel.
-    // Esto permite acceder a las rutas protegidas.
-
-    if (token) {
-        config.headers.Authorization = `Bearer ${token}`;
-    }
+        const token = localStorage.getItem('token');
 
 
-    // --------------------------------------------------------
-    // 3.3 CONTINUAR CON LA SOLICITUD
-    // --------------------------------------------------------
+        // --------------------------------------------------------
+        // 3.2 AGREGAR TOKEN DE AUTENTICACIÓN
+        // --------------------------------------------------------
 
-    return config;
+        // Si existe un token, lo enviamos a Laravel.
+        // Esto permite acceder a las rutas protegidas.
 
-});
+        if (token) {
+            config.headers.Authorization = `Bearer ${token}`;
+        }
+
+
+        // --------------------------------------------------------
+        // 3.3 CONTINUAR CON LA SOLICITUD
+        // --------------------------------------------------------
+
+        return config;
+
+    },
+
+    (error) => Promise.reject(error)
+
+);
 
 
 // ============================================================
