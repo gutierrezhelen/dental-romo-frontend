@@ -107,7 +107,7 @@ const ConsentimientosRegistrados = ({
 
         // Maneja valores DATE y TIMESTAMP que comienzan con YYYY-MM-DD.
         // Se construye la fecha local para evitar que UTC reste un día.
-        const coincidencia = fechaTexto.match(/^(\\d{4})-(\\d{2})-(\\d{2})/);
+        const coincidencia = fechaTexto.match(/^(\d{4})-(\d{2})-(\d{2})/);
 
         if (coincidencia) {
             const anio = Number(coincidencia[1]);
