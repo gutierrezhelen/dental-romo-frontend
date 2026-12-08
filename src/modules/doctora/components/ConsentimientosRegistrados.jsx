@@ -96,24 +96,53 @@ const ConsentimientosRegistrados = ({
         }
     };
 
-    // Formatear fechas.
+    // Formatear la fecha del consentimiento sin alterar el día por zona horaria.
+    // fecha_consentimiento representa la fecha del documento, no la hora de consulta.
     const formatearFecha = (fecha) => {
         if (!fecha) {
             return 'Sin fecha';
         }
 
-        const fechaConvertida = new Date(fecha);
+        const fechaTexto = String(fecha).trim();
 
-        if (Number.isNaN(fechaConvertida.getTime())) {
-            return fecha;
+        // Maneja valores DATE y TIMESTAMP que comienzan con YYYY-MM-DD.
+        // Se construye la fecha local para evitar que UTC reste un día.
+        const coincidencia = fechaTexto.match(/^(\\d{4})-(\\d{2})-(\\d{2})/);
+
+        if (coincidencia) {
+            const anio = Number(coincidencia[1]);
+            const mes = Number(coincidencia[2]);
+            const dia = Number(coincidencia[3]);
+
+            const fechaLocal = new Date(anio, mes - 1, dia);
+
+            // Evita mostrar fechas inválidas, por ejemplo 2026-02-31.
+            if (
+                fechaLocal.getFullYear() !== anio ||
+                fechaLocal.getMonth() !== mes - 1 ||
+                fechaLocal.getDate() !== dia
+            ) {
+                return fechaTexto;
+            }
+
+            return fechaLocal.toLocaleDateString('es-MX', {
+                day: '2-digit',
+                month: 'long',
+                year: 'numeric'
+            });
         }
 
-        return fechaConvertida.toLocaleString('es-MX', {
+        // Respaldo para valores con un formato distinto al esperado.
+        const fechaConvertida = new Date(fechaTexto);
+
+        if (Number.isNaN(fechaConvertida.getTime())) {
+            return fechaTexto;
+        }
+
+        return fechaConvertida.toLocaleDateString('es-MX', {
             day: '2-digit',
             month: 'long',
-            year: 'numeric',
-            hour: '2-digit',
-            minute: '2-digit'
+            year: 'numeric'
         });
     };
 
