@@ -4,11 +4,22 @@ import {
     ArrowLeft,
     Eraser,
     Save,
-    Stethoscope
+    Stethoscope,
+    CalendarDays
 } from 'lucide-react';
 
 import api from '../../../api/axios';
 import AlertaDentalRomo from './AlertaDentalRomo';
+
+// Obtener la fecha local sin problemas de zona horaria.
+const obtenerFechaLocal = () => {
+    const fecha = new Date();
+    const anio = fecha.getFullYear();
+    const mes = String(fecha.getMonth() + 1).padStart(2, '0');
+    const dia = String(fecha.getDate()).padStart(2, '0');
+
+    return `${anio}-${mes}-${dia}`;
+};
 
 const formularioInicial = (nombre = '') => ({
     nombre,
@@ -42,6 +53,10 @@ const ConsentimientoDiagnostico = ({
     const [alerta, setAlerta] = useState(null);
     const [firma, setFirma] = useState('');
 
+    // Fecha del documento
+    const [usarFechaPersonalizada, setUsarFechaPersonalizada] = useState(false);
+    const [fechaDocumento, setFechaDocumento] = useState(obtenerFechaLocal());
+
     const mostrarAlerta = (tipo, titulo, mensaje) => {
         setAlerta({ tipo, titulo, mensaje });
     };
@@ -49,6 +64,7 @@ const ConsentimientoDiagnostico = ({
     const cerrarAlerta = () => {
         const volver = alerta?.tipo === 'success';
         setAlerta(null);
+
         if (volver) regresar();
     };
 
@@ -64,6 +80,7 @@ const ConsentimientoDiagnostico = ({
                 setTratamientos(respuesta.data.tratamientos || []);
             } catch (err) {
                 console.error('Error al cargar tratamientos:', err);
+
                 mostrarAlerta(
                     'error',
                     'Error al cargar tratamientos',
@@ -80,7 +97,11 @@ const ConsentimientoDiagnostico = ({
 
     const actualizarCampo = (e) => {
         const { name, value } = e.target;
-        setFormulario(anterior => ({ ...anterior, [name]: value }));
+
+        setFormulario(anterior => ({
+            ...anterior,
+            [name]: value
+        }));
     };
 
     const obtenerPosicion = (evento) => {
@@ -102,6 +123,7 @@ const ConsentimientoDiagnostico = ({
 
         dibujandoRef.current = true;
         firmaRealizadaRef.current = false;
+
         canvas.setPointerCapture(evento.pointerId);
 
         contexto.beginPath();
@@ -134,6 +156,7 @@ const ConsentimientoDiagnostico = ({
         if (!dibujandoRef.current) return;
 
         dibujandoRef.current = false;
+
         const canvas = canvasRef.current;
 
         if (firmaRealizadaRef.current && canvas) {
@@ -176,6 +199,24 @@ const ConsentimientoDiagnostico = ({
             return;
         }
 
+        if (usarFechaPersonalizada && !fechaDocumento) {
+            mostrarAlerta(
+                'error',
+                'Fecha requerida',
+                'Selecciona la fecha del documento.'
+            );
+            return;
+        }
+
+        if (usarFechaPersonalizada && fechaDocumento > obtenerFechaLocal()) {
+            mostrarAlerta(
+                'error',
+                'Fecha no válida',
+                'No puedes seleccionar una fecha futura.'
+            );
+            return;
+        }
+
         if (!firma) {
             mostrarAlerta(
                 'error',
@@ -197,13 +238,21 @@ const ConsentimientoDiagnostico = ({
                     tipo_consentimiento: 'diagnostico',
                     contenido: formulario,
                     firma,
-                    observaciones: formulario.observaciones || null
+                    observaciones: formulario.observaciones || null,
+
+                    // Si no se selecciona una fecha personalizada,
+                    // el backend utilizará la fecha actual.
+                    fecha_consentimiento: usarFechaPersonalizada
+                        ? fechaDocumento
+                        : null
                 }
             );
 
             setFormulario(formularioInicial(nombrePaciente));
             setTieneTratamiento(false);
             setIdTratamiento('');
+            setUsarFechaPersonalizada(false);
+            setFechaDocumento(obtenerFechaLocal());
             limpiarFirma();
 
             mostrarAlerta(
@@ -240,6 +289,7 @@ const ConsentimientoDiagnostico = ({
 
                 <div className="consentimiento-titulo">
                     <Stethoscope size={28} />
+
                     <div>
                         <h2>Consentimiento de diagnóstico</h2>
                         <p>{nombrePaciente}</p>
@@ -257,9 +307,13 @@ const ConsentimientoDiagnostico = ({
                             checked={tieneTratamiento}
                             onChange={e => {
                                 setTieneTratamiento(e.target.checked);
-                                if (!e.target.checked) setIdTratamiento('');
+
+                                if (!e.target.checked) {
+                                    setIdTratamiento('');
+                                }
                             }}
                         />
+
                         Este documento tiene un tratamiento relacionado
                     </label>
 
@@ -277,6 +331,7 @@ const ConsentimientoDiagnostico = ({
                                 disabled={cargando || tratamientos.length === 0}
                             >
                                 <option value="">Selecciona un tratamiento</option>
+
                                 {tratamientos.map(t => (
                                     <option
                                         key={t.id_tratamiento}
@@ -291,18 +346,67 @@ const ConsentimientoDiagnostico = ({
                             {cargando && <p>Cargando tratamientos...</p>}
 
                             {!cargando && tratamientos.length === 0 && (
-                                <p>Este paciente todavía no tiene tratamientos registrados.</p>
+                                <p>
+                                    Este paciente todavía no tiene tratamientos registrados.
+                                </p>
                             )}
                         </>
                     )}
                 </div>
 
+                {/* FECHA DEL CONSENTIMIENTO */}
+                <div className="consentimiento-seccion">
+                    <h3>Fecha del consentimiento</h3>
+
+                    <label className="consentimiento-checkbox">
+                        <input
+                            type="checkbox"
+                            checked={usarFechaPersonalizada}
+                            onChange={(e) => {
+                                setUsarFechaPersonalizada(e.target.checked);
+
+                                if (!e.target.checked) {
+                                    setFechaDocumento(obtenerFechaLocal());
+                                }
+                            }}
+                        />
+
+                        <CalendarDays size={18} />
+
+                        Registrar una fecha diferente a la actual
+                    </label>
+
+                    {usarFechaPersonalizada && (
+                        <div className="consentimiento-campo">
+                            <label htmlFor="fecha-consentimiento-diagnostico">
+                                Fecha del documento
+                            </label>
+
+                            <input
+                                id="fecha-consentimiento-diagnostico"
+                                type="date"
+                                value={fechaDocumento}
+                                max={obtenerFechaLocal()}
+                                onChange={(e) => setFechaDocumento(e.target.value)}
+                                required
+                            />
+
+                            <p className="consentimiento-ayuda">
+                                Selecciona la fecha real en que se elaboró y firmó
+                                este consentimiento.
+                            </p>
+                        </div>
+                    )}
+                </div>
+
                 <div className="consentimiento-seccion">
                     <h3>Datos del paciente</h3>
+
                     <div className="consentimiento-campo">
                         <label htmlFor="nombre-diagnostico">
                             Nombre completo
                         </label>
+
                         <input
                             id="nombre-diagnostico"
                             name="nombre"
@@ -328,6 +432,7 @@ const ConsentimientoDiagnostico = ({
                             <label htmlFor={`diagnostico-${campo}`}>
                                 {etiqueta}
                             </label>
+
                             <textarea
                                 id={`diagnostico-${campo}`}
                                 name={campo}
@@ -342,6 +447,7 @@ const ConsentimientoDiagnostico = ({
 
                 <div className="consentimiento-seccion">
                     <h3>Firma del paciente</h3>
+
                     <p className="consentimiento-ayuda">
                         Firma dentro del recuadro utilizando el mouse o el dedo en una pantalla táctil.
                     </p>
@@ -375,7 +481,10 @@ const ConsentimientoDiagnostico = ({
                         disabled={guardando}
                     >
                         <Save size={18} />
-                        {guardando ? 'Guardando...' : 'Guardar consentimiento'}
+
+                        {guardando
+                            ? 'Guardando...'
+                            : 'Guardar consentimiento'}
                     </button>
                 </div>
             </form>
