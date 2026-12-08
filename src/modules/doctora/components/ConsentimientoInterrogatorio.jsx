@@ -4,11 +4,22 @@ import {
     ArrowLeft,
     Eraser,
     Save,
-    ClipboardList
+    ClipboardList,
+    CalendarDays
 } from 'lucide-react';
 
 import api from '../../../api/axios';
 import AlertaDentalRomo from './AlertaDentalRomo';
+
+// Obtener la fecha local sin problemas de zona horaria.
+const obtenerFechaLocal = () => {
+    const fecha = new Date();
+    const anio = fecha.getFullYear();
+    const mes = String(fecha.getMonth() + 1).padStart(2, '0');
+    const dia = String(fecha.getDate()).padStart(2, '0');
+
+    return `${anio}-${mes}-${dia}`;
+};
 
 const formularioInicial = (nombre = '') => ({
     nombre,
@@ -56,6 +67,10 @@ const ConsentimientoInterrogatorio = ({
     const [alerta, setAlerta] = useState(null);
     const [firma, setFirma] = useState('');
 
+    // Fecha del documento
+    const [usarFechaPersonalizada, setUsarFechaPersonalizada] = useState(false);
+    const [fechaDocumento, setFechaDocumento] = useState(obtenerFechaLocal());
+
     const mostrarAlerta = (tipo, titulo, mensaje) => {
         setAlerta({ tipo, titulo, mensaje });
     };
@@ -63,6 +78,7 @@ const ConsentimientoInterrogatorio = ({
     const cerrarAlerta = () => {
         const volver = alerta?.tipo === 'success';
         setAlerta(null);
+
         if (volver) regresar();
     };
 
@@ -78,6 +94,7 @@ const ConsentimientoInterrogatorio = ({
                 setTratamientos(respuesta.data.tratamientos || []);
             } catch (err) {
                 console.error('Error al cargar tratamientos:', err);
+
                 mostrarAlerta(
                     'error',
                     'Error al cargar tratamientos',
@@ -208,6 +225,24 @@ const ConsentimientoInterrogatorio = ({
             return;
         }
 
+        if (usarFechaPersonalizada && !fechaDocumento) {
+            mostrarAlerta(
+                'error',
+                'Fecha requerida',
+                'Selecciona la fecha del documento.'
+            );
+            return;
+        }
+
+        if (usarFechaPersonalizada && fechaDocumento > obtenerFechaLocal()) {
+            mostrarAlerta(
+                'error',
+                'Fecha no válida',
+                'No puedes seleccionar una fecha futura.'
+            );
+            return;
+        }
+
         if (!firma) {
             mostrarAlerta(
                 'error',
@@ -229,13 +264,21 @@ const ConsentimientoInterrogatorio = ({
                     tipo_consentimiento: 'interrogatorio',
                     contenido: formulario,
                     firma,
-                    observaciones: formulario.observaciones || null
+                    observaciones: formulario.observaciones || null,
+
+                    // Si no se selecciona una fecha personalizada,
+                    // el backend utilizará la fecha actual.
+                    fecha_consentimiento: usarFechaPersonalizada
+                        ? fechaDocumento
+                        : null
                 }
             );
 
             setFormulario(formularioInicial(nombrePaciente));
             setTieneTratamiento(false);
             setIdTratamiento('');
+            setUsarFechaPersonalizada(false);
+            setFechaDocumento(obtenerFechaLocal());
             limpiarFirma();
 
             mostrarAlerta(
@@ -262,6 +305,7 @@ const ConsentimientoInterrogatorio = ({
         <div className="consentimiento-grid">
             <div className="consentimiento-campo">
                 <label htmlFor={nombre}>{etiqueta}</label>
+
                 <select
                     id={nombre}
                     name={nombre}
@@ -277,6 +321,7 @@ const ConsentimientoInterrogatorio = ({
             {valor === 'Sí' && (
                 <div className="consentimiento-campo">
                     <label htmlFor={frecuencia}>Frecuencia</label>
+
                     <input
                         id={frecuencia}
                         name={frecuencia}
@@ -304,6 +349,7 @@ const ConsentimientoInterrogatorio = ({
 
                 <div className="consentimiento-titulo">
                     <ClipboardList size={28} />
+
                     <div>
                         <h2>Historia clínica</h2>
                         <p>{nombrePaciente}</p>
@@ -321,9 +367,13 @@ const ConsentimientoInterrogatorio = ({
                             checked={tieneTratamiento}
                             onChange={(e) => {
                                 setTieneTratamiento(e.target.checked);
-                                if (!e.target.checked) setIdTratamiento('');
+
+                                if (!e.target.checked) {
+                                    setIdTratamiento('');
+                                }
                             }}
                         />
+
                         Este documento tiene un tratamiento relacionado
                     </label>
 
@@ -341,6 +391,7 @@ const ConsentimientoInterrogatorio = ({
                                 disabled={cargando || tratamientos.length === 0}
                             >
                                 <option value="">Selecciona un tratamiento</option>
+
                                 {tratamientos.map(t => (
                                     <option
                                         key={t.id_tratamiento}
@@ -355,9 +406,56 @@ const ConsentimientoInterrogatorio = ({
                             {cargando && <p>Cargando tratamientos...</p>}
 
                             {!cargando && tratamientos.length === 0 && (
-                                <p>Este paciente todavía no tiene tratamientos registrados.</p>
+                                <p>
+                                    Este paciente todavía no tiene tratamientos registrados.
+                                </p>
                             )}
                         </>
+                    )}
+                </div>
+
+                {/* FECHA DE LA HISTORIA CLÍNICA */}
+                <div className="consentimiento-seccion">
+                    <h3>Fecha de la historia clínica</h3>
+
+                    <label className="consentimiento-checkbox">
+                        <input
+                            type="checkbox"
+                            checked={usarFechaPersonalizada}
+                            onChange={(e) => {
+                                setUsarFechaPersonalizada(e.target.checked);
+
+                                if (!e.target.checked) {
+                                    setFechaDocumento(obtenerFechaLocal());
+                                }
+                            }}
+                        />
+
+                        <CalendarDays size={18} />
+
+                        Registrar una fecha diferente a la actual
+                    </label>
+
+                    {usarFechaPersonalizada && (
+                        <div className="consentimiento-campo">
+                            <label htmlFor="fecha-historia-clinica">
+                                Fecha del documento
+                            </label>
+
+                            <input
+                                id="fecha-historia-clinica"
+                                type="date"
+                                value={fechaDocumento}
+                                max={obtenerFechaLocal()}
+                                onChange={(e) => setFechaDocumento(e.target.value)}
+                                required
+                            />
+
+                            <p className="consentimiento-ayuda">
+                                Selecciona la fecha real en que se elaboró y firmó
+                                esta historia clínica.
+                            </p>
+                        </div>
                     )}
                 </div>
 
@@ -373,7 +471,10 @@ const ConsentimientoInterrogatorio = ({
                             ['telefono', 'Teléfono', 'tel']
                         ].map(([campo, etiqueta, tipo]) => (
                             <div className="consentimiento-campo" key={campo}>
-                                <label htmlFor={`hc-${campo}`}>{etiqueta}</label>
+                                <label htmlFor={`hc-${campo}`}>
+                                    {etiqueta}
+                                </label>
+
                                 <input
                                     id={`hc-${campo}`}
                                     name={campo}
@@ -389,6 +490,7 @@ const ConsentimientoInterrogatorio = ({
 
                         <div className="consentimiento-campo">
                             <label htmlFor="hc-sexo">Sexo</label>
+
                             <select
                                 id="hc-sexo"
                                 name="sexo"
@@ -404,6 +506,7 @@ const ConsentimientoInterrogatorio = ({
 
                         <div className="consentimiento-campo consentimiento-campo-completo">
                             <label htmlFor="hc-domicilio">Domicilio</label>
+
                             <input
                                 id="hc-domicilio"
                                 name="domicilio"
@@ -418,7 +521,10 @@ const ConsentimientoInterrogatorio = ({
                     <h3>Información clínica</h3>
 
                     <div className="consentimiento-campo">
-                        <label htmlFor="motivo-consulta">Motivo de consulta</label>
+                        <label htmlFor="motivo-consulta">
+                            Motivo de consulta
+                        </label>
+
                         <textarea
                             id="motivo-consulta"
                             name="motivo_consulta"
@@ -432,6 +538,7 @@ const ConsentimientoInterrogatorio = ({
                         <label htmlFor="antecedentes-personales">
                             Antecedentes personales (patológicos)
                         </label>
+
                         <textarea
                             id="antecedentes-personales"
                             name="antecedentes_personales"
@@ -446,6 +553,7 @@ const ConsentimientoInterrogatorio = ({
                         <label htmlFor="antecedentes-familiares">
                             Antecedentes familiares
                         </label>
+
                         <textarea
                             id="antecedentes-familiares"
                             name="antecedentes_familiares"
@@ -457,7 +565,10 @@ const ConsentimientoInterrogatorio = ({
 
                     <div className="consentimiento-grid">
                         <div className="consentimiento-campo">
-                            <label htmlFor="alergias-interrogatorio">Alergias</label>
+                            <label htmlFor="alergias-interrogatorio">
+                                Alergias
+                            </label>
+
                             <textarea
                                 id="alergias-interrogatorio"
                                 name="alergias"
@@ -471,6 +582,7 @@ const ConsentimientoInterrogatorio = ({
                             <label htmlFor="medicamentos-interrogatorio">
                                 Medicamentos actuales
                             </label>
+
                             <textarea
                                 id="medicamentos-interrogatorio"
                                 name="medicamentos"
@@ -486,7 +598,10 @@ const ConsentimientoInterrogatorio = ({
                     <h3>Antecedentes gineco-obstétricos</h3>
 
                     <div className="consentimiento-campo">
-                        <label htmlFor="embarazo">¿Está embarazada?</label>
+                        <label htmlFor="embarazo">
+                            ¿Está embarazada?
+                        </label>
+
                         <select
                             id="embarazo"
                             name="embarazo"
@@ -505,6 +620,7 @@ const ConsentimientoInterrogatorio = ({
                             <label htmlFor="meses_gestacion">
                                 Meses de gestación
                             </label>
+
                             <input
                                 id="meses_gestacion"
                                 name="meses_gestacion"
@@ -546,6 +662,7 @@ const ConsentimientoInterrogatorio = ({
 
                 <div className="consentimiento-seccion">
                     <h3>Observaciones</h3>
+
                     <div className="consentimiento-campo">
                         <textarea
                             id="observaciones-interrogatorio"
@@ -559,6 +676,7 @@ const ConsentimientoInterrogatorio = ({
 
                 <div className="consentimiento-seccion">
                     <h3>Firma del paciente</h3>
+
                     <p className="consentimiento-ayuda">
                         Firma dentro del recuadro utilizando el mouse o el dedo en una pantalla táctil.
                     </p>
@@ -592,7 +710,10 @@ const ConsentimientoInterrogatorio = ({
                         disabled={guardando}
                     >
                         <Save size={18} />
-                        {guardando ? 'Guardando...' : 'Guardar historia clínica'}
+
+                        {guardando
+                            ? 'Guardando...'
+                            : 'Guardar historia clínica'}
                     </button>
                 </div>
             </form>
