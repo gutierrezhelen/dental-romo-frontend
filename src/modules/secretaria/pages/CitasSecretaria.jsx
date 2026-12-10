@@ -437,6 +437,7 @@ const CitasSecretaria = () => {
 <header>
     <table class="encabezado-reporte" role="presentation">
         <tr>
+            ${logoBase64 ? `
             <td width="86" style="width:86px;text-align:center;">
                 <img
                     class="logo-reporte"
@@ -446,8 +447,8 @@ const CitasSecretaria = () => {
                     height="86"
                     style="display:block;width:86px;height:86px;max-width:86px;max-height:86px;"
                 >
-            </td>
-            <td class="encabezado-reporte-texto" style="padding-left:18px;text-align:left;">
+            </td>` : ''}
+            <td class="${logoBase64 ? 'encabezado-reporte-texto' : ''}" style="padding-left:${logoBase64 ? '18px' : '0'}px;text-align:left;">
                 <h1>CLÍNICA DENTAL ROMO</h1>
                 <p>Reporte general de citas</p>
                 <p>Fecha de generación: ${escaparHTML(fechaGeneracion)}</p>
@@ -479,10 +480,8 @@ ${secciones}
     }
 
     try {
-      // Generar un documento compatible con Microsoft Word (.doc),
-      // conservando el logo incrustado como imagen Base64 dentro del HTML.
-      const logoBase64 = await obtenerLogoBase64();
-      const contenido = generarHTMLReporte(logoBase64);
+      // Generar el documento de Word sin logo. El logo se conserva únicamente en el PDF.
+      const contenido = generarHTMLReporte(null);
       const blob = new Blob(['\ufeff', contenido], {
         type: 'application/msword;charset=utf-8',
       });
@@ -502,7 +501,7 @@ ${secciones}
       mostrarAlerta(
         'error',
         'No se pudo generar el reporte',
-        error.message || 'No fue posible preparar el logo de Dental Romo. Inténtalo nuevamente.'
+        error.message || 'Inténtalo nuevamente.'
       );
     }
   };
