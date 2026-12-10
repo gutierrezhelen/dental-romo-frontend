@@ -1,4 +1,3 @@
-primero trabajemos con doctora y te envio los codigos vale 
 .citas-doctora {
     min-height: 100vh;
     background-color: #EAE7DD;
@@ -24,6 +23,20 @@ primero trabajemos con doctora y te envio los codigos vale
 .citas-header-texto {
     display: flex;
     flex-direction: column;
+}
+
+/* Logo junto al título del módulo */
+.citas-titulo-con-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.citas-logo {
+    width: 58px;
+    height: 58px;
+    object-fit: contain;
+    flex-shrink: 0;
 }
 
 .citas-header h1 {
@@ -467,5 +480,17 @@ primero trabajemos con doctora y te envio los codigos vale
     .reporte-menu {
         width: 100%;
         right: 0;
+    }
+}
+
+/* Ajustes del logo para pantallas pequeñas */
+@media (max-width: 600px) {
+    .citas-logo {
+        width: 46px;
+        height: 46px;
+    }
+
+    .citas-titulo-con-logo {
+        gap: 9px;
     }
 }
