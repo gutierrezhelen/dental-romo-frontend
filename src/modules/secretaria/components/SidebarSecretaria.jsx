@@ -27,7 +27,7 @@ const SidebarSecretaria = ({ menuAbierto, cerrarMenu }) => {
                 aria-label="Ir al inicio de Dental Romo"
             >
                 <img
-                    src="/images/dental-romo-logo.png"
+                    src="/images/logo_dos_dental.png"
                     alt="Centro Odontológico Dental Romo"
                     className="sidebar-logo-imagen"
                 />
