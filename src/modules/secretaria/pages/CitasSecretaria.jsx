@@ -132,6 +132,57 @@ const obtenerLogoBase64 = async () => {
     });
 };
 
+/* Crear un MHTML con el logo realmente incrustado para que Word no dependa de una ruta externa. */
+const generarMHTMLWord = (contenidoHTML, logoBase64) => {
+    const coincidencia = String(logoBase64).match(
+        /^data:(image\/[a-zA-Z0-9.+-]+);base64,([\s\S]+)$/
+    );
+
+    if (!coincidencia) {
+        throw new Error('El logo no tiene un formato de imagen válido.');
+    }
+
+    const tipoImagen = coincidencia[1];
+    const datosImagen = coincidencia[2].replace(/\s/g, '');
+    const limite = `----=_DentalRomo_${Date.now()}`;
+    const htmlWord = contenidoHTML.replace(
+        /src="data:image\/[^"]+"/i,
+        'src="cid:logoDentalRomo"'
+    );
+
+    if (htmlWord === contenidoHTML) {
+        throw new Error('No se encontró la imagen del logo dentro del reporte.');
+    }
+
+    // MIME requiere líneas de base64 de máximo 76 caracteres.
+    const imagenBase64Formateada = datosImagen.match(/.{1,76}/g).join('\r\n');
+
+    return [
+        'MIME-Version: 1.0',
+        `Content-Type: multipart/related; type="text/html"; start="<documentoDentalRomo>"; boundary="${limite}"`,
+        '',
+        `--${limite}`,
+        'Content-Type: text/html; charset="utf-8"',
+        'Content-Transfer-Encoding: 8bit',
+        'Content-ID: <documentoDentalRomo>',
+        'Content-Location: Reporte_Citas_Dental_Romo.html',
+        '',
+        htmlWord,
+        '',
+        `--${limite}`,
+        `Content-Type: ${tipoImagen}; name="logoDentalRomo.png"`,
+        'Content-Transfer-Encoding: base64',
+        'Content-ID: <logoDentalRomo>',
+        'Content-Disposition: inline; filename="logoDentalRomo.png"',
+        'Content-Location: logoDentalRomo.png',
+        '',
+        imagenBase64Formateada,
+        '',
+        `--${limite}--`,
+        '',
+    ].join('\r\n');
+};
+
 const CitasSecretaria = () => {
 
     const [modalAbierto, setModalAbierto] = useState(false);
@@ -466,8 +517,7 @@ ${secciones}
 </body>
 </html>`;
     };
-
-    const descargarReporteWord = async () => {
+  const descargarReporteWord = async () => {
     if (!citas.length) {
       mostrarAlerta(
         'error',
@@ -478,33 +528,30 @@ ${secciones}
     }
 
     try {
+      // El logo se incrusta dentro del MHTML; Word no necesita acceder a una ruta externa.
       const logoBase64 = await obtenerLogoBase64();
       const contenido = generarHTMLReporte(logoBase64);
-
-      const blob = new Blob(['\ufeff', contenido], {
-        type: 'application/msword;charset=utf-8',
+      const documentoWord = generarMHTMLWord(contenido, logoBase64);
+      const blob = new Blob(['\ufeff', documentoWord], {
+        type: 'multipart/related;charset=utf-8',
       });
 
       const url = URL.createObjectURL(blob);
       const enlace = document.createElement('a');
-
       enlace.href = url;
-      enlace.download = `Reporte_Citas_Dental_Romo_${new Date().toISOString().slice(0, 10)}.doc`;
-
+      enlace.download = `Reporte_Citas_Dental_Romo_${new Date().toISOString().slice(0, 10)}.mht`;
       document.body.appendChild(enlace);
       enlace.click();
       enlace.remove();
 
-      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      window.setTimeout(() => URL.revokeObjectURL(url), 1500);
       setMenuReporteAbierto(false);
-
     } catch (error) {
       console.error('Error al generar el reporte Word:', error);
-
       mostrarAlerta(
         'error',
         'No se pudo generar el reporte',
-        'No fue posible cargar el logo de Dental Romo. Inténtalo nuevamente.'
+        error.message || 'No fue posible preparar el logo de Dental Romo. Inténtalo nuevamente.'
       );
     }
   };
@@ -558,14 +605,35 @@ ${secciones}
           iframe.remove();
         };
 
-        window.setTimeout(() => {
+        const prepararImpresion = async () => {
+          try {
+            const imagenLogo = iframe.contentDocument?.querySelector('.logo-reporte');
+
+            if (imagenLogo) {
+              if (!imagenLogo.complete) {
+                await new Promise((resolve) => {
+                  imagenLogo.onload = resolve;
+                  imagenLogo.onerror = resolve;
+                });
+              }
+
+              if (imagenLogo.decode) {
+                await imagenLogo.decode().catch(() => {});
+              }
+            }
+          } catch (error) {
+            console.warn('No se pudo confirmar la carga del logo:', error);
+          }
+
           ventanaImpresion.focus();
           ventanaImpresion.print();
 
           temporizadorLimpieza = window.setTimeout(() => {
             if (iframe.isConnected) iframe.remove();
           }, 60000);
-        }, 300);
+        };
+
+        window.setTimeout(prepararImpresion, 300);
       };
 
       iframe.srcdoc = contenido;
