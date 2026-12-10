@@ -109,6 +109,31 @@ const obtenerDentistaReporte = (cita) => {
     : 'Dentista N/A';
 };
 
+
+/* Cargar el logo e incrustarlo en el documento para que Word lo muestre inmediatamente. */
+const obtenerLogoBase64 = async () => {
+    const respuesta = await fetch(
+        `${window.location.origin}/images/dental-romo-logo.png`
+    );
+
+    if (!respuesta.ok) {
+        throw new Error('No se pudo cargar el logo de Dental Romo.');
+    }
+
+    const imagen = await respuesta.blob();
+
+    return new Promise((resolve, reject) => {
+        const lector = new FileReader();
+
+        lector.onloadend = () => resolve(lector.result);
+        lector.onerror = () => reject(
+            new Error('No se pudo preparar la imagen del logo.')
+        );
+
+        lector.readAsDataURL(imagen);
+    });
+};
+
 const CitasDoctora = () => {
   const [modalAbierto, setModalAbierto] = useState(false);
   const [citaReprogramar, setCitaReprogramar] = useState(null);
@@ -340,7 +365,7 @@ const CitasDoctora = () => {
 
 
   /* Preparar el reporte con todas las citas, sin aplicar filtros ni paginación. */
-  const generarHTMLReporte = () => {
+  const generarHTMLReporte = (logoBase64) => {
     const grupos = [
       { titulo: 'Pendientes', citas: citas.filter((c) => normalizarTexto(obtenerEstado(c)) === 'pendiente') },
       { titulo: 'Activas / confirmadas', citas: citas.filter((c) => normalizarTexto(obtenerEstado(c)) === 'activo') },
@@ -408,7 +433,7 @@ const CitasDoctora = () => {
       <td width="86" style="width:86px;text-align:center;">
         <img
           class="logo-reporte"
-          src="${escaparHTML(`${window.location.origin}/images/dental-romo-logo.png`)}"
+          src="${escaparHTML(logoBase64)}"
           alt="Logo Dental Romo"
           width="86"
           height="86"
@@ -437,79 +462,121 @@ ${secciones}
 </html>`;
   };
 
-  const descargarReporteWord = () => {
+  const descargarReporteWord = async () => {
     if (!citas.length) {
-      mostrarAlerta('error', 'Sin citas para reportar', 'No hay citas registradas para generar el reporte.');
+      mostrarAlerta(
+        'error',
+        'Sin citas para reportar',
+        'No hay citas registradas para generar el reporte.'
+      );
       return;
     }
 
-    const contenido = generarHTMLReporte();
-    const blob = new Blob(['\ufeff', contenido], {
-      type: 'application/msword;charset=utf-8',
-    });
-    const url = URL.createObjectURL(blob);
-    const enlace = document.createElement('a');
-    enlace.href = url;
-    enlace.download = `Reporte_Citas_Dental_Romo_${new Date().toISOString().slice(0, 10)}.doc`;
-    document.body.appendChild(enlace);
-    enlace.click();
-    enlace.remove();
-    URL.revokeObjectURL(url);
-    setMenuReporteAbierto(false);
+    try {
+      const logoBase64 = await obtenerLogoBase64();
+      const contenido = generarHTMLReporte(logoBase64);
+
+      const blob = new Blob(['\ufeff', contenido], {
+        type: 'application/msword;charset=utf-8',
+      });
+
+      const url = URL.createObjectURL(blob);
+      const enlace = document.createElement('a');
+
+      enlace.href = url;
+      enlace.download = `Reporte_Citas_Dental_Romo_${new Date().toISOString().slice(0, 10)}.doc`;
+
+      document.body.appendChild(enlace);
+      enlace.click();
+      enlace.remove();
+
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setMenuReporteAbierto(false);
+
+    } catch (error) {
+      console.error('Error al generar el reporte Word:', error);
+
+      mostrarAlerta(
+        'error',
+        'No se pudo generar el reporte',
+        'No fue posible cargar el logo de Dental Romo. Inténtalo nuevamente.'
+      );
+    }
   };
 
-  const descargarReportePDF = () => {
+  const descargarReportePDF = async () => {
     if (!citas.length) {
-      mostrarAlerta('error', 'Sin citas para reportar', 'No hay citas registradas para generar el reporte.');
+      mostrarAlerta(
+        'error',
+        'Sin citas para reportar',
+        'No hay citas registradas para generar el reporte.'
+      );
       return;
     }
 
-    // El srcdoc permite esperar a que el documento completo esté cargado
-    // antes de abrir la impresión, sin crear una pestaña adicional.
-    const iframe = document.createElement('iframe');
-    iframe.title = 'Reporte de citas para imprimir';
-    iframe.setAttribute('aria-hidden', 'true');
-    iframe.style.position = 'fixed';
-    iframe.style.left = '-10000px';
-    iframe.style.top = '0';
-    iframe.style.width = '800px';
-    iframe.style.height = '1100px';
-    iframe.style.border = '0';
-    iframe.style.opacity = '0';
-    iframe.style.pointerEvents = 'none';
+    try {
+      const logoBase64 = await obtenerLogoBase64();
+      const contenido = generarHTMLReporte(logoBase64);
 
-    const contenido = generarHTMLReporte();
-    let temporizadorLimpieza;
+      const iframe = document.createElement('iframe');
 
-    iframe.onload = () => {
-      const ventanaImpresion = iframe.contentWindow;
+      iframe.title = 'Reporte de citas para imprimir';
+      iframe.setAttribute('aria-hidden', 'true');
+      iframe.style.position = 'fixed';
+      iframe.style.left = '-10000px';
+      iframe.style.top = '0';
+      iframe.style.width = '800px';
+      iframe.style.height = '1100px';
+      iframe.style.border = '0';
+      iframe.style.opacity = '0';
+      iframe.style.pointerEvents = 'none';
 
-      if (!ventanaImpresion) {
-        iframe.remove();
-        mostrarAlerta('error', 'No se pudo generar el PDF', 'Intenta nuevamente.');
-        return;
-      }
+      let temporizadorLimpieza;
 
-      ventanaImpresion.onafterprint = () => {
-        window.clearTimeout(temporizadorLimpieza);
-        iframe.remove();
+      iframe.onload = () => {
+        const ventanaImpresion = iframe.contentWindow;
+
+        if (!ventanaImpresion) {
+          iframe.remove();
+
+          mostrarAlerta(
+            'error',
+            'No se pudo generar el PDF',
+            'Intenta nuevamente.'
+          );
+
+          return;
+        }
+
+        ventanaImpresion.onafterprint = () => {
+          window.clearTimeout(temporizadorLimpieza);
+          iframe.remove();
+        };
+
+        window.setTimeout(() => {
+          ventanaImpresion.focus();
+          ventanaImpresion.print();
+
+          temporizadorLimpieza = window.setTimeout(() => {
+            if (iframe.isConnected) iframe.remove();
+          }, 60000);
+        }, 300);
       };
 
-      // Dar tiempo al navegador para terminar de dibujar tablas y estilos.
-      window.setTimeout(() => {
-        ventanaImpresion.focus();
-        ventanaImpresion.print();
+      iframe.srcdoc = contenido;
+      document.body.appendChild(iframe);
 
-        // Respaldo por si el navegador no dispara afterprint.
-        temporizadorLimpieza = window.setTimeout(() => {
-          if (iframe.isConnected) iframe.remove();
-        }, 60000);
-      }, 300);
-    };
+      setMenuReporteAbierto(false);
 
-    iframe.srcdoc = contenido;
-    document.body.appendChild(iframe);
-    setMenuReporteAbierto(false);
+    } catch (error) {
+      console.error('Error al generar el reporte PDF:', error);
+
+      mostrarAlerta(
+        'error',
+        'No se pudo generar el reporte',
+        'No fue posible cargar el logo de Dental Romo. Inténtalo nuevamente.'
+      );
+    }
   };
 
   return (
