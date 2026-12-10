@@ -383,9 +383,12 @@ const CitasDoctora = () => {
 <title>Reporte de citas - Dental Romo</title>
 <style>
   body{font-family:Arial,sans-serif;color:#323232;margin:28px}
-  header{text-align:center;border-bottom:3px solid #213F99;padding-bottom:14px;margin-bottom:22px}
+  header{display:flex;align-items:center;justify-content:center;gap:18px;text-align:left;border-bottom:3px solid #213F99;padding-bottom:14px;margin-bottom:22px}
+  .logo-reporte{width:86px;height:86px;object-fit:contain;flex:0 0 86px}
+  .encabezado-reporte-texto{text-align:left}
   h1{color:#213F99;margin:0 0 6px;font-size:24px}
   header p{margin:4px 0;color:#666}
+  @media print{.logo-reporte{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
   .resumen{background:#f4f2ed;padding:12px 16px;border-radius:8px;margin-bottom:22px}
   h2{color:#213F99;font-size:16px;margin:24px 0 10px}
   table{width:100%;border-collapse:collapse;margin-bottom:18px;font-size:11px}
@@ -399,9 +402,16 @@ const CitasDoctora = () => {
 </head>
 <body>
 <header>
-  <h1>CLÍNICA DENTAL ROMO</h1>
-  <p>Reporte general de citas</p>
-  <p>Fecha de generación: ${escaparHTML(fechaGeneracion)}</p>
+  <img
+    class="logo-reporte"
+    src="${escaparHTML(`${window.location.origin}/images/dental-romo-logo.png`)}"
+    alt="Logo Dental Romo"
+  >
+  <div class="encabezado-reporte-texto">
+    <h1>CLÍNICA DENTAL ROMO</h1>
+    <p>Reporte general de citas</p>
+    <p>Fecha de generación: ${escaparHTML(fechaGeneracion)}</p>
+  </div>
 </header>
 <div class="resumen">
   <strong>Total de citas registradas: ${citas.length}</strong><br>
