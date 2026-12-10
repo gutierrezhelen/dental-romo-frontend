@@ -444,18 +444,22 @@ ${secciones}
       return;
     }
 
-    // Imprimir desde un iframe oculto para mostrar únicamente el diálogo
-    // de impresión y evitar abrir otra pestaña con el reporte.
+    // El srcdoc permite esperar a que el documento completo esté cargado
+    // antes de abrir la impresión, sin crear una pestaña adicional.
     const iframe = document.createElement('iframe');
-    iframe.style.position = 'fixed';
-    iframe.style.right = '0';
-    iframe.style.bottom = '0';
-    iframe.style.width = '0';
-    iframe.style.height = '0';
-    iframe.style.border = '0';
+    iframe.title = 'Reporte de citas para imprimir';
     iframe.setAttribute('aria-hidden', 'true');
+    iframe.style.position = 'fixed';
+    iframe.style.left = '-10000px';
+    iframe.style.top = '0';
+    iframe.style.width = '800px';
+    iframe.style.height = '1100px';
+    iframe.style.border = '0';
+    iframe.style.opacity = '0';
+    iframe.style.pointerEvents = 'none';
 
     const contenido = generarHTMLReporte();
+    let temporizadorLimpieza;
 
     iframe.onload = () => {
       const ventanaImpresion = iframe.contentWindow;
@@ -467,25 +471,24 @@ ${secciones}
       }
 
       ventanaImpresion.onafterprint = () => {
+        window.clearTimeout(temporizadorLimpieza);
         iframe.remove();
       };
 
-      ventanaImpresion.focus();
-      ventanaImpresion.print();
-
-      // Respaldo para navegadores que no disparan afterprint.
+      // Dar tiempo al navegador para terminar de dibujar tablas y estilos.
       window.setTimeout(() => {
-        if (iframe.isConnected) iframe.remove();
-      }, 60000);
+        ventanaImpresion.focus();
+        ventanaImpresion.print();
+
+        // Respaldo por si el navegador no dispara afterprint.
+        temporizadorLimpieza = window.setTimeout(() => {
+          if (iframe.isConnected) iframe.remove();
+        }, 60000);
+      }, 300);
     };
 
+    iframe.srcdoc = contenido;
     document.body.appendChild(iframe);
-
-    const documento = iframe.contentWindow.document;
-    documento.open();
-    documento.write(contenido);
-    documento.close();
-
     setMenuReporteAbierto(false);
   };
 
