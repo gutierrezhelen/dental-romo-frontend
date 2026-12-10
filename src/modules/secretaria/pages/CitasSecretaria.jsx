@@ -14,6 +14,9 @@ import {
     Brush,
     LoaderCircle,
     AlertCircle,
+    FileText,
+    FileDown,
+    ChevronDown,
 } from 'lucide-react';
 
 import '../../doctora/styles/CitasDoctora.css';
@@ -74,6 +77,37 @@ const obtenerEstado = (cita) => {
     return estadosPorId[Number(cita.id_estatus)] || 'Pendiente';
 };
 
+/* Utilidades para generar los reportes de citas. */
+const escaparHTML = (texto) =>
+    String(texto ?? '').replace(/[&<>"']/g, (caracter) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+    })[caracter]);
+
+const fechaReporte = (fecha) => {
+    const valor = obtenerFecha(fecha);
+    if (!valor) return 'Sin fecha';
+    const [anio, mes, dia] = valor.split('-');
+    return `${dia}/${mes}/${anio}`;
+};
+
+const obtenerPacienteReporte = (cita) => {
+    const paciente = cita.paciente;
+    return paciente
+        ? `${paciente.nombre || ''} ${paciente.apellidos || ''}`.trim() || 'Paciente N/A'
+        : 'Paciente N/A';
+};
+
+const obtenerDentistaReporte = (cita) => {
+    const usuario = cita.dentista?.usuario;
+    return usuario
+        ? `${usuario.nombre || ''} ${usuario.apellidos || ''}`.trim() || 'Dentista N/A'
+        : 'Dentista N/A';
+};
+
 const CitasSecretaria = () => {
 
     const [modalAbierto, setModalAbierto] = useState(false);
@@ -90,6 +124,7 @@ const CitasSecretaria = () => {
     const [paginaActual, setPaginaActual] = useState(1);
     const [actualizandoId, setActualizandoId] = useState(null);
     const [alerta, setAlerta] = useState(null);
+    const [menuReporteAbierto, setMenuReporteAbierto] = useState(false);
 
     // Mostrar alerta.
     const mostrarAlerta = (tipo, titulo, mensaje) => {
@@ -309,6 +344,176 @@ const CitasSecretaria = () => {
         await obtenerCitas();
     };
 
+    // Generar el contenido común para los reportes Word y PDF.
+    const generarHTMLReporte = () => {
+        const grupos = [
+            { titulo: 'Pendientes', citas: citas.filter((c) => normalizarTexto(obtenerEstado(c)) === 'pendiente') },
+            { titulo: 'Activas / confirmadas', citas: citas.filter((c) => normalizarTexto(obtenerEstado(c)) === 'activo') },
+            { titulo: 'Atendidas', citas: citas.filter((c) => normalizarTexto(obtenerEstado(c)) === 'finalizado') },
+            { titulo: 'Canceladas', citas: citas.filter((c) => normalizarTexto(obtenerEstado(c)) === 'cancelado') },
+            { titulo: 'Inactivas', citas: citas.filter((c) => normalizarTexto(obtenerEstado(c)) === 'inactivo') },
+        ];
+
+        const filas = (lista) => lista.map((cita) => `
+            <tr>
+                <td>${escaparHTML(obtenerPacienteReporte(cita))}</td>
+                <td>${escaparHTML(obtenerDentistaReporte(cita))}</td>
+                <td>${escaparHTML(fechaReporte(cita.fecha))}</td>
+                <td>${escaparHTML(formatearHora(cita.hora) || 'Sin hora')}</td>
+                <td>${escaparHTML(cita.motivo || 'Consulta general')}</td>
+                <td>${escaparHTML(obtenerEstado(cita))}</td>
+            </tr>
+        `).join('');
+
+        const secciones = grupos.map((grupo) => `
+            <section>
+                <h2>${escaparHTML(grupo.titulo)} (${grupo.citas.length})</h2>
+                ${grupo.citas.length ? `
+                    <table>
+                        <thead><tr>
+                            <th>Paciente</th><th>Dentista</th><th>Fecha</th>
+                            <th>Hora</th><th>Motivo</th><th>Estado</th>
+                        </tr></thead>
+                        <tbody>${filas(grupo.citas)}</tbody>
+                    </table>
+                ` : '<p class="vacio">No hay citas en este apartado.</p>'}
+            </section>
+        `).join('');
+
+        const fechaGeneracion = new Date().toLocaleString('es-MX');
+
+        return `<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Reporte de citas - Dental Romo</title>
+<style>
+    body{font-family:Arial,sans-serif;color:#323232;margin:28px}
+    header{width:100%;border-bottom:3px solid #213F99;padding-bottom:14px;margin-bottom:22px}
+    .encabezado-reporte{width:100%;border-collapse:collapse;border:0}
+    .encabezado-reporte td{border:0;padding:0;vertical-align:middle}
+    .logo-reporte{display:block;width:86px;height:86px;max-width:86px;max-height:86px;object-fit:contain}
+    .encabezado-reporte-texto{padding-left:18px!important;text-align:left}
+    h1{color:#213F99;margin:0 0 6px;font-size:24px}
+    header p{margin:4px 0;color:#666}
+    .resumen{background:#f4f2ed;padding:12px 16px;border-radius:8px;margin-bottom:22px}
+    h2{color:#213F99;font-size:16px;margin:24px 0 10px}
+    table{width:100%;border-collapse:collapse;margin-bottom:18px;font-size:11px}
+    th{background:#213F99;color:white;text-align:left}
+    th,td{border:1px solid #d9d9d9;padding:8px;vertical-align:top}
+    tr:nth-child(even){background:#f8f7f5}
+    .vacio{color:#777;font-size:12px}
+    footer{margin-top:28px;border-top:1px solid #ddd;padding-top:10px;color:#777;font-size:10px}
+    @media print{body{margin:15mm}section{break-inside:avoid}table{break-inside:auto}tr{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+    <table class="encabezado-reporte" role="presentation">
+        <tr>
+            <td width="86" style="width:86px;text-align:center;">
+                <img
+                    class="logo-reporte"
+                    src="${escaparHTML(`${window.location.origin}/images/dental-romo-logo.png`)}"
+                    alt="Logo Dental Romo"
+                    width="86"
+                    height="86"
+                    style="display:block;width:86px;height:86px;max-width:86px;max-height:86px;"
+                >
+            </td>
+            <td class="encabezado-reporte-texto" style="padding-left:18px;text-align:left;">
+                <h1>CLÍNICA DENTAL ROMO</h1>
+                <p>Reporte general de citas</p>
+                <p>Fecha de generación: ${escaparHTML(fechaGeneracion)}</p>
+            </td>
+        </tr>
+    </table>
+</header>
+<div class="resumen">
+    <strong>Total de citas registradas: ${citas.length}</strong><br>
+    Pendientes: ${grupos[0].citas.length} |
+    Activas: ${grupos[1].citas.length} |
+    Atendidas: ${grupos[2].citas.length} |
+    Canceladas: ${grupos[3].citas.length} |
+    Inactivas: ${grupos[4].citas.length}
+</div>
+${secciones}
+<footer>Documento generado por el sistema administrativo de Clínica Dental ROMO.</footer>
+</body>
+</html>`;
+    };
+
+    const descargarReporteWord = () => {
+        if (!citas.length) {
+            mostrarAlerta('error', 'Sin citas para reportar', 'No hay citas registradas para generar el reporte.');
+            return;
+        }
+
+        const contenido = generarHTMLReporte();
+        const blob = new Blob(['\ufeff', contenido], {
+            type: 'application/msword;charset=utf-8',
+        });
+        const url = URL.createObjectURL(blob);
+        const enlace = document.createElement('a');
+        enlace.href = url;
+        enlace.download = `Reporte_Citas_Dental_Romo_${new Date().toISOString().slice(0, 10)}.doc`;
+        document.body.appendChild(enlace);
+        enlace.click();
+        enlace.remove();
+        URL.revokeObjectURL(url);
+        setMenuReporteAbierto(false);
+    };
+
+    const descargarReportePDF = () => {
+        if (!citas.length) {
+            mostrarAlerta('error', 'Sin citas para reportar', 'No hay citas registradas para generar el reporte.');
+            return;
+        }
+
+        const iframe = document.createElement('iframe');
+        iframe.title = 'Reporte de citas para imprimir';
+        iframe.setAttribute('aria-hidden', 'true');
+        iframe.style.position = 'fixed';
+        iframe.style.left = '-10000px';
+        iframe.style.top = '0';
+        iframe.style.width = '800px';
+        iframe.style.height = '1100px';
+        iframe.style.border = '0';
+        iframe.style.opacity = '0';
+        iframe.style.pointerEvents = 'none';
+
+        const contenido = generarHTMLReporte();
+        let temporizadorLimpieza;
+
+        iframe.onload = () => {
+            const ventanaImpresion = iframe.contentWindow;
+
+            if (!ventanaImpresion) {
+                iframe.remove();
+                mostrarAlerta('error', 'No se pudo generar el PDF', 'Intenta nuevamente.');
+                return;
+            }
+
+            ventanaImpresion.onafterprint = () => {
+                window.clearTimeout(temporizadorLimpieza);
+                iframe.remove();
+            };
+
+            window.setTimeout(() => {
+                ventanaImpresion.focus();
+                ventanaImpresion.print();
+
+                temporizadorLimpieza = window.setTimeout(() => {
+                    if (iframe.isConnected) iframe.remove();
+                }, 60000);
+            }, 300);
+        };
+
+        iframe.srcdoc = contenido;
+        document.body.appendChild(iframe);
+        setMenuReporteAbierto(false);
+    };
+
     return (
         <div className="citas-doctora">
 
@@ -385,6 +590,41 @@ const CitasSecretaria = () => {
                             <option value="finalizado">Finalizado</option>
                             <option value="cancelado">Cancelado</option>
                         </select>
+                    </div>
+
+                    <div className="reporte-contenedor">
+                        <button
+                            type="button"
+                            className="btn-reporte"
+                            onClick={() => setMenuReporteAbierto((abierto) => !abierto)}
+                            aria-expanded={menuReporteAbierto}
+                            aria-haspopup="true"
+                        >
+                            <FileText size={19} />
+                            <span>Reporte</span>
+                            <ChevronDown size={16} />
+                        </button>
+
+                        {menuReporteAbierto && (
+                            <div className="reporte-menu">
+                                <button
+                                    type="button"
+                                    onClick={descargarReportePDF}
+                                    disabled={cargando || citas.length === 0}
+                                >
+                                    <FileDown size={17} />
+                                    Descargar PDF
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={descargarReporteWord}
+                                    disabled={cargando || citas.length === 0}
+                                >
+                                    <FileText size={17} />
+                                    Descargar Word
+                                </button>
+                            </div>
+                        )}
                     </div>
 
                     {(busqueda || fechaSeleccionada || estadoSeleccionado) && (
