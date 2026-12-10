@@ -444,20 +444,48 @@ ${secciones}
       return;
     }
 
-    const ventana = window.open('', '_blank');
-    if (!ventana) {
-      mostrarAlerta('error', 'Ventana bloqueada', 'Permite las ventanas emergentes para descargar el reporte en PDF.');
-      return;
-    }
+    // Imprimir desde un iframe oculto para mostrar únicamente el diálogo
+    // de impresión y evitar abrir otra pestaña con el reporte.
+    const iframe = document.createElement('iframe');
+    iframe.style.position = 'fixed';
+    iframe.style.right = '0';
+    iframe.style.bottom = '0';
+    iframe.style.width = '0';
+    iframe.style.height = '0';
+    iframe.style.border = '0';
+    iframe.setAttribute('aria-hidden', 'true');
 
     const contenido = generarHTMLReporte();
-    ventana.document.open();
-    ventana.document.write(contenido);
-    ventana.document.close();
-    ventana.onload = () => {
-      ventana.focus();
-      ventana.print();
+
+    iframe.onload = () => {
+      const ventanaImpresion = iframe.contentWindow;
+
+      if (!ventanaImpresion) {
+        iframe.remove();
+        mostrarAlerta('error', 'No se pudo generar el PDF', 'Intenta nuevamente.');
+        return;
+      }
+
+      ventanaImpresion.onafterprint = () => {
+        iframe.remove();
+      };
+
+      ventanaImpresion.focus();
+      ventanaImpresion.print();
+
+      // Respaldo para navegadores que no disparan afterprint.
+      window.setTimeout(() => {
+        if (iframe.isConnected) iframe.remove();
+      }, 60000);
     };
+
+    document.body.appendChild(iframe);
+
+    const documento = iframe.contentWindow.document;
+    documento.open();
+    documento.write(contenido);
+    documento.close();
+
     setMenuReporteAbierto(false);
   };
 
@@ -881,4 +909,3 @@ ${secciones}
 };
 
 export default CitasDoctora;
-
