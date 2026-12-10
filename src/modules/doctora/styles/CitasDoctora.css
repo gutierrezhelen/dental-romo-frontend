@@ -1,3 +1,4 @@
+primero trabajemos con doctora y te envio los codigos vale 
 .citas-doctora {
     min-height: 100vh;
     background-color: #EAE7DD;
@@ -373,4 +374,98 @@
   to {
     transform: rotate(360deg);
   }
+}
+
+
+/* Menú de reportes PDF y Word */
+.reporte-contenedor {
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.btn-reporte {
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 16px;
+    background-color: #213F99;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-reporte:hover {
+    background-color: #E1B0AC;
+    color: #213F99;
+}
+
+.btn-reporte:focus-visible {
+    outline: 2px solid #213F99;
+    outline-offset: 3px;
+}
+
+.reporte-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 1000;
+    width: 190px;
+    padding: 7px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background-color: #FFFFFF;
+    border: 1px solid #E5E5E5;
+    border-radius: 10px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+
+.reporte-menu button {
+    width: 100%;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 11px;
+    background: transparent;
+    color: #323232;
+    border: none;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.reporte-menu button:hover:not(:disabled) {
+    background-color: #F7F0EF;
+    color: #213F99;
+}
+
+.reporte-menu button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+@media (max-width: 900px) {
+    .reporte-contenedor {
+        width: 100%;
+    }
+
+    .btn-reporte {
+        width: 100%;
+    }
+
+    .reporte-menu {
+        width: 100%;
+        right: 0;
+    }
 }
