@@ -383,12 +383,13 @@ const CitasDoctora = () => {
 <title>Reporte de citas - Dental Romo</title>
 <style>
   body{font-family:Arial,sans-serif;color:#323232;margin:28px}
-  header{display:flex;align-items:center;justify-content:center;gap:18px;text-align:left;border-bottom:3px solid #213F99;padding-bottom:14px;margin-bottom:22px}
-  .logo-reporte{width:86px;height:86px;object-fit:contain;flex:0 0 86px}
-  .encabezado-reporte-texto{text-align:left}
+  header{width:100%;border-bottom:3px solid #213F99;padding-bottom:14px;margin-bottom:22px}
+  .encabezado-reporte{width:100%;border-collapse:collapse;border:0}
+  .encabezado-reporte td{border:0;padding:0;vertical-align:middle}
+  .logo-reporte{display:block;width:86px;height:86px;max-width:86px;max-height:86px;object-fit:contain}
+  .encabezado-reporte-texto{padding-left:18px!important;text-align:left}
   h1{color:#213F99;margin:0 0 6px;font-size:24px}
   header p{margin:4px 0;color:#666}
-  @media print{.logo-reporte{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
   .resumen{background:#f4f2ed;padding:12px 16px;border-radius:8px;margin-bottom:22px}
   h2{color:#213F99;font-size:16px;margin:24px 0 10px}
   table{width:100%;border-collapse:collapse;margin-bottom:18px;font-size:11px}
@@ -402,16 +403,25 @@ const CitasDoctora = () => {
 </head>
 <body>
 <header>
-  <img
-    class="logo-reporte"
-    src="${escaparHTML(`${window.location.origin}/images/dental-romo-logo.png`)}"
-    alt="Logo Dental Romo"
-  >
-  <div class="encabezado-reporte-texto">
-    <h1>CLÍNICA DENTAL ROMO</h1>
-    <p>Reporte general de citas</p>
-    <p>Fecha de generación: ${escaparHTML(fechaGeneracion)}</p>
-  </div>
+  <table class="encabezado-reporte" role="presentation">
+    <tr>
+      <td width="86" style="width:86px;text-align:center;">
+        <img
+          class="logo-reporte"
+          src="${escaparHTML(`${window.location.origin}/images/dental-romo-logo.png`)}"
+          alt="Logo Dental Romo"
+          width="86"
+          height="86"
+          style="display:block;width:86px;height:86px;max-width:86px;max-height:86px;"
+        >
+      </td>
+      <td class="encabezado-reporte-texto" style="padding-left:18px;text-align:left;">
+        <h1>CLÍNICA DENTAL ROMO</h1>
+        <p>Reporte general de citas</p>
+        <p>Fecha de generación: ${escaparHTML(fechaGeneracion)}</p>
+      </td>
+    </tr>
+  </table>
 </header>
 <div class="resumen">
   <strong>Total de citas registradas: ${citas.length}</strong><br>
