@@ -47,7 +47,7 @@ const SidebarDoctora = ({ menuAbierto, cerrarMenu }) => {
             >
 
                 <img
-                    src="/images/dental-romo-logo.png"
+                    src="/images/logo_dos_dental.png"
                     alt="Centro Odontológico Dental Romo"
                     className="sidebar-logo-imagen"
                 />
