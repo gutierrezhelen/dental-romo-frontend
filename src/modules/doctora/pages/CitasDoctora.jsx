@@ -497,7 +497,14 @@ ${secciones}
       <main className="citas-content">
         <header className="citas-header">
           <div className="citas-header-texto">
-            <h1>Citas</h1>
+            <div className="citas-titulo-con-logo">
+              <img
+                src="/images/dental-romo-logo.png"
+                alt="Logo Dental Romo"
+                className="citas-logo"
+              />
+              <h1>Citas</h1>
+            </div>
             <p className="citas-description">
               Gestión y seguimiento de las citas de la clínica.
             </p>
