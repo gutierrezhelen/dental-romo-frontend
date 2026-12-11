@@ -480,8 +480,9 @@ ${secciones}
     }
 
     try {
-      // Generar el documento de Word sin logo. El logo se conserva únicamente en el PDF.
-      const contenido = generarHTMLReporte(null);
+      // Cargar e incrustar el logo únicamente en el documento de Word.
+      const logoBase64 = await obtenerLogoBase64();
+      const contenido = generarHTMLReporte(logoBase64);
       const blob = new Blob(['\ufeff', contenido], {
         type: 'application/msword;charset=utf-8',
       });
