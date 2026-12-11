@@ -480,9 +480,10 @@ ${secciones}
     }
 
     try {
-      // Cargar e incrustar el logo únicamente en el documento de Word.
-      const logoBase64 = await obtenerLogoBase64();
-      const contenido = generarHTMLReporte(logoBase64);
+      // Word carga el logo desde la URL pública del sitio.
+      // Se evita data:image/base64 porque Word puede mostrarla como imagen vinculada rota.
+      const logoUrl = `${window.location.origin}/images/dental-romo-logo.png`;
+      const contenido = generarHTMLReporte(logoUrl);
       const blob = new Blob(['\ufeff', contenido], {
         type: 'application/msword;charset=utf-8',
       });
