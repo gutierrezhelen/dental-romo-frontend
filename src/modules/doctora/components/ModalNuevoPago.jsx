@@ -339,7 +339,7 @@ const ModalNuevoPago = ({
 
         setErrores((prev) => ({
             ...prev,
-            id_tratamiento: ''
+            tratamiento: ''
         }));
     };
 
@@ -380,7 +380,8 @@ const ModalNuevoPago = ({
 
         setErrores((prev) => ({
             ...prev,
-            paciente: ''
+            paciente: '',
+            tratamiento: ''
         }));
     };
 
@@ -396,21 +397,6 @@ const ModalNuevoPago = ({
             nuevosErrores.paciente = 'Selecciona un paciente.';
         }
 
-        // El monto total se obtiene del tratamiento; por eso el tratamiento es obligatorio.
-        if (!tratamiento) {
-            nuevosErrores.tratamiento =
-                'Selecciona un tratamiento para consultar el monto total.';
-        } else if (
-            tratamiento.costo_total === null ||
-            tratamiento.costo_total === undefined ||
-            tratamiento.costo_total === '' ||
-            !Number.isFinite(Number(tratamiento.costo_total)) ||
-            Number(tratamiento.costo_total) <= 0
-        ) {
-            nuevosErrores.tratamiento =
-                'El tratamiento seleccionado no tiene un monto total válido.';
-        }
-
         /* Impedir registrar pagos nuevos para pacientes inactivos. */
         if (
             !esEdicion &&
@@ -419,6 +405,15 @@ const ModalNuevoPago = ({
         ) {
             nuevosErrores.paciente =
                 'No se puede registrar un pago para un paciente inactivo.';
+        }
+
+        // TRATAMIENTO OBLIGATORIO
+        if (
+            !tratamiento ||
+            !(tratamiento.id_tratamiento ?? tratamiento.id)
+        ) {
+            nuevosErrores.tratamiento =
+                'Selecciona un tratamiento.';
         }
 
         if (!tipoPago) {
@@ -459,9 +454,8 @@ const ModalNuevoPago = ({
                     pacienteS.id_paciente ?? pacienteS.id,
 
                 id_tratamiento:
-                    tratamiento?.id_tratamiento ??
-                    tratamiento?.id ??
-                    null,
+                    tratamiento.id_tratamiento ??
+                    tratamiento.id,
 
                 id_cita:
                     citaSeleccionada?.id_cita ??
@@ -620,7 +614,7 @@ const ModalNuevoPago = ({
                     <div className="payment-form-row">
                         <div className="payment-form-group">
                             <label htmlFor="tratamiento">
-                                Tratamiento
+                                Tratamiento <span>*</span>
                             </label>
 
                             <BuscadorRelacion
@@ -630,9 +624,19 @@ const ModalNuevoPago = ({
                                 placeholder="Buscar tratamiento..."
                             />
 
-                            <label className="payment-total-label" style={{ marginTop: '10px' }}>
-                                Monto total del tratamiento <span>*</span>
+                            {errores.tratamiento && (
+                                <small className="payment-error">
+                                    {errores.tratamiento}
+                                </small>
+                            )}
+
+                            <label
+                                className="payment-total-label"
+                                style={{ marginTop: '10px' }}
+                            >
+                                Monto total del tratamiento
                             </label>
+
                             <input
                                 type="text"
                                 value={
@@ -642,20 +646,12 @@ const ModalNuevoPago = ({
                                 }
                                 readOnly
                                 aria-label="Monto total del tratamiento"
-                                aria-required="true"
-                                aria-invalid={Boolean(errores.tratamiento)}
                                 style={{
                                     backgroundColor: '#F7F5F2',
                                     color: '#323232',
-                                    cursor: 'not-allowed',
-                                    borderColor: errores.tratamiento ? '#dc3545' : undefined
+                                    cursor: 'not-allowed'
                                 }}
                             />
-                            {errores.tratamiento && (
-                                <small className="payment-error">
-                                    {errores.tratamiento}
-                                </small>
-                            )}
                         </div>
 
                         <div className="payment-form-group">
