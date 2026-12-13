@@ -225,6 +225,7 @@ const PagosDoctora = () => {
                 pago.referencia,
                 pago.estado,
                 pago.monto_abono,
+                pago.costo_total,
 
             ].join(' '));
 
@@ -596,8 +597,8 @@ const PagosDoctora = () => {
 
                                     <th>Paciente</th>
                                     <th>Concepto</th>
-                                    <th>Abono</th>
                                     <th>Monto total</th>
+                                    <th>Abono</th>
                                     <th>Fecha</th>
                                     <th>Tipo de pago</th>
                                     <th>Estado</th>
@@ -690,18 +691,22 @@ const PagosDoctora = () => {
 
                                             </td>
 
-                                            <td>
-
-                                                {formatearMonto(
-                                                    pago.monto_abono
-                                                )}
-
-                                            </td>
+                                            {/* Primero: monto total */}
 
                                             <td>
 
                                                 {formatearMonto(
                                                     pago.costo_total
+                                                )}
+
+                                            </td>
+
+                                            {/* Segundo: abono */}
+
+                                            <td>
+
+                                                {formatearMonto(
+                                                    pago.monto_abono
                                                 )}
 
                                             </td>
