@@ -50,7 +50,7 @@ const PagosDoctora = () => {
 
     // Datos.
     const [pagos, setPagos] = useState([]);
-    const [tiposPago, setTiposPago] = useState([]);
+    const [estatus, setEstatus] = useState([]);
     const [pagoSeleccionado, setPagoSeleccionado] = useState(null);
 
     // Carga.
@@ -59,7 +59,7 @@ const PagosDoctora = () => {
     // Filtros.
     const [busqueda, setBusqueda] = useState('');
     const [fechaFiltro, setFechaFiltro] = useState('');
-    const [tipoFiltro, setTipoFiltro] = useState('');
+    const [estadoFiltro, setEstadoFiltro] = useState('');
 
     // Paginación.
     const [paginaActual, setPaginaActual] = useState(1);
@@ -115,10 +115,10 @@ const PagosDoctora = () => {
                     : [];
 
             const datosOpciones =
-                respuestaOpciones.data?.tipos_pago || [];
+                respuestaOpciones.data?.estatus || [];
 
             setPagos(datosPagos);
-            setTiposPago(datosOpciones);
+            setEstatus(datosOpciones);
 
             return true;
 
@@ -197,14 +197,14 @@ const PagosDoctora = () => {
                 !fechaFiltro ||
                 fechaPago === fechaFiltro;
 
-            const coincideTipo =
-                !tipoFiltro ||
-                String(pago.id_tipo_pago) === String(tipoFiltro);
+            const coincideEstado =
+                !estadoFiltro ||
+                String(pago.id_estatus) === String(estadoFiltro);
 
             return (
                 coincideBusqueda &&
                 coincideFecha &&
-                coincideTipo
+                coincideEstado
             );
 
         });
@@ -213,7 +213,7 @@ const PagosDoctora = () => {
         pagos,
         busqueda,
         fechaFiltro,
-        tipoFiltro
+        estadoFiltro
     ]);
 
     /*
@@ -266,7 +266,7 @@ const PagosDoctora = () => {
 
         setBusqueda('');
         setFechaFiltro('');
-        setTipoFiltro('');
+        setEstadoFiltro('');
         setPaginaActual(1);
 
     };
@@ -454,37 +454,35 @@ const PagosDoctora = () => {
 
                     </div>
 
-                    {/* Tipo de pago */}
+                    {/* Estado del pago */}
 
                     <div className="payment-filter-box">
 
                         <Filter size={18} />
 
                         <select
-                            value={tipoFiltro}
+                            value={estadoFiltro}
                             onChange={(e) => {
 
-                                setTipoFiltro(e.target.value);
+                                setEstadoFiltro(e.target.value);
 
                                 setPaginaActual(1);
 
                             }}
-                            aria-label="Filtrar por tipo de pago"
+                            aria-label="Filtrar por estado del pago"
                         >
 
                             <option value="">
-                                Todos los tipos
+                                Todos los estados
                             </option>
 
-                            {tiposPago.map((tipo) => (
+                            {estatus.map((item) => (
 
                                 <option
-                                    key={tipo.id ?? tipo.id_tipo_pago}
-                                    value={tipo.id ?? tipo.id_tipo_pago}
+                                    key={item.id ?? item.id_estatus}
+                                    value={item.id ?? item.id_estatus}
                                 >
-
-                                    {tipo.nombre || tipo.label}
-
+                                    {item.descripcion || item.label}
                                 </option>
 
                             ))}
@@ -495,7 +493,7 @@ const PagosDoctora = () => {
 
                     {/* Limpiar filtros */}
 
-                    {(busqueda || fechaFiltro || tipoFiltro) && (
+                    {(busqueda || fechaFiltro || estadoFiltro) && (
 
                         <button
                             type="button"
@@ -555,7 +553,8 @@ const PagosDoctora = () => {
 
                                     <th>Paciente</th>
                                     <th>Concepto</th>
-                                    <th>Monto</th>
+                                    <th>Abono</th>
+                                    <th>Monto total</th>
                                     <th>Fecha</th>
                                     <th>Tipo de pago</th>
                                     <th>Estado</th>
@@ -572,7 +571,7 @@ const PagosDoctora = () => {
                                     <tr>
 
                                         <td
-                                            colSpan="7"
+                                            colSpan="8"
                                             className="empty-payments-table"
                                         >
 
@@ -596,7 +595,7 @@ const PagosDoctora = () => {
                                     <tr>
 
                                         <td
-                                            colSpan="7"
+                                            colSpan="8"
                                             className="empty-payments-table"
                                         >
 
@@ -612,7 +611,7 @@ const PagosDoctora = () => {
 
                                                 <span>
                                                     {pagos.length > 0
-                                                        ? 'Prueba con otra búsqueda, fecha o tipo de pago.'
+                                                        ? 'Prueba con otra búsqueda, fecha o estado.'
                                                         : 'Los pagos registrados aparecerán aquí.'}
                                                 </span>
 
@@ -652,6 +651,14 @@ const PagosDoctora = () => {
 
                                                 {formatearMonto(
                                                     pago.monto_abono
+                                                )}
+
+                                            </td>
+
+                                            <td>
+
+                                                {formatearMonto(
+                                                    pago.costo_total
                                                 )}
 
                                             </td>
