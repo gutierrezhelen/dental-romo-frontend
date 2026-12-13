@@ -14,6 +14,13 @@ import '../styles/ModalNuevoPago.css';
 import BuscadorRelacion from './BuscadorRelacion';
 import AlertaDentalRomo from './AlertaDentalRomo';
 
+/* Formatear moneda mexicana. */
+const formatearMonto = (monto) =>
+    Number(monto || 0).toLocaleString('es-MX', {
+        style: 'currency',
+        currency: 'MXN'
+    });
+
 /* Fecha actual local. */
 const fechaActual = () => {
     return new Date(
@@ -113,6 +120,7 @@ const ModalNuevoPago = ({
                 id_tratamiento: pago.id_tratamiento,
                 id_paciente: pago.id_paciente,
                 nombre_tratamiento: pago.nombre_tratamiento || '',
+                costo_total: pago.costo_total ?? null,
                 label:
                     pago.nombre_tratamiento ||
                     'Tratamiento seleccionado'
@@ -605,6 +613,25 @@ const ModalNuevoPago = ({
                                 valor={tratamiento}
                                 onChange={seleccionarTratamiento}
                                 placeholder="Buscar tratamiento..."
+                            />
+
+                            <label className="payment-total-label" style={{ marginTop: '10px' }}>
+                                Monto total del tratamiento
+                            </label>
+                            <input
+                                type="text"
+                                value={
+                                    tratamiento
+                                        ? formatearMonto(tratamiento.costo_total)
+                                        : 'Selecciona un tratamiento'
+                                }
+                                readOnly
+                                aria-label="Monto total del tratamiento"
+                                style={{
+                                    backgroundColor: '#F7F5F2',
+                                    color: '#323232',
+                                    cursor: 'not-allowed'
+                                }}
                             />
                         </div>
 
