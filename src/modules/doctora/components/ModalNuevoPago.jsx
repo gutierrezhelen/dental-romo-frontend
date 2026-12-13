@@ -396,6 +396,21 @@ const ModalNuevoPago = ({
             nuevosErrores.paciente = 'Selecciona un paciente.';
         }
 
+        // El monto total se obtiene del tratamiento; por eso el tratamiento es obligatorio.
+        if (!tratamiento) {
+            nuevosErrores.tratamiento =
+                'Selecciona un tratamiento para consultar el monto total.';
+        } else if (
+            tratamiento.costo_total === null ||
+            tratamiento.costo_total === undefined ||
+            tratamiento.costo_total === '' ||
+            !Number.isFinite(Number(tratamiento.costo_total)) ||
+            Number(tratamiento.costo_total) <= 0
+        ) {
+            nuevosErrores.tratamiento =
+                'El tratamiento seleccionado no tiene un monto total válido.';
+        }
+
         /* Impedir registrar pagos nuevos para pacientes inactivos. */
         if (
             !esEdicion &&
@@ -616,7 +631,7 @@ const ModalNuevoPago = ({
                             />
 
                             <label className="payment-total-label" style={{ marginTop: '10px' }}>
-                                Monto total del tratamiento
+                                Monto total del tratamiento <span>*</span>
                             </label>
                             <input
                                 type="text"
@@ -627,12 +642,20 @@ const ModalNuevoPago = ({
                                 }
                                 readOnly
                                 aria-label="Monto total del tratamiento"
+                                aria-required="true"
+                                aria-invalid={Boolean(errores.tratamiento)}
                                 style={{
                                     backgroundColor: '#F7F5F2',
                                     color: '#323232',
-                                    cursor: 'not-allowed'
+                                    cursor: 'not-allowed',
+                                    borderColor: errores.tratamiento ? '#dc3545' : undefined
                                 }}
                             />
+                            {errores.tratamiento && (
+                                <small className="payment-error">
+                                    {errores.tratamiento}
+                                </small>
+                            )}
                         </div>
 
                         <div className="payment-form-group">
