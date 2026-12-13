@@ -36,11 +36,16 @@ const obtenerFecha = (fecha) =>
     fecha ? String(fecha).slice(0, 10) : '';
 
 /* Formatear moneda mexicana. */
-const formatearMonto = (monto) =>
-    Number(monto || 0).toLocaleString('es-MX', {
-        style: 'currency',
-        currency: 'MXN',
-    });
+const formatearMonto = (monto) => {
+    const valor = Number(monto);
+
+    return Number.isFinite(valor)
+        ? valor.toLocaleString('es-MX', {
+            style: 'currency',
+            currency: 'MXN',
+        })
+        : '$0.00';
+};
 
 const PagosDoctora = () => {
 
@@ -114,11 +119,49 @@ const PagosDoctora = () => {
                     ? respuestaPagos.data.data
                     : [];
 
-            const datosOpciones =
-                respuestaOpciones.data?.estatus || [];
+            const datosOpciones = respuestaOpciones.data || {};
 
-            setPagos(datosPagos);
-            setEstatus(datosOpciones);
+            // Obtener tratamientos disponibles.
+            const tratamientos = Array.isArray(datosOpciones.tratamientos)
+                ? datosOpciones.tratamientos
+                : [];
+
+            // Obtener estados disponibles.
+            const datosEstatus = Array.isArray(datosOpciones.estatus)
+                ? datosOpciones.estatus
+                : [];
+
+            /*
+             * Relacionar cada pago con su tratamiento.
+             *
+             * Si la respuesta de pagos no contiene costo_total,
+             * se recupera desde las opciones de tratamientos
+             * utilizando id_tratamiento.
+             */
+            const pagosNormalizados = datosPagos.map((pago) => {
+
+                const tratamientoRelacionado = tratamientos.find(
+                    (tratamiento) =>
+                        Number(tratamiento.id_tratamiento) ===
+                        Number(pago.id_tratamiento)
+                );
+
+                const costoTotal =
+                    pago.costo_total ??
+                    pago.tratamiento_costo_total ??
+                    pago.costo_tratamiento ??
+                    tratamientoRelacionado?.costo_total ??
+                    null;
+
+                return {
+                    ...pago,
+                    costo_total: costoTotal,
+                };
+
+            });
+
+            setPagos(pagosNormalizados);
+            setEstatus(datosEstatus);
 
             return true;
 
