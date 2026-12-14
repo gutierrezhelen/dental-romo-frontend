@@ -167,7 +167,7 @@ const { login, logout, user, esDentista, autenticado } = useAuth();
 
   // Detecta la sección visible para resaltar automáticamente el enlace del navbar.
   useEffect(() => {
-    const secciones = ['inicio', 'nosotros', 'servicios', 'valores', 'mision-vision', 'instalaciones', 'contacto'];
+    const secciones = ['inicio', 'nosotros', 'servicios', 'instalaciones', 'mision-vision', 'valores', 'contacto'];
 
     const actualizarSeccionActiva = () => {
       // Línea de referencia debajo del navbar: la sección que cruza esta
@@ -549,9 +549,9 @@ const { login, logout, user, esDentista, autenticado } = useAuth();
             { id: 'inicio', label: 'Inicio', clave: 'hero' },
             { id: 'nosotros', label: 'Conócenos', clave: 'nosotros' },
             { id: 'servicios', label: 'Servicios', clave: 'servicios' },
-            { id: 'valores', label: 'Valores' },
-            { id: 'mision-vision', label: 'Mision-Vision' },
             { id: 'instalaciones', label: 'Instalaciones', clave: 'consejos' },
+            { id: 'mision-vision', label: 'Misión y visión' },
+            { id: 'valores', label: 'Valores' },
             { id: 'contacto', label: 'Contacto', clave: 'contacto' }
           ].filter((seccion) => !seccion.clave || seccionVisible(seccion.clave)).map((seccion) => (
             <a
@@ -815,59 +815,6 @@ const { login, logout, user, esDentista, autenticado } = useAuth();
 
         )}
 
-        {/* MISIÓN Y VISIÓN */}
-        <section className="mission-section" id="mision-vision">
-          <div className="mission-card">
-            <span className="section-label">NUESTRO PROPÓSITO</span>
-            <h2>Misión</h2>
-            <p>
-              Brindar atención odontológica especializada en endodoncia,
-              ofreciendo tratamientos de alta calidad, seguros y
-              personalizados, mediante el uso de tecnología y técnicas
-              clínicas actualizadas. Nos comprometemos a preservar la
-              salud y función de los dientes de nuestros pacientes,
-              proporcionando una atención humana, ética y profesional
-              que genere confianza, tranquilidad y bienestar en cada consulta.
-            </p>
-          </div>
-
-          <div className="mission-card vision-card">
-            <span className="section-label">HACIA DÓNDE VAMOS</span>
-            <h2>Visión</h2>
-            <p>
-              Ser el consultorio de referencia en endodoncia en la región,
-              reconocido por la excelencia en cada tratamiento, el uso de
-              tecnología de vanguardia, la atención humana y el compromiso
-              de preservar la salud dental de nuestros pacientes,
-              generando confianza y bienestar en cada consulta.
-            </p>
-          </div>
-        </section>
-
-        {/* VALORES */}
-        <section className="values-section" id="valores">
-          <div className="section-heading">
-            <span className="section-label">NUESTRA FILOSOFÍA</span>
-            <h2>Los valores que nos distinguen</h2>
-            <p>
-              Principios que guían nuestra práctica y nuestra relación
-              con cada paciente.
-            </p>
-          </div>
-
-          <div className="values-grid">
-            {valores.map((valor, index) => (
-              <article className="value-card" key={index}>
-                <span className="value-number">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <h3>{valor.titulo}</h3>
-                <p>{valor.texto}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
         {/* INSTALACIONES */}
         {seccionVisible('consejos') && (
           <section className="instalaciones-section" id="instalaciones">
@@ -932,6 +879,60 @@ const { login, logout, user, esDentista, autenticado } = useAuth();
             )}
           </section>
         )}
+
+
+        {/* MISIÓN Y VISIÓN */}
+        <section className="mission-section" id="mision-vision">
+          <div className="mission-card">
+            <span className="section-label">NUESTRO PROPÓSITO</span>
+            <h2>Misión</h2>
+            <p>
+              Brindar atención odontológica especializada en endodoncia,
+              ofreciendo tratamientos de alta calidad, seguros y
+              personalizados, mediante el uso de tecnología y técnicas
+              clínicas actualizadas. Nos comprometemos a preservar la
+              salud y función de los dientes de nuestros pacientes,
+              proporcionando una atención humana, ética y profesional
+              que genere confianza, tranquilidad y bienestar en cada consulta.
+            </p>
+          </div>
+
+          <div className="mission-card vision-card">
+            <span className="section-label">HACIA DÓNDE VAMOS</span>
+            <h2>Visión</h2>
+            <p>
+              Ser el consultorio de referencia en endodoncia en la región,
+              reconocido por la excelencia en cada tratamiento, el uso de
+              tecnología de vanguardia, la atención humana y el compromiso
+              de preservar la salud dental de nuestros pacientes,
+              generando confianza y bienestar en cada consulta.
+            </p>
+          </div>
+        </section>
+
+        {/* VALORES */}
+        <section className="values-section" id="valores">
+          <div className="section-heading">
+            <span className="section-label">NUESTRA FILOSOFÍA</span>
+            <h2>Los valores que nos distinguen</h2>
+            <p>
+              Principios que guían nuestra práctica y nuestra relación
+              con cada paciente.
+            </p>
+          </div>
+
+          <div className="values-grid">
+            {valores.map((valor, index) => (
+              <article className="value-card" key={index}>
+                <span className="value-number">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <h3>{valor.titulo}</h3>
+                <p>{valor.texto}</p>
+              </article>
+            ))}
+          </div>
+        </section>
 
         {/* CONTACTO */}
         {seccionVisible('contacto') && (
@@ -1012,8 +1013,9 @@ const { login, logout, user, esDentista, autenticado } = useAuth();
             {seccionVisible('hero') && <a href="#inicio">Inicio</a>}
             {seccionVisible('nosotros') && <a href="#nosotros">Quiénes somos</a>}
             {seccionVisible('servicios') && <a href="#servicios">Servicios</a>}
-            <a href="#valores">Nuestros valores</a>
             {seccionVisible('consejos') && <a href="#instalaciones">Instalaciones</a>}
+            <a href="#mision-vision">Misión y visión</a>
+            <a href="#valores">Nuestros valores</a>
             {seccionVisible('contacto') && <a href="#contacto">Contacto</a>}
           </div>
 
