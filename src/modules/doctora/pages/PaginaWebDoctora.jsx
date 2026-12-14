@@ -140,6 +140,8 @@ const PaginaWebDoctora = () => {
     const [cargandoServicios, setCargandoServicios] = useState(false);
     const [guardandoServicio, setGuardandoServicio] = useState(false);
     const [servicioEditando, setServicioEditando] = useState(null);
+    const [categoriaEditando, setCategoriaEditando] = useState(null);
+    const [nombreCategoriaEditado, setNombreCategoriaEditado] = useState('');
     const [formularioServicio, setFormularioServicio] = useState({
         categoria: '',
         nombre: '',
@@ -245,14 +247,77 @@ const PaginaWebDoctora = () => {
         }
     };
 
-    const nuevoServicio = () => {
+    const nuevoServicio = (categoria = '') => {
         setServicioEditando(null);
         setFormularioServicio({
-            categoria: '',
+            categoria,
             nombre: '',
             descripcion: '',
             visible: true,
         });
+    };
+
+    // Agrupa los registros existentes por área sin modificar cómo se guardan en Laravel.
+    const serviciosAgrupados = Object.values(
+        serviciosWeb.reduce((grupos, servicio) => {
+            const nombreCategoria = (servicio.categoria || 'Otros servicios').trim();
+            if (!grupos[nombreCategoria]) {
+                grupos[nombreCategoria] = { nombre: nombreCategoria, tratamientos: [] };
+            }
+            grupos[nombreCategoria].tratamientos.push(servicio);
+            return grupos;
+        }, {})
+    );
+
+    const iniciarEdicionCategoria = (categoria) => {
+        setCategoriaEditando(categoria);
+        setNombreCategoriaEditado(categoria);
+    };
+
+    const cancelarEdicionCategoria = () => {
+        setCategoriaEditando(null);
+        setNombreCategoriaEditado('');
+    };
+
+    // El nombre del área está repetido en los tratamientos; se actualizan sus registros
+    // usando el mismo endpoint PUT que ya se utiliza para editar un tratamiento.
+    const guardarCategoria = async (evento, grupo) => {
+        evento.preventDefault();
+        const nuevoNombre = nombreCategoriaEditado.trim();
+        if (!nuevoNombre) {
+            setAlerta({ tipo: 'error', titulo: 'Falta el nombre del área', mensaje: 'Escribe el nombre del área.' });
+            return;
+        }
+
+        try {
+            setGuardandoServicio(true);
+            await Promise.all(grupo.tratamientos.map((servicio) =>
+                api.put(`/web/servicios/${servicio.id_servicio_web}`, {
+                    categoria: nuevoNombre,
+                    nombre: servicio.nombre,
+                    descripcion: servicio.descripcion || '',
+                    visible: Boolean(servicio.visible),
+                })
+            ));
+            await cargarServiciosWeb();
+            cancelarEdicionCategoria();
+            setAlerta({ tipo: 'success', titulo: 'Área actualizada', mensaje: 'El nombre del área y sus tratamientos se actualizaron correctamente.' });
+        } catch (error) {
+            setAlerta({
+                tipo: 'error',
+                titulo: 'No se pudo actualizar el área',
+                mensaje: error.response?.data?.message || 'Ocurrió un error al actualizar el nombre del área. Verifica los cambios e inténtalo nuevamente.',
+            });
+            // Recargamos para reflejar cualquier registro que el servidor sí haya actualizado.
+            await cargarServiciosWeb();
+        } finally {
+            setGuardandoServicio(false);
+        }
+    };
+
+    const agregarTratamientoEnCategoria = (categoria) => {
+        nuevoServicio(categoria);
+        cancelarEdicionCategoria();
     };
 
     const editarServicio = (servicio) => {
@@ -1013,14 +1078,15 @@ const PaginaWebDoctora = () => {
                                 </button>
                             </div>
                             <form className="pagina-web-servicio-form" onSubmit={guardarServicio}>
-                                <h3>{servicioEditando ? 'Modificar tratamiento' : 'Agregar nuevo tratamiento'}</h3>
+                                <h3>{servicioEditando ? 'Modificar tratamiento' : 'Agregar tratamiento'}</h3>
+                                <p className="pagina-web-servicio-ayuda">Cada tratamiento pertenece a un área. Selecciona el área existente o escribe una nueva.</p>
                                 <label>
-                                    Categoría
+                                    Área / categoría
                                     <input
                                         type="text"
                                         value={formularioServicio.categoria}
                                         onChange={(e) => setFormularioServicio((actual) => ({ ...actual, categoria: e.target.value }))}
-                                        placeholder="Ej. Estética dental"
+                                        placeholder="Ej. Rehabilitación oral"
                                         maxLength={120}
                                         required
                                     />
@@ -1031,7 +1097,7 @@ const PaginaWebDoctora = () => {
                                         type="text"
                                         value={formularioServicio.nombre}
                                         onChange={(e) => setFormularioServicio((actual) => ({ ...actual, nombre: e.target.value }))}
-                                        placeholder="Ej. Blanqueamiento dental"
+                                        placeholder="Ej. Prótesis fija"
                                         maxLength={180}
                                         required
                                     />
@@ -1056,36 +1122,62 @@ const PaginaWebDoctora = () => {
                                 </label>
                                 <div className="pagina-web-servicio-form-acciones">
                                     {servicioEditando && (
-                                        <button type="button" className="pagina-web-btn-cancelar" onClick={nuevoServicio}>
+                                        <button type="button" className="pagina-web-btn-cancelar" onClick={() => nuevoServicio(formularioServicio.categoria)}>
                                             Cancelar edición
                                         </button>
                                     )}
                                     <button type="submit" className="pagina-web-btn-guardar" disabled={guardandoServicio}>
-                                        {guardandoServicio ? 'Guardando...' : servicioEditando ? 'Guardar modificación' : 'Agregar tratamiento'}
+                                        {guardandoServicio ? 'Guardando...' : servicioEditando ? 'Guardar tratamiento' : 'Agregar tratamiento'}
                                     </button>
                                 </div>
                             </form>
 
                             <div className="pagina-web-servicios-lista">
-                                <h3>Tratamientos registrados</h3>
+                                <div className="pagina-web-servicios-lista-encabezado">
+                                    <h3>Áreas y tratamientos registrados</h3>
+                                    <span>{serviciosAgrupados.length} área(s)</span>
+                                </div>
                                 {cargandoServicios ? (
-                                    <p className="pagina-web-servicios-vacio">Cargando tratamientos...</p>
+                                    <p className="pagina-web-servicios-vacio">Cargando áreas y tratamientos...</p>
                                 ) : serviciosWeb.length === 0 ? (
-                                    <p className="pagina-web-servicios-vacio">Todavía no hay tratamientos registrados.</p>
+                                    <p className="pagina-web-servicios-vacio">Todavía no hay áreas ni tratamientos registrados.</p>
                                 ) : (
-                                    serviciosWeb.map((servicio) => (
-                                        <article className="pagina-web-servicio-item" key={servicio.id_servicio_web}>
-                                            <div>
-                                                <span>{servicio.categoria}</span>
-                                                <strong>{servicio.nombre}</strong>
-                                                {servicio.descripcion && <p>{servicio.descripcion}</p>}
-                                                {!servicio.visible && <small>Oculto en la página pública</small>}
+                                    serviciosAgrupados.map((grupo) => (
+                                        <section className="pagina-web-servicio-grupo" key={grupo.nombre}>
+                                            <div className="pagina-web-servicio-grupo-encabezado">
+                                                <h4>{grupo.nombre}</h4>
+                                                <div className="pagina-web-servicio-grupo-acciones">
+                                                    <button type="button" onClick={() => iniciarEdicionCategoria(grupo.nombre)} disabled={guardandoServicio}>Editar área</button>
+                                                    <button type="button" onClick={() => agregarTratamientoEnCategoria(grupo.nombre)} disabled={guardandoServicio}>+ Tratamiento</button>
+                                                </div>
                                             </div>
-                                            <div className="pagina-web-servicio-item-acciones">
-                                                <button type="button" onClick={() => editarServicio(servicio)} disabled={guardandoServicio}>Editar</button>
-                                                <button type="button" onClick={() => solicitarEliminarServicio(servicio)} disabled={guardandoServicio}>Eliminar</button>
-                                            </div>
-                                        </article>
+                                            {categoriaEditando === grupo.nombre && (
+                                                <form className="pagina-web-categoria-edicion" onSubmit={(e) => guardarCategoria(e, grupo)}>
+                                                    <label>Nombre del área
+                                                        <input type="text" value={nombreCategoriaEditado} onChange={(e) => setNombreCategoriaEditado(e.target.value)} maxLength={120} required />
+                                                    </label>
+                                                    <div>
+                                                        <button type="button" className="pagina-web-btn-cancelar" onClick={cancelarEdicionCategoria} disabled={guardandoServicio}>Cancelar</button>
+                                                        <button type="submit" className="pagina-web-btn-guardar" disabled={guardandoServicio}>{guardandoServicio ? 'Guardando...' : 'Guardar área'}</button>
+                                                    </div>
+                                                </form>
+                                            )}
+                                            <ul className="pagina-web-servicio-tratamientos">
+                                                {grupo.tratamientos.map((servicio) => (
+                                                    <li key={servicio.id_servicio_web}>
+                                                        <div className="pagina-web-servicio-tratamiento-info">
+                                                            <strong>{servicio.nombre}</strong>
+                                                            {servicio.descripcion && <p>{servicio.descripcion}</p>}
+                                                            {!servicio.visible && <small>Oculto en la página pública</small>}
+                                                        </div>
+                                                        <div className="pagina-web-servicio-item-acciones">
+                                                            <button type="button" onClick={() => editarServicio(servicio)} disabled={guardandoServicio}>Editar</button>
+                                                            <button type="button" onClick={() => solicitarEliminarServicio(servicio)} disabled={guardandoServicio}>Eliminar</button>
+                                                        </div>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </section>
                                     ))
                                 )}
                             </div>
