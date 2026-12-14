@@ -1489,3 +1489,174 @@
         padding: 14px;
     }
 }
+/* =========================================================
+   ORGANIZACIÓN DE SERVICIOS POR ÁREA Y TRATAMIENTOS
+   Estilos aislados del administrador de página web.
+========================================================= */
+.pagina-web-servicios-lista-encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+.pagina-web-servicios-lista-encabezado h3 {
+    margin: 0;
+}
+.pagina-web-servicios-lista-encabezado > span {
+    flex-shrink: 0;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #eef2ff;
+    color: #294a9b;
+    font-size: 11px;
+    font-weight: 700;
+}
+.pagina-web-servicio-ayuda {
+    margin: -7px 0 16px;
+    color: #737b8c;
+    font-size: 12px;
+    line-height: 1.5;
+}
+.pagina-web-servicio-grupo {
+    padding: 14px 0;
+    border-bottom: 1px solid #e8edf5;
+}
+.pagina-web-servicio-grupo:last-child {
+    border-bottom: 0;
+}
+.pagina-web-servicio-grupo-encabezado {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+.pagina-web-servicio-grupo-encabezado h4 {
+    margin: 0;
+    color: #b67e7d;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .35px;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+.pagina-web-servicio-grupo-acciones,
+.pagina-web-categoria-edicion > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.pagina-web-servicio-grupo-acciones button {
+    padding: 7px 9px;
+    border: 0;
+    border-radius: 7px;
+    background: #eef2ff;
+    color: #294a9b;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.pagina-web-servicio-grupo-acciones button:last-child {
+    background: #f8eeee;
+    color: #9d6265;
+}
+.pagina-web-servicio-tratamientos {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.pagina-web-servicio-tratamientos li {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 0 9px 13px;
+    border-left: 2px solid #e5b9b7;
+}
+.pagina-web-servicio-tratamiento-info {
+    min-width: 0;
+}
+.pagina-web-servicio-tratamiento-info strong {
+    color: #35415c;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+.pagina-web-servicio-tratamiento-info p {
+    margin: 3px 0 0;
+    color: #737b8c;
+    font-size: 12px;
+    line-height: 1.5;
+}
+.pagina-web-servicio-tratamiento-info small {
+    display: block;
+    margin-top: 3px;
+    color: #a15b25;
+    font-size: 11px;
+}
+.pagina-web-categoria-edicion {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 10px 0;
+    padding: 12px;
+    border: 1px solid #e1e7f2;
+    border-radius: 9px;
+    background: #f8faff;
+}
+.pagina-web-categoria-edicion label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: #35415c;
+    font-size: 12px;
+    font-weight: 700;
+}
+.pagina-web-categoria-edicion input {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid #dce2ed;
+    border-radius: 7px;
+    background: #fff;
+    color: #333b4d;
+    font: inherit;
+    font-weight: 400;
+}
+.pagina-web-categoria-edicion input:focus {
+    outline: none;
+    border-color: #294a9b;
+    box-shadow: 0 0 0 3px rgba(41,74,155,.10);
+}
+.pagina-web-categoria-edicion .pagina-web-btn-cancelar,
+.pagina-web-categoria-edicion .pagina-web-btn-guardar {
+    padding: 8px 11px;
+    font-size: 11px;
+}
+.pagina-web-servicio-grupo-acciones button:disabled,
+.pagina-web-categoria-edicion button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+@media (max-width: 600px) {
+    .pagina-web-servicio-grupo-encabezado,
+    .pagina-web-servicio-tratamientos li {
+        align-items: flex-start;
+    }
+    .pagina-web-servicio-grupo-encabezado {
+        flex-direction: column;
+    }
+    .pagina-web-servicio-tratamientos li {
+        flex-direction: column;
+    }
+    .pagina-web-servicio-item-acciones {
+        width: 100%;
+    }
+    .pagina-web-servicio-item-acciones button {
+        flex: 1;
+    }
+}
