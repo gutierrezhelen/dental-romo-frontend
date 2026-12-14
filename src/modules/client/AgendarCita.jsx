@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../../api/axios';
@@ -18,25 +17,37 @@ export default function AgendarCita() {
 
         if (procesando) return;
 
+        if (!fecha || !hora || !motivo.trim()) {
+            setAlerta({
+                tipo: 'error',
+                titulo: 'Datos incompletos',
+                mensaje: 'Por favor, completa todos los campos para solicitar tu cita.'
+            });
+            return;
+        }
+
         setProcesando(true);
 
         try {
-            await api.post('/cliente/agendar-cita', {
-                id_mcd: 1,
+            const respuesta = await api.post('/cliente/agendar-cita', {
                 fecha,
                 hora,
-                motivo
+                motivo: motivo.trim()
             });
 
-            setAlerta({
-                tipo: 'success',
-                titulo: '¡Solicitud enviada!',
-                mensaje: 'Tu cita ha sido solicitada exitosamente. Espera la confirmación de la doctora.'
-            });
+            console.log('Cita registrada:', respuesta.data);
 
             setFecha('');
             setHora('');
             setMotivo('');
+
+            setAlerta({
+                tipo: 'success',
+                titulo: '¡Solicitud enviada!',
+                mensaje:
+                    respuesta.data?.message ||
+                    'Tu cita ha sido solicitada exitosamente. Espera la confirmación de la doctora.'
+            });
 
         } catch (err) {
             console.error(
@@ -44,12 +55,16 @@ export default function AgendarCita() {
                 err.response?.data || err.message
             );
 
+            const mensaje =
+                err.response?.data?.message ||
+                (err.response?.status === 500
+                    ? 'Ocurrió un error interno al registrar tu solicitud. Inténtalo nuevamente más tarde.'
+                    : 'Ocurrió un problema al solicitar tu cita. Inténtalo nuevamente.');
+
             setAlerta({
                 tipo: 'error',
                 titulo: 'No fue posible agendar',
-                mensaje:
-                    err.response?.data?.message ||
-                    'Ocurrió un problema al solicitar tu cita. Inténtalo nuevamente.'
+                mensaje
             });
 
         } finally {
@@ -115,6 +130,7 @@ export default function AgendarCita() {
                         <textarea
                             required
                             rows="3"
+                            maxLength={255}
                             placeholder="Ej. Revisión general, dolor de muela..."
                             className="w-full border border-slate-300 rounded-xl p-3"
                             value={motivo}
